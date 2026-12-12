@@ -1,0 +1,177 @@
+'use strict';
+(() => {
+  const en = document.documentElement.lang === 'en';
+  const dialog = document.querySelector('dialog');
+  const feedURL = document.querySelector('#feed-url');
+  const subscribe = document.querySelector('[data-subscribe]');
+  const copy = document.querySelector('#copy');
+  if (dialog.showModal) {
+    subscribe.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      feedURL.value = location.protocol.startsWith('http') ? subscribe.href : feedURL.defaultValue;
+      copy.textContent = en ? 'Copy' : '复制';
+      dialog.showModal();
+    });
+    dialog.addEventListener('click', e => {
+      if (e.target === dialog) dialog.close();
+    });
+    feedURL.addEventListener('click', () => feedURL.select());
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(feedURL.value);
+        copy.textContent = en ? 'Copied' : '已复制';
+      } catch {
+        feedURL.focus();
+        feedURL.select();
+        copy.textContent = en ? 'Copy selection' : '请手动复制';
+      }
+    });
+  }
+  const jump = document.querySelector('nav [href="#results"]');
+  function updateNav() {
+    document.querySelectorAll('.nav-item').forEach(a => {
+      if ((a === jump) === (location.hash === '#results')) a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('hashchange', updateNav);
+  updateNav();
+
+  const canvas = document.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const {sin, cos, PI, hypot, min, max, round} = Math;
+  const tau = 2*PI;
+  const shapes = [
+    {
+      label: en ? 'Trefoil knot' : '三叶结',
+      view: [0.58, -0.24, 0.43], radius: 0.65, steps: 196,
+      path: t => [sin(t)+2*sin(2*t), cos(t)-2*cos(2*t), -1.15*sin(3*t)]
+    },
+    {
+      label: en ? 'Torus' : '环面',
+      view: [1.08, 0.12, -0.42], radius: 1.08, steps: 136,
+      path: t => [2.05*cos(t), 2.05*sin(t), 0]
+    },
+    {
+      label: en ? 'Figure-eight knot' : '八字结',
+      view: [0.55, 0.04, -0.36], radius: 0.48, steps: 252,
+      path: t => [(2+cos(2*t))*cos(3*t), (2+cos(2*t))*sin(3*t), sin(4*t)]
+    }
+  ];
+  function unit(v) {
+    const len = hypot(...v);
+    return v.map(a => a / len);
+  }
+  function cross([a,b,c],[d,e,f]) { return [b*f-c*e,c*d-a*f,a*e-b*d]; }
+  let model = 0, pitch, yaw, roll, mesh, frame = 0;
+  function generate({path, steps, radius}) {
+    const points = [], faces = [];
+    const sides = model === 1 ? 66 : 48;
+    for (let i=0;i<steps;i++) {
+      const t = i*tau/steps, p = path(t);
+      const left = path(t-.0001);
+      const tangent = unit(path(t+.0001).map((v,k) => v-left[k]));
+      const u = unit(cross(tangent,[0,0,1]));
+      const v = cross(tangent,u);
+      for (let j=0;j<sides;j++) {
+        const a = j*tau/sides;
+        const n = u.map((s,k) => cos(a)*s + sin(a)*v[k]);
+        points.push(p.map((s,k) => s + radius*n[k]));
+        const r = i*sides, q = (i+1)%steps*sides, h = (j+1)%sides;
+        faces.push([r+j,r+h,q+h,q+j]);
+      }
+    }
+    return {points,faces};
+  }
+  const palette = Array.from({length:101},(_,i) => [
+    'hsl(228, 100%, '+(98-0.51*i)+'%)',
+    'hsla(230, 95%, '+(56-.22*i)+'%, '+(.62+.0035*i)+')'
+  ]);
+  function paint() {
+    frame = 0;
+    const box = canvas.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    const dpr = min(3, devicePixelRatio || 1);
+    const w = round(box.width*dpr), h = round(box.height*dpr);
+    if (canvas.width!==w || canvas.height!==h) {
+      canvas.width=w; canvas.height=h;
+    } else ctx.clearRect(0,0,w,h);
+    const a=cos(pitch), b=sin(pitch), c=cos(yaw), d=sin(yaw), e=cos(roll), f=sin(roll);
+    let xmin=Infinity, xmax=-Infinity, ymin=Infinity, ymax=-Infinity;
+    const pts = mesh.points.map(([x,y,z]) => {
+      const y1 = a*y-b*z, z1 = b*y+a*z;
+      const x2 = c*x+d*z1, z2 = c*z1-d*x;
+      const X = x2*e-y1*f, Y = y1*e+x2*f;
+      xmin=min(xmin,X); xmax=max(xmax,X); ymin=min(ymin,Y); ymax=max(ymax,Y);
+      return [X,Y,z2];
+    });
+    const scale = .965*min(w/(xmax-xmin),h/(ymax-ymin));
+    const ox = w/2 - scale*(xmin+xmax)/2, oy = h/2 - scale*(ymin+ymax)/2;
+    const visible = [];
+    for (const face of mesh.faces) {
+      const A=pts[face[0]], B=pts[face[1]], C=pts[face[2]], D=pts[face[3]];
+      const Ux=C[0]-A[0], Uy=C[1]-A[1], Uz=C[2]-A[2];
+      const Vx=D[0]-B[0], Vy=D[1]-B[1], Vz=D[2]-B[2];
+      const Nz=Ux*Vy-Uy*Vx;
+      if (Nz<=0) continue;
+      const Nx=Uy*Vz-Uz*Vy, Ny=Uz*Vx-Ux*Vz;
+      const light = (-.32*Nx-.46*Ny+.82*Nz)/hypot(Nx,Ny,Nz);
+      const shade = round(100*min(1,max(0,(1-light)*.67)));
+      visible.push([face, A[2]+B[2]+C[2]+D[2], shade]);
+    }
+    visible.sort((x,y) => x[1]-y[1]);
+    ctx.lineJoin='round';
+    ctx.lineWidth = max(0.58, min(1.1, box.width/625))*dpr;
+    for (const [face,,shade] of visible) {
+      ctx.beginPath();
+      for (const index of face) {
+        const p = pts[index];
+        ctx.lineTo(ox+scale*p[0],oy+scale*p[1]);
+      }
+      ctx.closePath();
+      ctx.fillStyle=palette[shade][0];
+      ctx.strokeStyle=palette[shade][1];
+      ctx.fill();
+      ctx.stroke();
+    }
+  }
+  function draw() { if (!frame) frame = requestAnimationFrame(paint); }
+  function display(i) {
+    model=(i+shapes.length)%shapes.length;
+    const shape = shapes[model];
+    [pitch,yaw,roll]=shape.view;
+    mesh=generate(shape);
+    document.querySelector('#number').textContent = '0'+(model+1);
+    document.querySelector('#figure-title').textContent = shape.label;
+    canvas.setAttribute('aria-label', shape.label + (en ? '. Drag or use the arrow keys to rotate.' : '，拖动或按方向键旋转。'));
+    draw();
+  }
+  let drag=null;
+  canvas.addEventListener('pointerdown',e => {
+    if (e.button!==0 || drag) return;
+    canvas.setPointerCapture(e.pointerId);
+    drag=[e.pointerId,e.clientX,e.clientY];
+  });
+  canvas.addEventListener('lostpointercapture',() => {drag=null;});
+  canvas.addEventListener('pointermove',e => {
+    if (!drag || drag[0]!==e.pointerId) return;
+    yaw+=(e.clientX-drag[1])*.009;
+    pitch-=(e.clientY-drag[2])*.009;
+    drag=[e.pointerId,e.clientX,e.clientY];
+    draw();
+  });
+  canvas.addEventListener('keydown', e => {
+    const dir={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[1,0],ArrowDown:[-1,0]}[e.key];
+    if (!dir) return;
+    e.preventDefault();
+    pitch+=dir[0]*.15;
+    yaw+=dir[1]*.15;
+    draw();
+  });
+  document.querySelector('#prev').addEventListener('click',() => display(model-1));
+  document.querySelector('#next').addEventListener('click',() => display(model+1));
+  display(0);
+  new ResizeObserver(draw).observe(canvas);
+})();
