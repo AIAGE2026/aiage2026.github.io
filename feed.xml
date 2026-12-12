@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>aiage 课题组 · 研究成果</title>
+    <link>https://aiage2026.github.io/</link>
+    <description>aiage 课题组的研究成果、最新论文与相关资料。可通过 RSS 订阅研究动态。</description>
+    <language>zh-cn</language>
+    <atom:link href="https://aiage2026.github.io/feed.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>
