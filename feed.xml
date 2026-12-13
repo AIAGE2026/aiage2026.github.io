@@ -3,7 +3,7 @@
   <channel>
     <title>aiage · 开放研究平台</title>
     <link>https://aiage.pro/</link>
-    <description>aiage 通过交互图解和论文导读介绍数学研究。首期专题选读陈世炳与合作者的九篇论文。</description>
+    <description>aiage 是开放研究平台，提供数学交互图解和论文导读。首期专题介绍最优传输、蒙日–安培方程和凸几何。</description>
     <language>zh-cn</language>
     <atom:link href="https://aiage.pro/feed.xml" rel="self" type="application/rss+xml" />
   </channel>
