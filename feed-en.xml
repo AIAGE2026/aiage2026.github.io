@@ -3,7 +3,7 @@
   <channel>
     <title>aiage · Open Research Platform</title>
     <link>https://aiage.pro/en.html</link>
-    <description>Explore mathematical research on aiage through interactive figures and reading guides. The first feature covers nine papers by Shibing Chen and collaborators.</description>
+    <description>Explore mathematical research through interactive figures and reading guides on aiage. The first feature covers optimal transport, the Monge–Ampère equation and convex geometry.</description>
     <language>en</language>
     <atom:link href="https://aiage.pro/feed-en.xml" rel="self" type="application/rss+xml" />
   </channel>
