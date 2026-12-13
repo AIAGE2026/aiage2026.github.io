@@ -17,7 +17,7 @@ a:hover,button:hover{color:var(--blue)}
 .wrap{width:min(86%,1250px);margin-inline:auto}
 .skip{position:absolute;left:1rem;top:-10rem;background:white;z-index:5;padding:10px}
 .skip:focus{top:1rem}
-.bar,.brand,nav,nav a,.actions,.actions a,figcaption,.label,.arrows,button,.section-head,.bottom,.bottom a,.panel a,.copy-row,.eyebrow{display:flex;align-items:center}
+.bar,.brand,nav,nav a,.actions,.actions a,figcaption,.label,.arrows,button,.section-head,.bottom,.bottom a,.eyebrow{display:flex;align-items:center}
 header{border-bottom:1px solid #dbe1ef}
 .bar,.bottom,figcaption{justify-content:space-between}
 .bar{min-height:86px}
@@ -40,10 +40,9 @@ h1 span{font-size:.306em;letter-spacing:-.035em;font-weight:600;margin-left:.54e
 .lead .clause{display:inline-block}
 .lead p{color:var(--muted);font-size:clamp(17px,1.36vw,21px);line-height:1.82;letter-spacing:.012em;max-width:95%;text-wrap:balance}
 :lang(en) .lead p{max-width:26em;letter-spacing:-.012em;line-height:1.65}
-.actions{margin-top:37px;gap:clamp(22px,2.5vw,40px);font-size:15px;font-weight:600}
-.actions a{min-height:49px;gap:10px;justify-content:center}
-.actions .primary{gap:21px;color:#fff;background:var(--blue);padding:0 23px;border-radius:8px;box-shadow:0 4px 10px #244bf019}
-.primary:hover,#copy:hover{background:#1436c6;transform:translateY(-1px)}
+.actions{margin-top:37px;font-size:15px;font-weight:600}
+.actions .primary{min-height:49px;justify-content:center;gap:21px;color:#fff;background:var(--blue);padding:0 23px;border-radius:8px;box-shadow:0 4px 10px #244bf019}
+.primary:hover{background:#1436c6;transform:translateY(-1px)}
 figure{position:relative;min-width:0}
 .model{position:relative;isolation:isolate}
 .model:before{content:'';position:absolute;inset:0 -4%;background:radial-gradient(#a6b7e7 .87px,transparent 1px) center/20px 20px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 74%);opacity:.67;z-index:-1}
@@ -56,8 +55,8 @@ figcaption{justify-content:center;gap:22px;margin-top:18px;color:var(--muted);fo
 #figure-title:before{content:'';width:26px;height:1px;background:#a6b0ca}
 .arrows{gap:7px}
 button{justify-content:center}
-.arrows button,.close{border-radius:50%;border:1px solid #cbd4e9;width:34px;height:34px;color:var(--ink);background:#ffffff60}
-.arrows button:hover,.close:hover{border-color:var(--blue);background:#eef2ff;color:var(--blue)}
+.arrows button{border-radius:50%;border:1px solid #cbd4e9;width:34px;height:34px;color:var(--ink);background:#ffffff60}
+.arrows button:hover{border-color:var(--blue);background:#eef2ff;color:var(--blue)}
 #prev svg{transform:rotate(180deg)}
 .archive{padding:8px 0 clamp(65px,7vw,118px);scroll-margin-top:24px;outline:0}
 .section-head{gap:28px}
@@ -66,7 +65,7 @@ h2{font-size:clamp(26px,2.15vw,34px);line-height:1.35;font-weight:650;letter-spa
 .archive-tag{color:var(--faint);font:12px var(--mono);letter-spacing:.14em}
 [hidden]{display:none!important}
 .sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
-.catalog-tools,.filters,.filters button,.searchbox,.searchbox label,.titleline,.kind,.references,.references a,.panel a{display:flex;align-items:center}
+.catalog-tools,.filters,.filters button,.searchbox,.searchbox label,.titleline,.kind,.references,.references a{display:flex;align-items:center}
 .catalog-tools{justify-content:space-between;gap:15px;margin-top:18px;border-bottom:1px solid var(--hair)}
 .filters{gap:clamp(22px,2.7vw,42px);flex-wrap:wrap;row-gap:0}
 .filters button{gap:8px;position:relative;min-height:65px;font-weight:600;font-size:15px;color:var(--muted);white-space:nowrap}
@@ -76,7 +75,7 @@ h2{font-size:clamp(26px,2.15vw,34px);line-height:1.35;font-weight:650;letter-spa
 .searchbox{border:1px solid var(--hair);border-radius:8px;color:var(--muted);padding:0 11px;gap:10px;width:clamp(254px,23vw,325px);background:#ffffff9c}
 .searchbox:focus-within{background:#fff;border-color:#4462ee;box-shadow:0 0 0 3px #2146ef11}
 .searchbox label{cursor:text}
-.searchbox input{font:500 14px var(--sans);width:100%;padding:0;height:39px;outline:none;border:0;background:none;color:var(--ink);appearance:none}
+.searchbox input{flex:1;min-width:0;font:500 14px var(--sans);width:100%;padding:0;height:39px;outline:none;border:0;background:none;color:var(--ink);appearance:none}
 .searchbox input::placeholder{color:var(--faint)}
 .searchbox input::-webkit-search-cancel-button{display:none}
 .searchbox button{width:30px;height:36px;flex-shrink:0;margin-right:-5px}
@@ -97,13 +96,12 @@ h2{font-size:clamp(26px,2.15vw,34px);line-height:1.35;font-weight:650;letter-spa
 .finding{color:#35415c;font-size:15.5px;line-height:1.85;margin:13px 0 8px;max-width:68em;text-wrap:pretty}
 .finding strong{font-size:.9em;font-weight:650;color:var(--ink);margin-right:.95em}
 .references{flex-wrap:wrap;column-gap:24px;row-gap:2px}
-.references a,.panel a{gap:4px;font-weight:600;color:var(--blue);font-size:14px;min-height:32px;line-height:1.5}
+.references a{gap:4px;font-weight:600;color:var(--blue);font-size:14px;min-height:32px;line-height:1.5}
 .references a{max-width:100%;display:inline-block;padding:5px 0}
 .references svg{width:1.06em;height:1.06em;vertical-align:-.15em}
-.references a:hover,.panel a:hover{text-decoration:underline;text-underline-offset:4px}
+.references a:hover{text-decoration:underline;text-underline-offset:4px}
 .nothing{padding:50px 0 60px;text-align:center;color:var(--muted)}
 .nothing button{margin:14px auto 0;color:var(--blue);font-weight:600}
-.panel a{display:inline-flex;font-size:15px}
 @media(max-width:980px){
   .year-group{grid-template-columns:12% minmax(0,1fr)}
   .year{font-size:18px}
@@ -150,20 +148,10 @@ h2{font-size:clamp(26px,2.15vw,34px);line-height:1.35;font-weight:650;letter-spa
 .bottom{border-top:1px solid var(--hair);min-height:88px;color:var(--faint);font:500 14px var(--sans)}
 .bottom a{gap:6px;min-height:44px}
 .bottom .foot-git{display:none}
-dialog{color:var(--ink);border:none;border-radius:20px;box-shadow:0 24px 90px #0f18433b;max-width:min(480px,92vw);width:100%;padding:0}
-dialog::backdrop{background:#12193755;backdrop-filter:blur(4px)}
-.panel{padding:36px}
-.close{position:absolute;right:22px;top:22px}
-.feedmark{background:#eef2ff;color:var(--blue);width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:21px;margin-bottom:22px}
-.panel h2{font-size:26px}
-.panel p{color:var(--muted);line-height:1.7;margin:12px 0 22px}
-.copy-row{gap:8px;margin-bottom:16px}
-input{flex:1;min-width:0;border:1px solid #d5dced;background:#fafbff;font:14px var(--mono);color:#364062;border-radius:7px;height:46px;padding:0 11px}
-#copy{padding:0 15px;height:46px;border-radius:7px;background:var(--blue);color:white;font-size:15px}
 @media(max-width:980px){
   .wrap{width:89%}.bar{min-height:76px}
   .intro{grid-template-columns:47% 53%;padding:57px 0 52px}.lead{padding:0}
-  .lead p{font-size:16px}.actions{margin-top:26px;gap:22px;font-size:14px}
+  .lead p{font-size:16px}.actions{margin-top:26px;font-size:14px}
   .actions .primary{gap:10px;padding:0 16px}
   h1{font-size:9.7vw;margin-top:.05em;margin-bottom:.32em}h1 span{font-size:.296em}
   canvas{aspect-ratio:1.28}figcaption{margin-top:12px}
@@ -178,18 +166,17 @@ input{flex:1;min-width:0;border:1px solid #d5dced;background:#fafbff;font:14px v
   h1{font-size:clamp(74px,19.8vw,106px);margin:.015em 0 .28em -.04em}
   h1 span{font-size:.322em;margin-left:.5em}
   .lead p{max-width:100%;font-size:16px;line-height:1.74;letter-spacing:0}
-  .actions{margin-top:24px;gap:27px}.actions a{min-height:46px}.actions .primary{gap:14px;padding:0 19px}
+  .actions{margin-top:24px}.actions .primary{min-height:46px;gap:14px;padding:0 19px}
   figure{width:min(100%,484px);margin-inline:auto}
   canvas{aspect-ratio:1.39}
   figcaption{gap:19px;font-size:13px;margin-top:14px}.arrows{gap:10px}.arrows button{width:37px;height:37px}
   .archive{padding:0 0 61px}.section-head{gap:16px}.archive-tag{font-size:11px}
   .bottom{min-height:76px;font-size:13px}
-  .panel{padding:26px}input{font-size:16px}
 }
 @media(max-width:379px){
   nav{font-size:13px;gap:12px}.language:before{display:none}
   nav .language{gap:4px}.brand{font-size:24px}.brand img{width:29px;height:29px}
-  .actions{gap:13px}.actions .primary{padding:0 14px;gap:9px}
+  .actions .primary{padding:0 14px;gap:9px}
   .bottom{font-size:12px}
 }
 @media(max-width:345px){nav .language svg{display:none}.actions{font-size:13px}.section-head h2{font-size:22px}.arrows{gap:6px}}
