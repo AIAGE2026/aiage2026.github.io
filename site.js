@@ -1,33 +1,6 @@
 'use strict';
 (() => {
   const en = document.documentElement.lang === 'en';
-  const dialog = document.querySelector('dialog');
-  const feedURL = document.querySelector('#feed-url');
-  const subscribe = document.querySelector('[data-subscribe]');
-  const copy = document.querySelector('#copy');
-  if (dialog.showModal) {
-    subscribe.addEventListener('click', e => {
-      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      feedURL.value = location.protocol.startsWith('http') ? subscribe.href : feedURL.defaultValue;
-      copy.textContent = en ? 'Copy' : '复制';
-      dialog.showModal();
-    });
-    dialog.addEventListener('click', e => {
-      if (e.target === dialog) dialog.close();
-    });
-    feedURL.addEventListener('click', () => feedURL.select());
-    copy.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(feedURL.value);
-        copy.textContent = en ? 'Copied' : '已复制';
-      } catch {
-        feedURL.focus();
-        feedURL.select();
-        copy.textContent = en ? 'Copy selection' : '请手动复制';
-      }
-    });
-  }
   const jump = document.querySelector('nav [href="#results"]');
   function updateNav() {
     document.querySelectorAll('.nav-item').forEach(a => {
