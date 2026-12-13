@@ -3,8 +3,62 @@
   <channel>
     <title>aiage · Open Research Platform</title>
     <link>https://aiage.pro/en.html</link>
-    <description>Explore mathematical research through interactive figures and reading guides on aiage. The first feature covers optimal transport, the Monge–Ampère equation and convex geometry.</description>
+    <description>Browse mathematics papers and results on aiage. Search journal articles and preprints by title, author or identifier and read the main findings.</description>
     <language>en</language>
     <atom:link href="https://aiage.pro/feed-en.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hausdorff dimension of the singular set in optimal transport</title>
+      <link>https://aiage.pro/en.html#paper-haus</link>
+      <guid isPermaLink="false">aiage.pro/en/paper-haus</guid>
+      <description>&lt;p&gt;Shibing Chen, Qi-Rui Li, Yuanyuan Li, Jiakun Liu, Xiaotian Wu&lt;/p&gt;&lt;p&gt;For smooth bounded domains with smooth densities bounded above and away from zero, the map is smooth off a relatively closed set of Hausdorff dimension at most n − 1. Neither domain needs to be convex.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2610.28228"&gt;arXiv 2610.28228 2026&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>The isoperimetric inequality and CMC hypersurfaces in Cartan-Hadamard manifolds</title>
+      <link>https://aiage.pro/en.html#paper-iso</link>
+      <guid isPermaLink="false">aiage.pro/en/paper-iso</guid>
+      <description>&lt;p&gt;Shibing Chen, Mohammad Ghomi, Peng Wang&lt;/p&gt;&lt;p&gt;The preprint uses estimates for hypersurfaces of constant mean curvature to derive the sharp Euclidean isoperimetric bound on Cartan–Hadamard manifolds in dimensions three through nine.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2609.20517"&gt;arXiv 2609.20517 2026&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Global W²,ᵖ Regularity in Optimal Transport</title>
+      <link>https://aiage.pro/en.html#paper-global</link>
+      <guid isPermaLink="false">aiage.pro/en/paper-global</guid>
+      <description>&lt;p&gt;Shibing Chen, Yuanyuan Li, Xianduo Wang&lt;/p&gt;&lt;p&gt;For quadratic transport between bounded convex domains with continuous positive densities, the authors obtain global W²,ᵖ estimates for the convex potential without additional boundary smoothness.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2607.24666"&gt;arXiv 2607.24666 2026&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>The Symmetric Mahler Inequality in Dimension Three via Admissible Shadow Systems</title>
+      <link>https://aiage.pro/en.html#paper-mahler</link>
+      <guid isPermaLink="false">aiage.pro/en/paper-mahler</guid>
+      <description>&lt;p&gt;Shibing Chen, Yuanyuan Li, Dongmeng Xi, Zhefeng Xu&lt;/p&gt;&lt;p&gt;A three-dimensional convex body symmetric about the origin and its polar have volume product at least 32/3. The preprint gives a new geometric proof using symmetric admissible shadow systems.&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2605.13795"&gt;arXiv 2605.13795 2026&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Regularity of singular set in optimal transportation</title>
+      <link>https://aiage.pro/en.html#paper-sing</link>
+      <guid isPermaLink="false">aiage.pro/en/paper-sing</guid>
+      <description>&lt;p&gt;Shibing Chen, Jiakun Liu&lt;/p&gt;&lt;p&gt;When the target has two disjoint convex components, the map can jump across an interface. The authors establish higher regularity of the singular set under their hypotheses without assuming a convex source.&lt;/p&gt;&lt;p&gt;&lt;a href="https://link.springer.com/article/10.1007/s00222-025-01353-w"&gt;Inventiones mathematicae 242, 1–44 2025&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>C²,α regularity of free boundaries in optimal transportation</title>
+      <link>https://aiage.pro/en.html#paper-free</link>
+      <guid isPermaLink="false">aiage.pro/en/paper-free</guid>
+      <description>&lt;p&gt;Shibing Chen, Jiakun Liu, Xu-Jia Wang&lt;/p&gt;&lt;p&gt;In partial transport the active region is part of the solution. Geometric estimates and the second boundary value problem for the Monge–Ampère equation yield C²,α regularity for the potential and the free boundary.&lt;/p&gt;&lt;p&gt;&lt;a href="https://onlinelibrary.wiley.com/doi/10.1002/cpa.22151"&gt;Communications on Pure and Applied Mathematics 77 (1), 731–794 2024&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Global regularity for the Monge-Ampère equation with natural boundary condition</title>
+      <link>https://aiage.pro/en.html#paper-ma</link>
+      <guid isPermaLink="false">aiage.pro/en/paper-ma</guid>
+      <description>&lt;p&gt;Shibing Chen, Jiakun Liu, Xu-Jia Wang&lt;/p&gt;&lt;p&gt;The natural boundary condition prescribes the image of the gradient. For two bounded convex domains with C¹,¹ boundaries, the authors derive global C²,α and W²,ᵖ estimates under the paper’s assumptions.&lt;/p&gt;&lt;p&gt;&lt;a href="https://annals.math.princeton.edu/2021/194-3/p04"&gt;Annals of Mathematics 194 (3), 745–793 2021&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>The Lₚ-Brunn-Minkowski inequality for p &lt; 1</title>
+      <link>https://aiage.pro/en.html#paper-brunn</link>
+      <guid isPermaLink="false">aiage.pro/en/paper-brunn</guid>
+      <description>&lt;p&gt;Shibing Chen, Yong Huang, Qi-Rui Li, Jiakun Liu&lt;/p&gt;&lt;p&gt;For origin-symmetric convex bodies the authors prove the inequality for p sufficiently close to 1 from below. They also treat the logarithmic case near the unit ball.&lt;/p&gt;&lt;p&gt;&lt;a href="https://doi.org/10.1016/j.aim.2020.107166"&gt;Advances in Mathematics 368, 107166 2020&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Partial W²,ᵖ regularity for optimal transport maps</title>
+      <link>https://aiage.pro/en.html#paper-partial</link>
+      <guid isPermaLink="false">aiage.pro/en/paper-partial</guid>
+      <description>&lt;p&gt;Shibing Chen, Alessio Figalli&lt;/p&gt;&lt;p&gt;For general costs and positive continuous densities the potential has local W²,ᵖ regularity away from a closed set of measure zero. The paper also treats costs close to the quadratic one.&lt;/p&gt;&lt;p&gt;&lt;a href="https://doi.org/10.1016/j.jfa.2017.02.025"&gt;Journal of Functional Analysis 272 (11), 4588–4605 2017&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
   </channel>
 </rss>
