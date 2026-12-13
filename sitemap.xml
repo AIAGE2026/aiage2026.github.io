@@ -1,9 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://aiage2026.github.io/</loc>
+    <loc>https://aiage.pro/</loc>
   </url>
   <url>
-    <loc>https://aiage2026.github.io/en.html</loc>
+    <loc>https://aiage.pro/en.html</loc>
+  </url>
+  <url>
+    <loc>https://aiage.pro/compare.html</loc>
   </url>
 </urlset>
