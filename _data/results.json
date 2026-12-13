@@ -1,0 +1,17 @@
+[
+  {
+    "kind": "preprint",
+    "year": 2026,
+    "zh": "固定面积或周长的正多边形上第一 Robin 特征值的单调性",
+    "en": "Monotonicity of the first Robin eigenvalue along regular polygons of fixed area or perimeter",
+    "authors": "Yijing Chen, Zhuo Cheng",
+    "noteZh": "固定正多边形的面积或周长，并保持 Robin 参数 α 不变。随着边数从 3 开始增加，第一 Robin 特征值在 α > 0 时严格递减，在 α < 0 时严格递增，在 α = 0 时恒为零。两种约束下，第一 Dirichlet 特征值均随边数增加而严格递减。",
+    "noteEn": "Consider regular polygons with the same area or the same perimeter, and fix the Robin parameter α. As the number of sides increases from three, the first Robin eigenvalue decreases strictly for α > 0, increases strictly for α < 0, and stays at zero for α = 0. Under either constraint, the first Dirichlet eigenvalue decreases strictly as the number of sides increases.",
+    "url": "https://arxiv.org/abs/2611.38664",
+    "arxiv": "2611.38664",
+    "doi": "10.48550/arXiv.2611.38664",
+    "venue": "arXiv",
+    "ref": "2611.38664",
+    "id": "r-95a1ee30c0b04837a1cf"
+  }
+]
