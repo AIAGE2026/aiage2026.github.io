@@ -3,8 +3,62 @@
   <channel>
     <title>aiage · 开放研究平台</title>
     <link>https://aiage.pro/</link>
-    <description>aiage 是开放研究平台，提供数学交互图解和论文导读。首期专题介绍最优传输、蒙日–安培方程和凸几何。</description>
+    <description>在 aiage 查阅数学论文和研究成果。按年份浏览期刊论文与预印本，查看作者、主要结论及原文链接。</description>
     <language>zh-cn</language>
     <atom:link href="https://aiage.pro/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>最优传输中奇异集的豪斯多夫维数</title>
+      <link>https://aiage.pro/#paper-haus</link>
+      <guid isPermaLink="false">aiage.pro/zh/paper-haus</guid>
+      <description>&lt;p&gt;Shibing Chen, Qi-Rui Li, Yuanyuan Li, Jiakun Liu, Xiaotian Wu&lt;/p&gt;&lt;p&gt;在光滑有界区域和光滑正密度等条件下，即使区域不凸，最优映射也只可能在豪斯多夫维数至多为 n − 1 的相对闭集上失去光滑性。&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2610.28228"&gt;arXiv 2610.28228 2026&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Cartan–Hadamard 流形上的等周不等式与常平均曲率超曲面</title>
+      <link>https://aiage.pro/#paper-iso</link>
+      <guid isPermaLink="false">aiage.pro/zh/paper-iso</guid>
+      <description>&lt;p&gt;Shibing Chen, Mohammad Ghomi, Peng Wang&lt;/p&gt;&lt;p&gt;这篇预印本研究三至九维完备、单连通且截面曲率非正的流形。作者通过常平均曲率超曲面的估计，给出欧氏最优常数的等周不等式。&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2609.20517"&gt;arXiv 2609.20517 2026&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>最优传输中的整体 W²,ᵖ 正则性</title>
+      <link>https://aiage.pro/#paper-global</link>
+      <guid isPermaLink="false">aiage.pro/zh/paper-global</guid>
+      <description>&lt;p&gt;Shibing Chen, Yuanyuan Li, Xianduo Wang&lt;/p&gt;&lt;p&gt;对两个有界凸域之间的二次代价传输，作者研究连续正密度下凸势函数的整体 W²,ᵖ 估计。区域边界无需额外的光滑性假设。&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2607.24666"&gt;arXiv 2607.24666 2026&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>用可容许影系证明三维对称 Mahler 不等式</title>
+      <link>https://aiage.pro/#paper-mahler</link>
+      <guid isPermaLink="false">aiage.pro/zh/paper-mahler</guid>
+      <description>&lt;p&gt;Shibing Chen, Yuanyuan Li, Dongmeng Xi, Zhefeng Xu&lt;/p&gt;&lt;p&gt;在三维空间中，关于原点对称的凸体与其极体的体积乘积至少为 32/3。这篇预印本借助对称可容许影系，给出这一已知不等式的新几何证明。&lt;/p&gt;&lt;p&gt;&lt;a href="https://arxiv.org/abs/2605.13795"&gt;arXiv 2605.13795 2026&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>最优传输中奇异集的正则性</title>
+      <link>https://aiage.pro/#paper-sing</link>
+      <guid isPermaLink="false">aiage.pro/zh/paper-sing</guid>
+      <description>&lt;p&gt;Shibing Chen, Jiakun Liu&lt;/p&gt;&lt;p&gt;当目标由两个互不相交的凸域组成时，最优映射可能在分界处发生跳跃。作者在文中的条件下证明了奇异集的高阶正则性，源域不必是凸的。&lt;/p&gt;&lt;p&gt;&lt;a href="https://link.springer.com/article/10.1007/s00222-025-01353-w"&gt;Inventiones mathematicae 242, 1–44 2025&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>最优传输中自由边界的 C²,α 正则性</title>
+      <link>https://aiage.pro/#paper-free</link>
+      <guid isPermaLink="false">aiage.pro/zh/paper-free</guid>
+      <description>&lt;p&gt;Shibing Chen, Jiakun Liu, Xu-Jia Wang&lt;/p&gt;&lt;p&gt;只运送部分质量时，参与传输的区域由问题本身决定。作者结合几何估计与蒙日–安培方程的第二边值问题，建立了势函数和自由边界的 C²,α 正则性。&lt;/p&gt;&lt;p&gt;&lt;a href="https://onlinelibrary.wiley.com/doi/10.1002/cpa.22151"&gt;Communications on Pure and Applied Mathematics 77 (1), 731–794 2024&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>自然边界条件下蒙日–安培方程的整体正则性</title>
+      <link>https://aiage.pro/#paper-ma</link>
+      <guid isPermaLink="false">aiage.pro/zh/paper-ma</guid>
+      <description>&lt;p&gt;Shibing Chen, Jiakun Liu, Xu-Jia Wang&lt;/p&gt;&lt;p&gt;自然边界条件要求梯度把源域映到目标域。作者在两个有界凸域的边界为 C¹,¹ 等条件下，建立了解的整体 C²,α 和 W²,ᵖ 正则性。&lt;/p&gt;&lt;p&gt;&lt;a href="https://annals.math.princeton.edu/2021/194-3/p04"&gt;Annals of Mathematics 194 (3), 745–793 2021&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>p &lt; 1 时的 Lₚ Brunn–Minkowski 不等式</title>
+      <link>https://aiage.pro/#paper-brunn</link>
+      <guid isPermaLink="false">aiage.pro/zh/paper-brunn</guid>
+      <description>&lt;p&gt;Shibing Chen, Yong Huang, Qi-Rui Li, Jiakun Liu&lt;/p&gt;&lt;p&gt;作者对原点对称凸体证明了 p 小于且充分接近 1 时的 Lₚ Brunn–Minkowski 不等式，也研究了接近单位球的凸体的对数情形。&lt;/p&gt;&lt;p&gt;&lt;a href="https://doi.org/10.1016/j.aim.2020.107166"&gt;Advances in Mathematics 368, 107166 2020&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>最优传输映射的部分 W²,ᵖ 正则性</title>
+      <link>https://aiage.pro/#paper-partial</link>
+      <guid isPermaLink="false">aiage.pro/zh/paper-partial</guid>
+      <description>&lt;p&gt;Shibing Chen, Alessio Figalli&lt;/p&gt;&lt;p&gt;对一般代价函数和连续正密度，作者证明势函数在零测度闭奇异集之外具有局部 W²,ᵖ 正则性，并讨论接近二次代价时的整体估计。&lt;/p&gt;&lt;p&gt;&lt;a href="https://doi.org/10.1016/j.jfa.2017.02.025"&gt;Journal of Functional Analysis 272 (11), 4588–4605 2017&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
   </channel>
 </rss>
