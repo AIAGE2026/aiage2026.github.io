@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "kind": "preprint",
+    "year": 2026,
+    "zh": "固定 Dirichlet 能量下的边界通量与正负参数下的多边形 Robin Saint–Venant 不等式",
+    "en": "Boundary flux at fixed Dirichlet energy and the polygonal Robin Saint–Venant inequality of either sign",
+    "authors": "Yijing Chen, Zhuo Cheng, Hang Yang",
+    "noteZh": "设 Ω 是边数不超过 n 的简单多边形，σ₁(Ω) 是其首个正 Steklov 特征值。当 β > 0 时，Ω 的 Robin 扭转刚度不超过与 Ω 等面积的正 n 边形的扭转刚度，后者又不超过与 Ω 等周长的正 n 边形的扭转刚度。当 −σ₁(Ω) < β < 0 时，两个不等式均反向。若 Robin 问题在 β = −σ₁(Ω) 时可解，反向不等式在该端点仍成立。任一等号成立当且仅当 Ω 是正 n 边形。",
+    "noteEn": "Let Ω be a simple polygon with at most n sides and first positive Steklov eigenvalue σ₁(Ω). For β > 0, the Robin torsional rigidity of Ω is bounded above by that of the regular n-gon with the same area as Ω, which in turn is bounded above by that of the regular n-gon with the same perimeter as Ω. Both inequalities reverse for −σ₁(Ω) < β < 0 and at β = −σ₁(Ω) whenever the Robin problem is solvable there. Equality in either comparison holds exactly when Ω is a regular n-gon.",
+    "url": "https://aiage.pro/papers/2026/r-6b5c534dc51d4440a676.pdf",
+    "arxiv": "",
+    "doi": "",
+    "venue": "",
+    "ref": "",
+    "id": "r-6b5c534dc51d4440a676",
+    "pdfSha256": "5ae84bf97a4253de6292d3b39bd0643c152ac65d2f39755b6b49ac211e49dee1",
+    "pdf": "https://aiage.pro/papers/2026/r-6b5c534dc51d4440a676.pdf"
+  }
+]
