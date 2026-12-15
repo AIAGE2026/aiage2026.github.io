@@ -197,6 +197,7 @@ h2{font-size:clamp(26px,2.15vw,34px);line-height:1.35;font-weight:650;letter-spa
 .all-link:hover svg{translate:4px}.back-link:hover svg{translate:-4px}
 .latest .years{margin-top:10px}
 .site .year{letter-spacing:0}
+.site .paper-link{display:block}
 .site .titleline h3{font-size:clamp(19px,1.47vw,22px);line-height:1.5;font-weight:650;letter-spacing:-.012em;text-wrap:pretty}
 .site .references{margin-top:9px;column-gap:26px}
 .site .references a{display:inline-flex;gap:6px}
