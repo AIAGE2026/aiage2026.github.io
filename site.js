@@ -2,9 +2,12 @@
 (() => {
   const en = document.documentElement.lang === 'en';
   const jump = document.querySelector('nav [href="#results"]');
+  const language = document.querySelector('nav .language');
   function updateNav() {
+    const inResults = location.hash === '#results' || location.hash.startsWith('#paper-');
+    if (language) language.hash = inResults ? location.hash : '';
     document.querySelectorAll('.nav-item').forEach(a => {
-      if ((a === jump) === (location.hash === '#results' || location.hash.startsWith('#paper-'))) a.setAttribute('aria-current','location');
+      if ((a === jump) === inResults) a.setAttribute('aria-current','location');
       else a.removeAttribute('aria-current');
     });
   }
