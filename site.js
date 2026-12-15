@@ -1,18 +1,35 @@
 'use strict';
 (() => {
   const en = document.documentElement.lang === 'en';
-  const jump = document.querySelector('nav [href="#results"]');
   const language = document.querySelector('nav .language');
-  function updateNav() {
-    const inResults = location.hash === '#results' || location.hash.startsWith('#paper-');
-    if (language) language.hash = inResults ? location.hash : '';
-    document.querySelectorAll('.nav-item').forEach(a => {
-      if ((a === jump) === inResults) a.setAttribute('aria-current','location');
-      else a.removeAttribute('aria-current');
+  if (document.body.classList.contains('front')) {
+    function followOldLink() {
+      const paper = /^#paper-([a-z0-9][-a-z0-9]*)$/.exec(location.hash);
+      if (paper || location.hash === '#results') {
+        location.replace('papers/' + (paper ? paper[1] + '/' : '') + (en ? '' : 'zh.html'));
+      }
+    }
+    window.addEventListener('hashchange', followOldLink);
+    followOldLink();
+  }
+  const copy = document.querySelector('.copy-link');
+  if (copy && navigator.clipboard?.writeText) {
+    copy.hidden = false;
+    const label = copy.querySelector('span');
+    const original = label.textContent;
+    let reset;
+    copy.addEventListener('click', async () => {
+      const url = document.querySelector('link[rel=canonical]').href;
+      try {
+        await navigator.clipboard.writeText(url);
+        label.textContent = copy.dataset.copied;
+        clearTimeout(reset);
+        reset = setTimeout(() => { label.textContent = original; }, 1800);
+      } catch {
+        window.prompt(original, url);
+      }
     });
   }
-  window.addEventListener('hashchange', updateNav);
-  updateNav();
 
   const tools = document.querySelector('.catalog-tools');
   if (tools) {
@@ -28,7 +45,9 @@
     const rows = [...document.querySelectorAll('article[data-index]')].map(node => ({
       node, kind: node.dataset.type, words: normalize(node.dataset.index)
     }));
-    let chosen = 'all';
+    const query = new URLSearchParams(location.search);
+    let chosen = filters.find(b => b.dataset.filter === query.get('type'))?.dataset.filter || 'all';
+    search.value = query.get('q') || '';
     function updateList() {
       const tokens = search.value.trim().split(/\s+/).map(normalize).filter(Boolean);
       let seen = 0;
@@ -50,6 +69,14 @@
       clear.hidden = !search.value;
       empty.hidden = seen !== 0;
       matches.textContent = en ? seen + (seen===1 ? ' result' : ' results') : '共 ' + seen + ' 项';
+      const params = new URLSearchParams();
+      if (search.value.trim()) params.set('q',search.value.trim());
+      if (chosen !== 'all') params.set('type',chosen);
+      const suffix = params.toString() ? '?' + params.toString() : '';
+      language.search = suffix;
+      if (location.search !== suffix && location.protocol !== 'file:') {
+        history.replaceState(null,'',location.pathname+suffix+location.hash);
+      }
     }
     for (const button of filters) button.addEventListener('click', () => {
       chosen = button.dataset.filter;
@@ -83,7 +110,8 @@
     respectLink();
   }
 
-  const canvas = document.querySelector('canvas');
+  const canvas = document.querySelector('.model canvas');
+  if (!canvas) return;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const {sin, cos, PI, hypot, min, max, round} = Math;

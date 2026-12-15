@@ -14,6 +14,8 @@
     "ref": "",
     "id": "r-6b5c534dc51d4440a676",
     "pdfSha256": "5ae84bf97a4253de6292d3b39bd0643c152ac65d2f39755b6b49ac211e49dee1",
-    "pdf": "https://aiage.pro/papers/2026/r-6b5c534dc51d4440a676.pdf"
+    "pdf": "https://aiage.pro/papers/2026/r-6b5c534dc51d4440a676.pdf",
+    "findingEn": "For −σ₁(Ω) < β < 0, the polygonal isoperimetric deficit gives an explicit lower bound for Tᵦ(Ω) − Tᵦ(R), where R is the regular n-gon of the same area. The proof for both signs of β uses a linear transfer of boundary fluxes that preserves source strength and Dirichlet energy.",
+    "findingZh": "当 −σ₁(Ω) < β < 0 时，多边形等周亏量给出了 Tᵦ(Ω) − Tᵦ(R) 的显式下界，其中 R 为与 Ω 等面积的正 n 边形。对正、负两种参数，证明都采用保持源强度和 Dirichlet 能量的边界通量线性传递。"
   }
 ]
