@@ -14,7 +14,13 @@
     "id": "r-83ce4dc5657644fdb3ed",
     "pdfSha256": "44027bcf95a339c58e9db8206b44471749db7aa910bd3c6889434f2c66216ee2",
     "pdf": "https://aiage.pro/papers/2026/r-83ce4dc5657644fdb3ed.pdf",
-    "pdfRevision": "87eea7a1bcff80389c85d52a542c68fb0306dc9e"
+    "pdfUploads": [
+      {
+        "uploadedAt": "2026-12-16T11:04:51+08:00",
+        "sha256": "44027bcf95a339c58e9db8206b44471749db7aa910bd3c6889434f2c66216ee2"
+      }
+    ],
+    "pdfRevision": "ee37d17f555afa5846f1e9b6d839157d1a91c0a4"
   },
   {
     "en": "Boundary flux at fixed Dirichlet energy and the polygonal Robin Saint–Venant inequality of either sign",
@@ -34,6 +40,20 @@
     "id": "r-6b5c534dc51d4440a676",
     "pdfSha256": "78b830eb18148b754145c3c745e68efead9d5f107c06318a7d55f8a31d8c1da0",
     "pdf": "https://aiage.pro/papers/2026/r-6b5c534dc51d4440a676.pdf",
-    "pdfRevision": "87eea7a1bcff80389c85d52a542c68fb0306dc9e"
+    "pdfUploads": [
+      {
+        "uploadedAt": "2026-12-15T13:35:52+08:00",
+        "sha256": "5ae84bf97a4253de6292d3b39bd0643c152ac65d2f39755b6b49ac211e49dee1"
+      },
+      {
+        "uploadedAt": "2026-12-15T16:51:02+08:00",
+        "sha256": "5fa6b0f4ae2cbe219ceb05705c19e82bd34c33c9a6203420fc1882dd4b5afab7"
+      },
+      {
+        "uploadedAt": "2026-12-15T19:45:03+08:00",
+        "sha256": "78b830eb18148b754145c3c745e68efead9d5f107c06318a7d55f8a31d8c1da0"
+      }
+    ],
+    "pdfRevision": "ee37d17f555afa5846f1e9b6d839157d1a91c0a4"
   }
 ]
