@@ -12,6 +12,46 @@
     window.addEventListener('hashchange', followOldLink);
     followOldLink();
   }
+  // A cross-origin "download" attribute alone can open a PDF in a new viewer.
+  // Keep the raw link usable without scripts and use the site copy if GitHub is unavailable.
+  for (const link of document.querySelectorAll('a.archive-download')) {
+    if (!window.fetch || !window.AbortController || !window.crypto?.subtle) continue;
+    const label = link.querySelector('span');
+    const original = label.textContent;
+    link.addEventListener('click', async event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      if (link.hasAttribute('aria-busy')) return;
+      link.setAttribute('aria-busy','true');
+      label.textContent = en ? 'Downloading…' : '正在下载…';
+      const cancel = new AbortController();
+      const timeout = setTimeout(() => cancel.abort(), 20000);
+      const save = document.createElement('a');
+      save.download = new URL(link.href).pathname.split('/').pop();
+      let local;
+      try {
+        const response = await fetch(link.href, {signal: cancel.signal, credentials: 'omit', referrerPolicy: 'no-referrer'});
+        if (!response.ok) throw new Error();
+        const bytes = await response.arrayBuffer();
+        const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+        const hex = Array.from(hash, b => b.toString(16).padStart(2, '0')).join('');
+        if (hex !== link.dataset.sha256) throw new Error();
+        local = URL.createObjectURL(new Blob([bytes], {type:'application/pdf'}));
+        save.href = local;
+      } catch {
+        save.href = link.dataset.fallback;
+      } finally {
+        clearTimeout(timeout);
+        label.textContent = original;
+        link.removeAttribute('aria-busy');
+      }
+      document.body.append(save);
+      save.click();
+      save.remove();
+      if (local) setTimeout(() => URL.revokeObjectURL(local), 60000);
+    });
+  }
+
   const copy = document.querySelector('.copy-link');
   if (copy && navigator.clipboard?.writeText) {
     copy.hidden = false;

@@ -13,7 +13,8 @@
     "year": 2026,
     "id": "r-83ce4dc5657644fdb3ed",
     "pdfSha256": "44027bcf95a339c58e9db8206b44471749db7aa910bd3c6889434f2c66216ee2",
-    "pdf": "https://aiage.pro/papers/2026/r-83ce4dc5657644fdb3ed.pdf"
+    "pdf": "https://aiage.pro/papers/2026/r-83ce4dc5657644fdb3ed.pdf",
+    "pdfRevision": "87eea7a1bcff80389c85d52a542c68fb0306dc9e"
   },
   {
     "en": "Boundary flux at fixed Dirichlet energy and the polygonal Robin Saint–Venant inequality of either sign",
@@ -32,6 +33,7 @@
     "findingZh": "当 −σ₁(Ω) < β < 0 时，多边形等周亏量给出了 Tᵦ(Ω) − Tᵦ(R) 的显式下界，其中 R 为与 Ω 等面积的正 n 边形。对正、负两种参数，证明都采用保持源强度和 Dirichlet 能量的边界通量线性传递。",
     "id": "r-6b5c534dc51d4440a676",
     "pdfSha256": "78b830eb18148b754145c3c745e68efead9d5f107c06318a7d55f8a31d8c1da0",
-    "pdf": "https://aiage.pro/papers/2026/r-6b5c534dc51d4440a676.pdf"
+    "pdf": "https://aiage.pro/papers/2026/r-6b5c534dc51d4440a676.pdf",
+    "pdfRevision": "87eea7a1bcff80389c85d52a542c68fb0306dc9e"
   }
 ]
