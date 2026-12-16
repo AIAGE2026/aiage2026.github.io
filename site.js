@@ -75,69 +75,45 @@
   if (tools) {
     const search = document.querySelector('#find');
     const clear = document.querySelector('#clear');
-    const filters = [...tools.querySelectorAll('[data-filter]')];
-    const groups = [...document.querySelectorAll('.year-group')];
     const empty = document.querySelector('.nothing');
     const matches = document.querySelector('#matches');
     const normalize = text => text.normalize('NFKD').toLowerCase()
       .replace(/[\u0300-\u036f]/g,'').replace(/[\u2010-\u2015−]/g,'-')
       .replace(/[.,\s_:/\\^(){}-]+/g,'');
     const rows = [...document.querySelectorAll('article[data-index]')].map(node => ({
-      node, kind: node.dataset.type, words: normalize(node.dataset.index)
+      node, words: normalize(node.dataset.index)
     }));
     const query = new URLSearchParams(location.search);
-    let chosen = filters.find(b => b.dataset.filter === query.get('type'))?.dataset.filter || 'all';
     search.value = query.get('q') || '';
     function updateList() {
       const tokens = search.value.trim().split(/\s+/).map(normalize).filter(Boolean);
       let seen = 0;
-      const counts = {all:0};
-      for (const {node,kind,words} of rows) {
-        const hit = tokens.every(part => words.includes(part));
-        if (hit) {
-          counts.all += 1;
-          counts[kind] = (counts[kind] || 0) + 1;
-        }
-        node.hidden = !hit || chosen !== 'all' && chosen !== kind;
+      for (const {node,words} of rows) {
+        node.hidden = !tokens.every(part => words.includes(part));
         if (!node.hidden) seen++;
-      }
-      for (const group of groups) group.hidden = !group.querySelector('article:not([hidden])');
-      for (const button of filters) {
-        button.setAttribute('aria-pressed', String(button.dataset.filter === chosen));
-        button.querySelector('span').textContent = counts[button.dataset.filter] || 0;
       }
       clear.hidden = !search.value;
       empty.hidden = seen !== 0;
       matches.textContent = en ? seen + (seen===1 ? ' result' : ' results') : '共 ' + seen + ' 项';
       const params = new URLSearchParams();
       if (search.value.trim()) params.set('q',search.value.trim());
-      if (chosen !== 'all') params.set('type',chosen);
       const suffix = params.toString() ? '?' + params.toString() : '';
       language.search = suffix;
       if (location.search !== suffix && location.protocol !== 'file:') {
         history.replaceState(null,'',location.pathname+suffix+location.hash);
       }
     }
-    for (const button of filters) button.addEventListener('click', () => {
-      chosen = button.dataset.filter;
-      updateList();
-    });
     search.addEventListener('input',updateList);
-    clear.addEventListener('click',() => {
+    function resetSearch() {
       search.value = '';
       updateList();
       search.focus({preventScroll:true});
-    });
-    document.querySelector('#reset-search').addEventListener('click',() => {
-      search.value = '';
-      chosen = 'all';
-      updateList();
-      filters[0].focus({preventScroll:true});
-    });
+    }
+    clear.addEventListener('click',resetSearch);
+    document.querySelector('#reset-search').addEventListener('click',resetSearch);
     function respectLink() {
       const paper = document.getElementById(location.hash.slice(1));
       if (paper && paper.matches('article[data-index]') && paper.hidden) {
-        chosen = 'all';
         search.value = '';
         updateList();
         paper.scrollIntoView({block:'start'});
