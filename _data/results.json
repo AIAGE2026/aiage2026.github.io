@@ -1,28 +1,5 @@
 [
   {
-    "en": "The honeycomb conjecture for minimax spectral partitions",
-    "authors": "Yi’an Zhang",
-    "noteEn": "For an open set Ω ⊂ ℝ² of finite positive area, let ℒₙ(Ω) denote the infimum of the largest first Dirichlet eigenvalue among n pairwise disjoint nonempty open subsets of Ω. We prove that |Ω|ℒₙ(Ω)/n converges as n → ∞ to the first Dirichlet eigenvalue of the regular hexagon of unit area. We also obtain a finite-n lower bound with an explicit boundary correction for convex polygons and a sharp bound for periodic packings.\n\nSince disjoint cells can have overlapping convex hulls, we compare connected subsets of each cell with convex polygons, assigning a price to area and a charge to each side in excess of six. At any fixed price Euler’s formula controls the sum over the packing. For a single cell, we obtain the sharp bound by averaging over prices with a weight derived from the squared normal derivative of the hexagonal ground state.",
-    "findingEn": "The cells need not be convex, have equal area, or cover the domain. For a periodic packing with n cells per fundamental domain of area A, the largest first Dirichlet eigenvalue is at least nΓ/A, where Γ is the first Dirichlet eigenvalue of a unit-area regular hexagon. The regular hexagonal tiling attains this bound.",
-    "url": "https://aiage.pro/papers/2026/r-83ce4dc5657644fdb3ed.pdf",
-    "arxiv": "",
-    "doi": "",
-    "venue": "",
-    "ref": "",
-    "kind": "preprint",
-    "year": 2026,
-    "id": "r-83ce4dc5657644fdb3ed",
-    "pdfSha256": "44027bcf95a339c58e9db8206b44471749db7aa910bd3c6889434f2c66216ee2",
-    "pdf": "https://aiage.pro/papers/2026/r-83ce4dc5657644fdb3ed.pdf",
-    "pdfUploads": [
-      {
-        "uploadedAt": "2026-12-16T11:04:51+08:00",
-        "sha256": "44027bcf95a339c58e9db8206b44471749db7aa910bd3c6889434f2c66216ee2"
-      }
-    ],
-    "pdfRevision": "ee37d17f555afa5846f1e9b6d839157d1a91c0a4"
-  },
-  {
     "en": "Boundary flux at fixed Dirichlet energy and the polygonal Robin Saint–Venant inequality of either sign",
     "authors": "Yijing Chen, Zhuo Cheng, Hang Yang",
     "noteEn": "Let Ω be a simple polygon with at most n sides, and let R and Rᴾ be the regular n-gons with the same area and perimeter as Ω, respectively. For β > 0 we prove that the Robin torsional rigidity satisfies Tᵦ(Ω) ≤ Tᵦ(R) ≤ Tᵦ(Rᴾ). Both inequalities reverse for −σ₁(Ω) < β < 0, where σ₁(Ω) is the first positive Steklov eigenvalue. The reversed inequalities extend to β = −σ₁(Ω) whenever the torsion problem is solvable there. Otherwise Tᵦ(Ω) has a simple pole at this endpoint. Equality in either comparison characterizes the regular n-gon. For negative β in the comparison range we bound Tᵦ(Ω) − Tᵦ(R) from below in terms of the polygonal isoperimetric deficit.\n\nThe proof uses a linear contraction of boundary fluxes that preserves source strength and Dirichlet energy. The minimum boundary cost at fixed energy determines both the first Steklov threshold and the residue there. For each fixed b > 0 and every sufficiently large k, the signed integral Tᵦ(Ω) at β = −b takes every real value under the constraint σₖ(Ω) < b < σₖ₊₁(Ω), even among convex tangential n-gons of prescribed area or perimeter.",
@@ -54,6 +31,6 @@
         "sha256": "78b830eb18148b754145c3c745e68efead9d5f107c06318a7d55f8a31d8c1da0"
       }
     ],
-    "pdfRevision": "ee37d17f555afa5846f1e9b6d839157d1a91c0a4"
+    "pdfRevision": "83ad543e608e78fdbf5b4b9ae77e2704a752f9eb"
   }
 ]
