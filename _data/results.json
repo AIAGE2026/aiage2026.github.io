@@ -1,5 +1,31 @@
 [
   {
+    "en": "On the Fejes Tóth problem in dimension three",
+    "authors": "Shibing Chen, Yeyao Hu, Zhe-Feng Xu",
+    "noteEn": "We prove that the sum of the pairwise angles of N unoriented lines through the origin in ℝ³ is at most (π/2)⌊N²/3⌋. A quadratic inequality for each viewing direction gives the exact integer rounding after spherical averaging. Its proof uses intervals and the cyclic order of a planar projection. Equality forces all the lines into a plane and its normal. We classify the finite maximizers and show that the maximizing probability measures are exactly the mixtures of uniform orthogonal frames sharing one axis.",
+    "url": "https://aiage.pro/papers/2026/r-bdd2136921964862a0f5.pdf",
+    "arxiv": "",
+    "doi": "",
+    "venue": "",
+    "ref": "",
+    "kind": "preprint",
+    "year": 2026,
+    "supplements": {
+      "tex": "bfa582223ce8ca03ec12a953edd577b420052bf2a294ed8b6fb2152493260689",
+      "lean.zip": "cfab323bb1905f027a54c359953c285cd67cda09c6b556a8e652d7d0dff3acb8"
+    },
+    "id": "r-bdd2136921964862a0f5",
+    "pdfSha256": "63b077e18b5ace40a3a7714e70915f003acbf8ee7b69973f460c18b9256bc0a8",
+    "pdfUploads": [
+      {
+        "uploadedAt": "2026-12-20T01:36:44+08:00",
+        "sha256": "63b077e18b5ace40a3a7714e70915f003acbf8ee7b69973f460c18b9256bc0a8"
+      }
+    ],
+    "pdf": "https://aiage.pro/papers/2026/r-bdd2136921964862a0f5.pdf",
+    "pdfRevision": "433baf54a5318a9a5c5f306c1b2af0d832afdd69"
+  },
+  {
     "en": "The Sharp Perimeter Inequality for the First Neumann Eigenvalue of Planar Convex Domains",
     "authors": "Zhuo Cheng",
     "noteEn": "Let Ω be a bounded planar convex domain of area A, perimeter P and first positive Neumann eigenvalue μ₁. We prove the conjecture of Henrot, Lemenant and Lucardesi that P²μ₁ ≤ 16π², with equality precisely for squares and equilateral triangles. In the spectral diagram Q = 4πA/P², Y = Aμ₁/(4π), the two extremizers lie on the same supporting line Y = Q at distinct abscissae.\n\nWe couple Q with the modulus m of the second Fourier moment of the outer unit normal with respect to normalized arclength. On rectangles approaching a square, π/4 − Q = πm²/4 whereas P²μ₁/(16π²) = 1 − 2m + O(m²). An anisotropically weighted pair of Rayleigh trials gives an affine upper bound m ≤ U(Q) for Y ≥ Q and Aμ₁ ≥ 9. At an affine maximum with P²μ₁ ≥ 16π² the eigenvalue is double.\n\nDiameter and area estimates confine any further maximizer to 0.7288 < Q < 0.779. Bounds on the areas of maximal inscribed triangles and quadrilaterals, combined with the contact chords of the minimum-area enclosing ellipse, give m > G(Q) = 0.151 + (35/12)(0.779 − Q) at such a representative. The strict separation G(Q) − U(Q) > 0.00517 throughout this interval yields the contradiction. The proof includes computer-assisted verifications of finite inequalities.",
@@ -20,7 +46,7 @@
       }
     ],
     "pdf": "https://aiage.pro/papers/2026/r-773decfcb1264f2e931a.pdf",
-    "pdfRevision": "f2056efe4a90f44239b25fdd907bf1000fc4407d"
+    "pdfRevision": "433baf54a5318a9a5c5f306c1b2af0d832afdd69"
   },
   {
     "en": "Boundary flux at fixed Dirichlet energy and the polygonal Robin Saint–Venant inequality of either sign",
@@ -54,6 +80,6 @@
         "sha256": "78b830eb18148b754145c3c745e68efead9d5f107c06318a7d55f8a31d8c1da0"
       }
     ],
-    "pdfRevision": "f2056efe4a90f44239b25fdd907bf1000fc4407d"
+    "pdfRevision": "433baf54a5318a9a5c5f306c1b2af0d832afdd69"
   }
 ]
