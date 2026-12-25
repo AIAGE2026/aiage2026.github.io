@@ -1,0 +1,1013 @@
+On the Fejes Tóth problem in dimension three
+Shibing Chen, Yeyao Hu, Zhe-Feng Xu
+2026
+https://aiage.pro/papers/r-bdd2136921964862a0f5/
+PDF: https://aiage.pro/papers/2026/r-bdd2136921964862a0f5.pdf
+
+Abstract
+We prove that the sum of the pairwise angles of N unoriented lines through the origin in ℝ³ is at most (π/2)⌊N²/3⌋. A quadratic inequality for each viewing direction gives the exact integer rounding after spherical averaging. Its proof uses intervals and the cyclic order of a planar projection. Equality forces all the lines into a plane and its normal. We classify the finite maximizers and show that the maximizing probability measures are exactly the mixtures of uniform orthogonal frames sharing one axis.
+
+Full paper (LaTeX source)
+% !TeX program = pdflatex
+\documentclass[reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+
+\hypersetup{
+  pdftitle={On the Fejes T\'oth problem in dimension three},
+  pdfauthor={Shibing Chen, Yeyao Hu, Zhe-Feng Xu},
+  pdfsubject={An analytic proof of the sharp finite and measure bounds with equality}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\J}{\mathcal J}
+\newcommand{\one}{\mathbf 1}
+
+\definecolor{ink}{gray}{0.10}
+\definecolor{accent}{gray}{0.23}
+
+\begin{document}
+
+\title{On the Fejes T\'oth problem in dimension three}
+
+\author{Shibing Chen}
+
+\author{Yeyao Hu}
+
+\author{Zhe-Feng Xu}
+
+\begin{abstract}
+We prove that the sum of the pairwise angles of $N$ unoriented lines
+through the origin in $\R^3$ is at most $(\pi/2)\lfloor N^2/3\rfloor$.
+A quadratic inequality for each viewing direction gives the exact integer
+rounding after spherical averaging. Its proof uses intervals and the cyclic
+order of a planar projection. Equality forces all the lines into a plane
+and its normal. We classify the finite maximizers and show that the
+maximizing probability measures are exactly the mixtures of uniform
+orthogonal frames sharing one axis.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:statements}
+In 1959, L\'aszl\'o Fejes T\'oth~\cite{FejesToth1959} conjectured that the sum of the
+pairwise angles of $N$ lines through the origin in $\R^3$ is maximized by
+distributing the lines as evenly as possible among three mutually
+perpendicular axes. Theorem~\ref{thm:finite} resolves Fejes T\'oth's
+original conjecture for every $N$ and characterizes all maximizing
+configurations. Theorem~\ref{thm:measure} settles the corresponding problem
+for probability measures on $\RP^2$ (see \cite[Conjecture~1.2]{BM}).
+
+We allow repeated lines and count each label separately.
+For lines $X,Y$ with unit representatives $x,y$ put
+\[
+  \ang(X,Y)=\arccos|x\cdot y|,\qquad
+  d(X,Y)=\frac{2}{\pi}\ang(X,Y),\qquad \kappa=1-d .
+\]
+
+\begin{theorem}[Finite lists]\label{thm:finite}
+For any $N\ge 1$ lines in $\R^3$ through the origin,
+\begin{equation}\label{eq:finite}
+  \sum_{1\le i<j\le N}\ang(X_i,X_j)
+  \le \frac{\pi}{2}\left\lfloor N^2/3\right\rfloor .
+\end{equation}
+Equality holds if and only if there is a line $p$ such that every label
+is $p$ or lies in $p^\perp$ and, for almost every division of
+the projective circle of $p^\perp$ into two semicircles, the three counts
+at $p$ and in the two semicircles differ pairwise by at most one.
+\end{theorem}
+
+This circle has circumference $\pi$. We use half-open semicircles of
+length $\pi/2$ with uniform starting angle. Equivalently, the number of planar
+labels is $\lfloor 2N/3\rfloor$ or $\lceil 2N/3\rceil$, and almost every
+cut splits these labels as evenly as possible. For instance, with $N=6$
+we may take two copies of $p$ and two perpendicular pairs in the plane.
+The pairs can rotate independently.
+
+\begin{theorem}[Probability measures]\label{thm:measure}
+Every Borel probability measure $\mu$ on $\RP^2$ satisfies
+\begin{equation}\label{eq:measure}
+  \iint\ang(X,Y)\dd\mu(X)\dd\mu(Y)\le\frac{\pi}{3}.
+\end{equation}
+Equality holds exactly for $\mu=\tfrac13\delta_p+\tfrac23\nu$, where
+$\nu$ is a probability measure on the projective circle of $p^\perp$
+invariant under the map $R$ taking each line to its planar perpendicular.
+\end{theorem}
+
+\subsection*{The integer parameter}
+For the ordered sum, including the diagonal, we have
+\[
+ Q=\sum_{i,j}\kappa(X_i,X_j)=N^2-2\sum_{i<j}d(X_i,X_j).
+\]
+We need $Q\ge\lceil N^2/3\rceil$. The extra $2/3$ over $N^2/3$ when
+$3\nmid N$ comes from keeping the integer $k$ in the identity
+\begin{equation}\label{eq:round}
+ \left\lceil N^2/3\right\rceil
+   =\max_{k\in\mathbb Z_{\ge0}}\{(2k+1)N-3k(k+1)\}.
+\end{equation}
+Consecutive differences show that $k$ is optimal for $3k\le N\le 3k+3$.
+We will prove each affine bound by averaging a pointwise inequality in
+which $k$ counts the rows of an interval construction. Within a row we
+use the cyclic order of the lines as seen from a fixed direction.
+Across rows we sort interval endpoints so that the cost assigned to
+each pair is used at most once.
+
+\section{A quadratic inequality in a viewing direction}\label{sec:kernel}
+Fix $u\in\R^3$, write $L=\|u\|^2$, and orient the representatives so that
+$\alpha_i=u\cdot x_i\ge0$. Set $t_i=\alpha_i^2$, $p_i=L-t_i$ and
+$c_{ij}=x_i\cdot x_j$. With $z_+=\max(z,0)$ define
+\begin{equation}\label{eq:kernel}
+ H_{ij}(u)=\min_{b,e\ge0}
+ \big\{(\alpha_i-b)^2+(\alpha_j-e)^2+2(c_{ij})_+be\big\}.
+\end{equation}
+Truncation to $b\le\alpha_i$, $e\le\alpha_j$ preserves the minimum.
+Thus $0\le H_{ij}\le\min(t_i,t_j)$, $H_{ii}=t_i$, and $H$ is continuous
+even when orientations change, since then one projection vanishes.
+For a set $V$ of labels write
+\[
+  \J(V)=\sum_{\{i,j\}\subset V}H_{ij},\qquad
+  F_k(V)=k\sum_{i\in V}t_i-\J(V),\qquad C_k=\binom{k+1}{2}.
+\]
+The sum in $\J$ runs over unordered pairs of distinct labels.
+
+\begin{proposition}\label{prop:pointwise}
+For every integer $k\ge0$ and every $u\in\R^3$,
+\begin{equation}\label{eq:layer}
+                  F_k(V)\le C_k L .
+\end{equation}
+\end{proposition}
+
+\subsection*{The two-line calculation}
+For $c=c_{ij}\le0$ the minimum is zero. For $c>0$ it is
+\begin{equation}\label{eq:pair}
+ H_{ij}=\begin{cases}
+ t_i & \alpha_i\le c\alpha_j,\\
+ t_j & \alpha_j\le c\alpha_i,\\
+ t_i-(\alpha_i-c\alpha_j)^2/(1-c^2) & \text{otherwise}.
+ \end{cases}
+\end{equation}
+The first two minima occur at $(0,\alpha_j)$ and $(\alpha_i,0)$.
+In the third case the critical point is
+$(\alpha_i-c\alpha_j,\alpha_j-c\alpha_i)/(1-c^2)$.
+
+Assume for the moment that the projections are positive. A label $j$
+\emph{covers} $i$ if $H_{ij}=t_i$. A pair is \emph{free} if neither
+label covers the other. Put
+\[
+     Z_i=x_i/\alpha_i,\qquad y_i=Z_i-u/L\in u^\perp .
+\]
+Since $Z_i\cdot Z_j=c_{ij}/(\alpha_i\alpha_j)$ and $\|Z_i\|^2=1/t_i$,
+a pair is free precisely when
+\begin{equation}\label{eq:free}
+ y_i\cdot y_j<\min(\|y_i\|^2,\|y_j\|^2).
+\end{equation}
+Thus free labels have distinct azimuths, the directions of $y_i,y_j$.
+We will also use
+\begin{equation}\label{eq:segment}
+ H_{ij}=\left(t_i+t_j-\max_{Z\in[Z_i,Z_j]}\|Z\|^{-2}\right)_+
+                  \ge t_i+t_j-L .
+\end{equation}
+With $c$ in place of $c_+$, the objective in \eqref{eq:kernel} is
+$t_i+t_j-2u\cdot w+\|w\|^2$ for $w=bx_i+ex_j$. Write $w=\rho Z$,
+$Z\in[Z_i,Z_j]$, $\rho\ge0$. Then $u\cdot Z=1$, and minimizing in
+$\rho$ gives \eqref{eq:segment}. When $c<0$ the signed minimum is
+negative by taking $(b,e)=(\alpha_i,\alpha_j)$, which accounts for the
+positive part. The lower bound also holds for zero projections.
+
+\begin{lemma}[Averaging]\label{lem:average}
+For uniform $u$ on the unit sphere,
+$3\E t_i=1$ and $3\E H_{ij}=\kappa(X_i,X_j)$.
+\end{lemma}
+\begin{proof}
+First take $u$ uniform on the unit circle in a plane containing the pair.
+Use projective angles $0,\theta$ for the lines with $0\le\theta\le\pi/2$,
+and $\varphi\in[0,\pi)$ for $u$. On $[0,\theta]$ the direction lies in
+the cone of the two representatives, so $H=\cos^2\varphi+
+\cos^2(\theta-\varphi)-1$. On $[\theta,\pi/2]$ the nearer line covers
+the farther, giving $H=\cos^2\varphi$. On $[\pi/2,\pi/2+\theta]$
+we have $H=0$, and on the last arc $H=\cos^2(\varphi-\theta)$.
+Thus
+\[
+    \int_0^\pi H\dd\varphi=2\int_0^{\pi/2}\cos^2\varphi\dd\varphi-\theta
+                   =\pi/2-\theta .
+\]
+This gives $2\E H=\kappa$ and $2\E t_i=1$ in the plane.
+For a spherical direction the planar projection has uniform direction
+independent of its squared length, whose mean is $2/3$ by symmetry.
+Both functions are homogeneous of degree two in this projection.
+\end{proof}
+
+For the full list, $6\E F_k=(2k+1)N-Q$ since the diagonal contributes $N$
+to $Q$. In particular, for $N=3k+s$ with $s\in\{1,2,3\}$, \eqref{eq:round} gives
+\begin{equation}\label{eq:gap}
+  Q-\lceil N^2/3\rceil=6\E\,[C_k-F_k(V)] .
+\end{equation}
+Consequently Proposition~\ref{prop:pointwise} gives the finite bound,
+and equality forces \eqref{eq:layer} to be sharp for \emph{every} $u$
+by continuity and homogeneity. Balanced counts on three orthogonal axes
+give $Q=\lceil N^2/3\rceil$.
+
+We first give the summation argument, assuming one geometric lemma.
+Sections~\ref{sec:cycle} and \ref{sec:intervals} then prove that lemma.
+
+\section{Summing the pair costs}\label{sec:rows}
+Discard labels with zero projection, which contribute nothing. Fix an
+orientation of the azimuth circle. When two azimuths are less than $\pi$
+apart, call the earlier one on the oriented short arc the left one.
+In a row of intervals, a label is \emph{active} at a point if its
+interval contains that point in its interior. We ignore endpoints
+when integrating.
+
+\begin{lemma}[Intervals in a row]\label{lem:interval}
+For each base label $a$ there are intervals
+$I_i^a\subset[0,p_a]$ for all $i$ with $t_i\le t_a$, of lengths
+\begin{equation}\label{eq:length}
+                 |I_i^a|=t_i-H_{ai}.
+\end{equation}
+Each nonempty family active at a common point has azimuths in an arc of width less than
+$\pi$ avoiding the azimuth of $a$. If these labels are pairwise free,
+list them as $1,\ldots,m$ in order along the arc. Both endpoints are
+nondecreasing in this order, and for $m\ge2$,
+\begin{equation}\label{eq:path}
+   \left|\bigcap_{j=1}^{m} I_j^a\right|
+      \le \sum_{j=1}^{m-1} H_{j,j+1}-\sum_{j=2}^{m-1}t_j .
+\end{equation}
+\end{lemma}
+
+An active label is free with the base, by \eqref{eq:length} and
+$t_i\le t_a$. If $p_a=0$ all intervals are empty by \eqref{eq:segment}.
+
+\subsection*{The rows}
+For $k=0$ Proposition~\ref{prop:pointwise} is immediate.
+If $n=|V|\le k$, \eqref{eq:segment} gives
+$F_k(V)\le(k-n+1)\sum_i t_i+\binom n2 L\le C_kL$.
+Otherwise order $V$ by nonincreasing $t_i$. Use the first $k$ labels
+$v_1,\ldots,v_k$ as bases, leaving a list $D$. Row $\nu$ contains the
+intervals based at $v_\nu$ of all later labels. At a position $z$ put
+\[
+ s=\#\{\text{active labels in }D\},\qquad
+ d_0=\#\{\text{inactive bases among }v_{\nu+1},\ldots,v_k\}.
+\]
+For the first label $v$ of a list with remainder $Y$, we have
+$F_r(\{v\}\cup Y)=F_{r-1}(Y)+rt_v+\sum_{j\in Y}|I_j^v|$.
+Subtract $C_rL$ and iterate, using $C_r-C_{r-1}=r$.
+In row $\nu$ the total active count is $s+r-1-d_0$ with $r=k+1-\nu$, so
+\begin{equation}\label{eq:rows}
+ F_k(V)-C_kL=-\J(D)+
+       \sum_{\nu=1}^k\int_0^{p_{v_\nu}}(s-1-d_0)\dd z.
+\end{equation}
+We claim that even replacing each integrand by its positive part gives
+a nonpositive right side. Insert $D$ in its given order. When inserting
+$i$ after a set $U$, write $n_U$ for the active count of $U$.
+Since the counts are integers, the increment of the positive-part sum is
+\begin{equation}\label{eq:insertion}
+ \sum_{\nu=1}^k\int_{I_i^{v_\nu}}\one_{\{n_U>d_0\}}\dd z .
+\end{equation}
+We must bound this by $\sum_{j\in U}H_{ij}$.
+
+\subsection*{Chains from the new label}
+Fix $i$ and put $T=t_i$. A left chain $P=(i=b_0,b_1,\ldots,b_l)$
+moves left in azimuth through a total angle at most $\pi$ with all its
+labels pairwise free. Define a right chain in the same way, and allow
+the singleton on either side. Write
+\[
+ \delta(P)=\sum_{j=1}^l(t_{b_{j-1}}-H_{b_{j-1}b_j}),\qquad
+ I^v(P)=\bigcap_{b\in P} I_b^v .
+\]
+In a row whose base $v$ precedes all chain labels, the chain is active
+when all its labels are active. By the endpoint order $I^v(P)$ is an
+initial part of $I_i^v$ for a left chain, a final part for a right chain.
+Either part may be empty.
+
+\smallskip
+\noindent\emph{Joining.}
+For any left chain $P$ and right chain $R$,
+\begin{equation}\label{eq:join}
+  |I^v(P)\cap I^v(R)|\le(T-\delta(P)-\delta(R))_+ .
+\end{equation}
+Simultaneously active chains lie on a common short arc. For radii
+$R_j=\|y_j\|$ and $R_l=\|y_l\|$ at angular separation $\omega$,
+\eqref{eq:free} says $\cos\omega<\min(R_j/R_l,R_l/R_j)$.
+Two labels on opposite sides of $i$ at distances $\beta,\gamma$ are
+therefore free. If $\beta+\gamma<\pi/2$, multiply the two bounds through
+$i$ and use $\cos(\beta+\gamma)\le\cos\beta\cos\gamma$.
+Otherwise the dot product is nonpositive. Read $P$ backwards and continue
+along $R$, counting $i$ once. Apply \eqref{eq:path}, or $|I_i^v|\le T$
+for two singletons.
+
+\smallskip
+\noindent\emph{Appending.}
+If $v$ lies to the left of $i$ and $|I^v(P)|>0$, append $v$ to $P$.
+It lies beyond $b_l$ on the left semicircle from $i$, since the occupied arc
+avoids $v$. It is free with every chain label.
+The resulting chain $P'$ satisfies
+\begin{equation}\label{eq:append}
+  \delta(P')-\delta(P)=|I_{b_l}^v|\ge |I^v(P)|.
+\end{equation}
+Reflect for right chains. An antipodal base can be appended on either side.
+
+\begin{lemma}[Pairing the chains]\label{lem:exchange}
+Take $m$ pairs of left and right chains $(P_j,R_j)$ from $i$. Chains may
+share labels. Consider $h$ rows whose bases precede all chain labels,
+counting $d_0$ only among these rows. On $I_i^{v_\nu}$ let
+$w$ be the number of active chains, counted with repetitions, minus $m$.
+Then
+\begin{equation}\label{eq:expense}
+ \sum_{\nu=1}^h\int_{I_i^{v_\nu}}\one_{\{w>d_0\}}\dd z
+       \le \sum_{j=1}^m(A_j-B_j)_+,\qquad
+ A_j=T-\delta(P_j),\quad B_j=\delta(R_j).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Induct on $m+h$, the zero cases being immediate. Regard the right side
+as the sum of the lengths of the auxiliary intervals $[B_j,A_j]$. If $B_j\ge A_j$,
+the pair cannot be active together by \eqref{eq:join}. Removing it
+can only increase $w$ and costs nothing.
+
+If the union has a gap, split the intervals there into a lower and an
+upper group. Write $w=w_1+w_2$ for their respective counts.
+Positivity of $w_1$ requires an active left chain from the lower group,
+and positivity of $w_2$ an active right chain from the upper group.
+By \eqref{eq:join} these cannot coexist. Hence $w>d_0$ implies
+$w_1>d_0$ or $w_2>d_0$, and induction applies to each group.
+
+Suppose the union is connected. In the last row $v=v_h$, let $D_0$
+be the length where $w>0$ inside $I_i^v$. If it is zero, drop this row,
+which can only decrease earlier $d_0$. Otherwise choose the longest
+active initial part $I^v(P_j)$ and the longest active final part
+$I^v(R_l)$. Wherever $w>0$, some chain on each side is active,
+so both chosen chains are active. Thus
+\[
+              D_0\le|I^v(P_j)\cap I^v(R_l)|\le A_j-B_l .
+\]
+Pair the chosen chains and match the remaining endpoints in increasing
+order. Indeed, in the two original sorted lists, $B_{(r+1)}\le A_{(r)}$
+for $r<m$, or the first $r$ intervals to end would be separated from
+all others. Deleting $B_l,A_j$ leaves the $r$th left endpoint at most
+$B_{(r+1)}$ and the $r$th right endpoint at least $A_{(r)}$.
+Thus the total length stays $\sum A_j-\sum B_j$, and $w$ is unchanged.
+
+Append $v$ to the chosen chain on its side of $i$. By \eqref{eq:append}
+the new interval for that pair loses at least $D_0$ in length, even if
+it becomes empty. Drop the last row. At an earlier position where $v$
+is active, the extended chain keeps its old activity. Where $v$ is
+inactive, $w$ decreases by at most one and $d_0$ decreases by one.
+Thus $w-d_0$ never decreases in earlier rows. Induction bounds them
+by the reduced total length, leaving at least $D_0$ for the last row.
+\end{proof}
+
+\begin{proof}[Deduction of Proposition~\ref{prop:pointwise}]
+Each $j\in U$ has $t_j\ge T$. If $j$ covers $i$, use two singleton
+chains. Otherwise the pair is free. Use $(i,j)$ on its side of $i$
+(either side if antipodal) and a singleton opposite. In both cases
+$A_j-B_j=H_{ij}$. A covering label contributes one to $w$.
+Any other label contributes its activity indicator. Thus $w\ge n_U$ and \eqref{eq:expense}
+with $h=k$ bounds \eqref{eq:insertion} by $\sum_{j\in U}H_{ij}$.
+Sum over $i$ and apply \eqref{eq:rows}.
+\end{proof}
+
+\section{A bound in cyclic order}\label{sec:cycle}
+We need $F_1(V)\le L$ independently of the interval construction.
+Choose minimizers $b_{ij},b_{ji}$ in \eqref{eq:kernel} and set
+$b_i=\min_{j\ne i}b_{ij}$, taking $\alpha_i$ for a singleton.
+Keep the largest squared difference at each $i$ and use
+$(c_{ij})_+ b_{ij}b_{ji}\ge c_{ij} b_i b_j$. This gives
+\begin{equation}\label{eq:kone}
+ \J(V)\ge\sum_i(\alpha_i-b_i)^2+2\sum_{i<j}c_{ij}b_ib_j
+       =\sum_i t_i-L+\left\|u-\sum_i b_ix_i\right\|^2 .
+\end{equation}
+
+\begin{lemma}[Cyclic order]\label{lem:cycle}
+Suppose at least three unit vectors have positive projections on $u$,
+pairwise nonnegative inner products, and all pairs free. In cyclic
+azimuth order include the consecutive edges whose intervening gaps are
+at most $\pi$, including the closing edge if eligible. Then
+\begin{equation}\label{eq:cycle}
+    G=\sum_i p_i-\sum_{ij\text{ included}}D_{ij}\le L,\qquad
+       D_{ij}=L-t_i-t_j+H_{ij}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Normalize $L=1$. With $f(s)=s/(1+s)$, formulas
+\eqref{eq:free} and \eqref{eq:segment} yield
+\begin{equation}\label{eq:radial}
+ p_i=f(\|y_i\|^2),\qquad
+ D_{ij}=f\big(\dist(0,[y_i,y_j])^2\big)
+       =\dist(u,\spn(x_i,x_j))^2 .
+\end{equation}
+Indeed \eqref{eq:free} puts the perpendicular foot inside the segment.
+The projection of $u$ onto the span lies in the positive cone by
+\eqref{eq:pair}, and $c_{ij}\ge0$ makes the signed minimum nonnegative. A gap of $\pi$ has zero cost. For two labels
+use their single edge, so $G=1-H_{ij}\le1$. For three with all edges
+included, $G=F_1(V)\le1$ by \eqref{eq:kone}.
+
+\smallskip
+\noindent\emph{Deletion.}\enspace
+For either end $i$ of any included edge $ij$,
+\begin{equation}\label{eq:delete}
+                 G(V)-G(V\setminus\{i\})\le p_i-D_{ij}.
+\end{equation}
+Only a new edge $jl$ of gap less than $\pi$ needs checking.
+The ray through $y_i$ meets $[y_j,y_l]$ before $y_i$, since by
+\eqref{eq:free} the functional $y_i\cdot y$ is strictly larger at $y_i$
+than at either endpoint or $0$. Thus every segment from $0$ to the
+broken line $y_j y_i y_l$ meets the chord, so
+$D_{jl}\le\min(D_{ji},D_{il})$.
+
+\smallskip
+\noindent\emph{An interior maximum.}\enspace
+Fix the oriented vectors of a counterexample. A unit $u$ is admissible
+if projections are positive and all pairs free. Choose a smallest subset,
+of size $m$, with $\sup G=1+\varepsilon>1$ over admissible $u$. Take a maximizing sequence converging to
+$u_0$ with fixed cyclic order and fixed included edges. By
+\eqref{eq:delete} and minimality, in the limit
+\begin{equation}\label{eq:margin}
+           p_i-D_{ij}\ge\varepsilon
+            \qquad\text{at both ends of every included edge.}
+\end{equation}
+Every vertex has an incident edge. Hence $p_i>0$, and $\alpha_i=0$
+is impossible since it would give $D_{ij}=p_j$. The limiting $y_i$
+are thus finite and nonzero. Their azimuths remain distinct, since
+coincidence and the weak form of \eqref{eq:free} would imply identical
+unit vectors.
+
+If $y_i\cdot y_j=\|y_i\|^2$, their shorter angle is acute.
+An intervening azimuth splitting this angle into $\beta,\gamma>0$
+is impossible. Multiplying the two weak radius-ratio bounds from
+\eqref{eq:free} through the intervening point gives
+$\|y_i\|/\|y_j\|=\cos(\beta+\gamma)<\cos\beta\cos\gamma
+\le\|y_i\|/\|y_j\|$. Thus $ij$ is an included edge with foot $y_i$,
+contrary to \eqref{eq:margin}. Hence $u_0$ is admissible and attains
+the maximum. Edges changing status have gap $\pi$ and cost zero, so
+\eqref{eq:margin} holds for them too since $p_i\ge\varepsilon$.
+
+\smallskip
+\noindent\emph{One short edge.}\enspace
+Freeze the included edges at $u_0$. By \eqref{eq:radial} this gives a
+quadratic form of trace $2m$ minus the edge count. It is locally at most
+$G$, since losing an edge at a gap of $\pi$ removes a nonnegative
+subtraction. Hence $u_0$ is a local maximum on the sphere, and
+$1+\varepsilon$ is its largest eigenvalue. The trace is $m\ge4$ for
+a full cycle, or $m+1\ge4$ if one gap exceeds $\pi$.
+Thus $\varepsilon\ge1/3$.
+
+The included gaps sum to $2\pi$ or less than $\pi$, respectively.
+Some included gap is therefore at most $\pi/2$. Write
+$R=\|y_i\|^2\le\|y_j\|^2$ on that edge. Since $y_i\cdot y_j\ge0$,
+every point of the chord has squared norm at least $R/2$. Hence
+\[
+ p_i-D_{ij}\le f(R)-f(R/2)=\frac{R}{(1+R)(2+R)}<\frac13,
+ \qquad\text{contradicting \eqref{eq:margin}.}\qedhere
+\]
+\end{proof}
+
+\section{The interval construction}\label{sec:intervals}
+We now prove Lemma~\ref{lem:interval}. By homogeneity assume $p_a=1$
+and use coordinates $x_a=(0,0,1)$, $u=(1,0,h)$ with $h>0$. Write
+$M_i=t_i-H_{ai}$. Give an empty interval to $M_i=0$. Otherwise
+$\alpha_i>h c_{ai}$, so the first coordinate of $x_i$ is positive.
+Let $\phi_i\in(-\pi/2,\pi/2)$ be its horizontal angle. When its third
+coordinate is nonnegative, \eqref{eq:pair} gives $M_i=\cos^2\phi_i$.
+When that coordinate is negative, $M_i=t_i<\cos^2\phi_i$.
+Suppressing $i$, define two angles by
+\begin{equation}\label{eq:AB}
+ A-B=\phi,\qquad A+B=\arccos(M/\cos\phi),\qquad
+ I=[\sin^2 B,\cos^2 A].
+\end{equation}
+Then $A,B\ge0$, $A+B<\pi/2$, and $|I|=\cos(A+B)\cos(A-B)=M$.
+Call $I$ left if $B=0$, right if $A=0$, and interior if both are
+positive. Reflection in the second coordinate reflects the intervals.
+
+\subsection*{The common order}
+Use the basis $(h,0,-1)/\sqrt L,(0,1,0)$ of $u^\perp$, choosing the
+sign of the second axis so that decreasing polar angle follows our
+fixed orientation. Then $y_a$ is on the negative horizontal ray.
+The vector $y_i-y_a=Z_i-Z_a$ points to the right with slope
+$(h/\sqrt L)\tan\phi_i$. Its polar angle $\beta_i$ has the sign of
+$\phi_i$ and $|\beta_i|\le|\phi_i|$. Since $t_i\le t_a$,
+$\|y_i\|\ge\|y_a\|$. In the triangle $0,y_a,y_i$, the angle at $y_i$
+is therefore at most $|\beta_i|$, the one at $y_a$. The polar angle
+$\theta_i$ of $y_i$ has the same sign and satisfies
+$|\theta_i|\le2|\beta_i|$. For $\phi_i=0$ this follows from freeness
+with $a$. If $z=\sin^2\lambda$ is interior to all the intervals,
+$0<\lambda<\pi/2$, then
+\[
+    -\lambda<\phi_i<\pi/2-\lambda,\qquad
+    -2\lambda<\theta_i<\pi-2\lambda .
+\]
+This proves the short-arc assertion.
+
+For two or more pairwise free labels active at $z$, their $y_i$ and $y_a$
+are exposed vertices of their convex hull with the origin, by
+\eqref{eq:free}. Their cyclic order about $0$ is their boundary order
+(move $0$ slightly into the hull if necessary). Viewed from the vertex
+$y_a$, the other vertices occur in that same order starting just after
+$y_a$. Thus decreasing $\theta_i$ is equivalent to decreasing $\phi_i$.
+See Figure~\ref{fig:order}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,line cap=round,line join=round]
+\begin{scope}[x=2.15cm,y=2.15cm]
+ \coordinate (O) at (0,0);
+ \coordinate (a) at (-.2236068,0);
+ \coordinate (u1) at (.734708,.714286);
+ \coordinate (u2) at (1.043498,.2);
+ \coordinate (u3) at (1.043498,-.2);
+ \coordinate (u4) at (.734708,-.714286);
+ \fill[accent!6] (a)--(u1)--(u2)--(u3)--(u4)--cycle;
+ \draw[ink,semithick] (a)--(u1)--(u2)--(u3)--(u4)--cycle;
+ \draw[ink!45,densely dashed] (u2)--(a)--(u3);
+ \foreach \j in {1,2,3,4}{
+   \draw[accent!85] (O)--(u\j);
+   \fill[accent] (u\j) circle(1.7pt);
+ }
+ \fill[ink] (O) circle(1.3pt);
+ \draw[ink!60,thin] (O) -- (.37,0) node[right=-1.5pt,text=ink] {$0$};
+ \fill[ink] (a) circle(1.7pt) node[left=1pt] {$y_a$};
+ \foreach \j in {1,2,3,4}{\node[right=1pt] at (u\j) {$y_{\j}$};}
+\end{scope}
+\begin{scope}[shift={(4.45cm,0)},x=6.65cm,y=1cm]
+ \fill[accent!14] (.409836,-1.18) rectangle (.590164,1.18);
+ \foreach \i/\y/\l/\r in {1/.9/0/.590164,2/.3/.067695/.820204,
+                         3/-.3/.179796/.932305,4/-.9/.409836/1}{
+   \draw[ink!17] (0,\y)--(1,\y);
+   \node[left=4pt] at (0,\y) {$I_{\i}$};
+   \draw[ink,line width=1.4pt] (\l,\y)--(\r,\y);
+   \foreach \x in {\l,\r}{\fill[accent] (\x,\y) circle(1.9pt);}
+ }
+ \draw[accent,densely dotted] (.409836,-1.22)--(.409836,1.22)
+       (.590164,-1.22)--(.590164,1.22);
+ \draw[ink!60] (0,-1.31)--(1,-1.31);
+ \foreach \x in {0,1}{\draw[ink!60] (\x,-1.25)--(\x,-1.37)
+          node[below=-1pt,text=ink] {$\x$};}
+\end{scope}
+\end{tikzpicture}
+\caption{The clockwise order of the projected points gives the
+interval order. The shaded strip marks the common intersection. Here
+$u=(1,0,2)$ and the four lines are spanned, in order, by
+$(12,10,1)$, $(17,3,-1)$, $(17,-3,-1)$ and $(12,-10,1)$.}
+\label{fig:order}
+\end{figure}
+
+\goodbreak
+\begin{lemma}[Two interior intervals]\label{lem:interior}
+For two interior intervals, $|I_i\cap I_j|\le H_{ij}$.
+\end{lemma}
+\begin{proof}
+Use the endpoint coordinates $r=\tan A$, $s=\tan B$ and put $w=rs$.
+Then $0<w<1$. Since $\tan\phi=(r-s)/(1+w)$ and $u\cdot Z=1$,
+\begin{equation}\label{eq:chart}
+ t=\frac{1-w^2}{(1+r^2)(1+s^2)},\qquad
+ Z=\frac1{\rho}\left(1+w,r-s,-\frac{1+w-\rho}{h}\right)
+\end{equation}
+for $0<\rho<1+w$. The equation $\|Z\|^2=1/t$ becomes
+\begin{equation}\label{eq:rho}
+ \rho^2=1-w^2+(t/h^2)(1+w-\rho)^2 .
+\end{equation}
+On $0<\rho<1+w$ the two sides are strictly increasing and decreasing,
+respectively. As $t\le h^2$, comparison at $\rho=1$ gives $1-w<\rho\le1$.
+Extend the chart to all $r,s>0$ with $rs<1$ by setting $\rho=1$ if
+$t>h^2$. Then $\|Z\|^{-2}\le t$ everywhere, since in this last case
+$\|Z\|^2=(1-w^2)/t+w^2/h^2$.
+
+The key is that $\rho$ is nonincreasing in either coordinate. Indeed,
+in the region $t\le h^2$ rewrite \eqref{eq:rho} as
+\[
+ \frac{1-\rho^2}{w^2}+\frac{t}{h^2}
+              \left(1+\frac{1-\rho}{w}\right)^2=1 .
+\]
+The left side decreases with $\rho$ and, at fixed $\rho\le1$, decreases
+as either coordinate increases, since $w$ increases and $t$ decreases.
+The extension by $1$ preserves this monotonicity.
+
+For the two labels take the coordinatewise minimum $(r_0,s_0)$, with
+corresponding $Z_0,t_0,\rho_0$. Each endpoint $Z$ of $[Z_i,Z_j]$
+satisfies $Z\cdot Z_0\ge\|Z_0\|^2$. In fact the horizontal numerator
+of this dot product is
+\[
+ (1+rs)(1+r_0s_0)+(r-s)(r_0-s_0)
+   =(1+rr_0)(1+ss_0)+(r-r_0)(s-s_0),
+\]
+at least its value at the minimum. The vertical product also increases
+and $\rho\le\rho_0$. Thus the whole segment has norm at least $\|Z_0\|$.
+For the two labels, $t_0$ is the largest right endpoint minus the smallest
+left endpoint by \eqref{eq:AB}.
+Hence \eqref{eq:segment} gives
+$H_{ij}\ge(t_i+t_j-t_0)_+=|I_i\cap I_j|$.
+\end{proof}
+
+\begin{lemma}[Extending the last interval]\label{lem:extend}
+Let a left interval $I_i=[0,\cos^2\psi]$ and an interior interval
+$I_n=[\sin^2 B,\cos^2 A]$ share an interior point, with $i,n$ free.
+Then $\psi>A$. Replacing $x_n$ by $x_*=(\cos B,-\sin B,0)$ gives a
+free pair $i,*$ with $x_i\cdot x_*>0$ and $H_{i*}\le H_{in}$.
+\end{lemma}
+\begin{proof}
+Keep $r,s,w,\rho$ from \eqref{eq:chart} for label $n$.
+Write $X=\tan\psi$, $D=1+X^2$ and
+\[
+  x_i=(1,X,q)/W,\quad W=\sqrt{D+q^2},\quad q\ge0,\quad
+  b=u\cdot x_i=(1+hq)/W,\quad \eta=q/h .
+\]
+Since $b\le h$, we have $h^{-2}+2\eta\le D$. Set
+$\alpha=u\cdot x_n$, $c=x_i\cdot x_n$ and $g=Wc/\alpha$.
+Freeness gives $bc<\alpha$, hence
+\[
+       g<\frac{D+q^2}{1+hq}\le D-\eta .
+\]
+The last inequality follows by multiplying $D-2\eta\ge h^{-2}$ by $hq$.
+Using $\rho g=1+w+X(r-s)-\eta(1+w-\rho)$, we obtain
+\begin{multline}\label{eq:factor}
+ (1-w)g-(1-Xs)(1+Xr)\\
+  =(w+\rho-1)(D-\eta-g)+(1-\rho)(D-2\eta)\ge0.
+\end{multline}
+Overlap means $\psi+B<\pi/2$, hence $Xs<1$. Thus $g>0$ and $c>0$.
+Using $g<D$ in \eqref{eq:factor} gives
+$(X-r)(X+s)=(1-w)D-(1-Xs)(1+Xr)>0$, so $\psi>A$.
+
+Put $\alpha_*=\cos B$, $c_*=x_i\cdot x_*=(1-Xs)\alpha_*/W>0$,
+$\sigma=\sin A$ and $\lambda=\sqrt{1-c^2}$. We claim
+\begin{equation}\label{eq:hinge}
+                   \alpha c\ge c_*(\alpha_*+\sigma\lambda).
+\end{equation}
+To see this, take the orthonormal basis of $x_i^\perp$ consisting of
+$f=(X,-1,0)/\sqrt D$ and the normalized projection $e$ of $x_a$.
+Then $e\cdot x_n<0$, since $x_n$ has negative third coordinate and
+$c>0$. Also $u\cdot e=(hD-q)/(W\sqrt D)\ge 1/\sqrt D$, since
+$(hD-q)^2-W^2=D(h^2D-2hq-1)\ge0$. Consequently
+\[
+ 0<\alpha-bc=(u\cdot f)(f\cdot x_n)+(u\cdot e)(e\cdot x_n)
+      \le \frac{X(f\cdot x_n)+e\cdot x_n}{\sqrt D}.
+\]
+Since $\lambda^2=(f\cdot x_n)^2+(e\cdot x_n)^2$,
+we have $\lambda\le\sqrt D(f\cdot x_n)$. Thus
+\[
+ \lambda\le\frac{X(1+w)-r+s}{\sqrt{(1+r^2)(1+s^2)}}
+\]
+since the horizontal length of $x_n$ is at most one.
+Now \eqref{eq:factor} and \eqref{eq:chart} give
+\[
+ \frac{\alpha c}{\alpha_*c_*}\ge
+ \frac{(1+w)(1+Xr)}{1+r^2}
+   =1+\frac{r[X(1+w)-r+s]}{1+r^2}
+   \ge 1+\frac{\sigma}{\alpha_*}\lambda .
+\]
+
+Finally $\alpha_*^2=\alpha^2+\sigma^2$, so \eqref{eq:hinge} gives
+$c_*<c$, $b>\alpha c\ge\alpha_*c_*$ and $bc_*<\alpha_*$. The new pair
+is free. By \eqref{eq:pair} the desired comparison is equivalent to
+\[
+       \lambda(b-\alpha_*c_*)\ \ge\
+                  \sqrt{1-c_*^2}\,(b-\alpha c).
+\]
+The difference decreases with $b$, so it suffices to take $b=\alpha/c$.
+There it reduces to $\alpha-\alpha_*cc_*\ge\alpha\lambda\sqrt{1-c_*^2}$.
+The left side is positive by \eqref{eq:hinge}, and the difference of
+squares is
+\[
+ (\alpha c-\alpha_*c_*)^2-\sigma^2\lambda^2c_*^2\ge0 .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Completion of Lemma~\ref{lem:interval}]
+For a free family with a common interior point, one interior interval
+cannot contain another. Lemma~\ref{lem:interior} would force the
+contained label to be covered, since its length is its $t$ value. Thus their endpoints have the same strict order,
+which is decreasing order of $A-B$. Lemma~\ref{lem:extend} and reflection
+put the left intervals first in increasing length and the right intervals
+last in decreasing length. A full interval can serve on either side
+at their junction and cannot coexist with a free interior interval.
+This proves the endpoint order.
+
+For \eqref{eq:path}, split at any interior interval $I_j$ with $1<j<m$.
+By the endpoint order the intersection lengths of the two subpaths
+sum to the intersection length of the full path plus $|I_j|=t_j$.
+Thus the two shorter inequalities add to the one required.
+Two adjacent interior intervals are covered by Lemma~\ref{lem:interior}.
+Up to reflection the remaining paths are all endpoint intervals starting
+on the left, or left intervals followed by one interior interval.
+
+In the latter case replace the last label by $x_*$ as above, using the
+interval $[\sin^2 B,1]$. This preserves the common length and can only
+decrease the last pair cost. The replacement is free with every preceding
+label by Lemma~\ref{lem:extend} and is perpendicular to $x_a$.
+Here $\alpha_*$ may exceed $h$, which is harmless in Lemma~\ref{lem:cycle}.
+
+All vectors now have nonnegative third coordinate. Their horizontal angles
+differ by less than $\pi/2$ by the common interior point, so their mutual
+inner products are positive. The cyclic order is $a,1,\ldots,m$, also
+after replacement, since the new azimuth has negative second coordinate
+and the preceding left labels have positive second coordinate.
+Let $l_m$ be the left endpoint of $I_m$. If the last interval is left, the
+gap back to $a$ is at least $\pi$ and $l_m=0$. Otherwise $l_m=1-M_m
+=D_{ma}$, also for the replacement since $H_{a*}=0$. We may always
+subtract extra nonnegative edge costs. Lemma~\ref{lem:cycle} gives
+\begin{align*}
+ L&\ge p_a+\sum_{i=1}^m p_i-D_{a1}
+                      -\sum_{i=1}^{m-1}D_{i,i+1}-l_m\\
+  &=L+M_1-l_m+\sum_{i=2}^{m-1}t_i-\sum_{i=1}^{m-1}H_{i,i+1}.
+\end{align*}
+As $M_1-l_m$ is the common length, this proves \eqref{eq:path}.
+Rescaling by $p_a$ completes the construction and hence the proof of
+Proposition~\ref{prop:pointwise}.
+\end{proof}
+
+\section{Equality from semicircle counts}\label{sec:rigidity}
+For any finite positive Borel measure $\xi$ on $\RP^2$ put
+\[
+ T_\xi=\int t_x\dd\xi(x),\qquad
+ K_\xi=\iint H_{xz}\dd\xi(x)\dd\xi(z),\qquad
+ Q_\xi=\iint \kappa(x,z)\dd\xi(x)\dd\xi(z).
+\]
+We use the same letters for lines and their unit representatives.
+For unit $u$ and counting measures, \eqref{eq:layer} says
+\begin{equation}\label{eq:phi}
+ K_\xi\ge\max_{k\in\mathbb Z_{\ge0}}\big\{(2k+1)T_\xi-k(k+1)\big\}
+       =T_\xi^2+\{T_\xi\}(1-\{T_\xi\}),
+\end{equation}
+where braces denote fractional part. The maximum interpolates the squares
+of consecutive integers. For a probability measure $\xi$, apply
+\eqref{eq:phi} to $n$ independent samples from $\xi$. Taking expectations
+and using Jensen's inequality gives $nT_\xi+n(n-1)K_\xi\ge n^2T_\xi^2$.
+Divide by $n^2$ and let $n\to\infty$. Thus $K_\xi\ge T_\xi^2$, also for
+all finite positive measures by scaling. For a probability measure,
+$Q_\xi=3\E K_\xi\ge3(\E T_\xi)^2=1/3$, proving \eqref{eq:measure}.
+
+\subsection*{A common inequality}
+Writing $G_\gamma(\xi)=\gamma T_\xi-K_\xi$ gives
+\begin{equation}\label{eq:common}
+ G_\gamma(\xi)\le \frac{\gamma^2-\iota^2}{4}\,L.
+\end{equation}
+For counting measures take $\iota=1$ and any odd integer $\gamma$, using
+\eqref{eq:layer} for positive $\gamma$ and the trivial bound otherwise.
+For positive measures take $\iota=0$ and any real $\gamma$, by completing
+the square. Homogeneity in $u$ covers arbitrary $L$.
+
+Let $\xi$ now attain equality in one of the two theorems. In the finite
+case take $\gamma=2k+1$ with $3k<N\le3k+3$. In the probability case take
+$\gamma=2/3$. In both cases equality holds in \eqref{eq:common} for
+every $u$, by averaging and continuity. Choose a support line $p$ of
+largest mass $m$, using any support line in the atomless case. Such a
+maximum exists since only finitely many atoms exceed any positive
+threshold. In the finite case break ties by maximizing the number of
+labels perpendicular to $p$.
+
+Decompose $\xi=m\delta_p+A+B$, where $A$ is the part on $p^\perp$
+and $B$ the part on the remaining, oblique lines. Write
+\[
+ a=|A|,\qquad b=|B|,\qquad \Delta=\gamma-2m-b,\qquad
+ J_\perp=\iint\one_{\{x\perp z\}}\dd A(x)\dd B(z)\le mb .
+\]
+Indeed, each oblique $z$ has just one perpendicular line in $p^\perp$.
+Let $r$ denote the $A$-mass in a uniform random semicircle of the planar
+projective circle. The cuts separating $x,z$ form two arcs of length
+$\ang(x,z)$, of total probability $d(x,z)$. Thus
+\begin{equation}\label{eq:cut}
+ Q_A=\E[r^2+(a-r)^2],\qquad r\ \text{and}\ a-r\ \text{have the same law}.
+\end{equation}
+
+\begin{lemma}[Rigidity at a pole]\label{lem:rigidity}
+We have $|\Delta|\le\iota$, $J_\perp=mb$, and
+\begin{equation}\label{eq:two}
+                      r\in\{m,m+\Delta\}\quad\text{almost surely}.
+\end{equation}
+If $(\gamma-2m)^2>\iota^2$, the oblique lines in the support of $B$
+span $\R^3$.
+\end{lemma}
+\begin{proof}
+\emph{View from the plane.}\enspace
+At each support line $p$ we have, for all $u$,
+\[
+ \left|\gamma t_p-2\int H_{pz}\dd\xi(z)\right|\le\iota t_p .
+\]
+For counting measures apply \eqref{eq:common} to $\xi\pm\delta_p$ and
+use $H_{pp}=t_p$. For probability measures the expression inside the absolute
+value is nonpositive for every $p$ by adding $\varepsilon\delta_p$ in
+the unrestricted inequality. Its integral against $\xi$ vanishes by
+varying the scale of $\xi$ in both directions. Continuity gives zero on
+the support.
+
+Let $y$ be uniform on the unit circle of $p^\perp$ and take
+$u=y+\varepsilon p$. For $z$ oblique choose $p\cdot z>0$.
+By \eqref{eq:pair}, $H_{pz}/\varepsilon^2$ tends to
+$\one_{\{y\cdot z>0\}}$ for almost every $y$ as
+$\varepsilon\downarrow0$. The ratio is $1$ at $z=p$, zero on the
+plane and always at most $1$. Dividing by $\varepsilon^2$ and averaging
+therefore gives $|\gamma-2m-b|\le\iota$ by dominated convergence.
+
+\smallskip
+\noindent\emph{View from the normal.}\enspace
+Put $\Gamma=\gamma-2m$ and $C=(\Gamma^2-\iota^2)/4\ge0$. Here
+$\Gamma$ is odd in the finite case. Let $P$ project orthogonally onto
+the span of the support of $B$. Applying \eqref{eq:common} at $Pu$ gives
+$G_\Gamma(B)\le C\|Pu\|^2$ since all terms depend only on $Pu$.
+Subtract this bound from the equality for $\xi$ in \eqref{eq:common}.
+Expanding the difference gives
+\begin{align}
+ m(\gamma-m)(L-t_p)+C\|(I-P)u\|^2
+ &\le G_\gamma(A)+2m\int (t_z-H_{pz})\dd B(z) \notag\\
+ &\hspace{12mm}-2\iint H_{xz}\dd A(x)\dd B(z).
+ \label{eq:subtract}
+\end{align}
+At $u=p$ the right side vanishes, so $C(I-P)p=0$.
+
+Set $u=p+\varepsilon y$ with $y$ as above. Write
+$z=cp+\sqrt{1-c^2}\,v$ for $0<c<1$ and a unit $v\perp p$.
+For a planar line $x$, formula \eqref{eq:pair} gives
+\begin{equation}\label{eq:limits}
+ \frac{t_z-H_{pz}}{\varepsilon^2}\longrightarrow(y\cdot v)_+^2,
+ \qquad
+ \frac{H_{xz}}{\varepsilon^2}\longrightarrow
+       (y\cdot x)^2\one_{\{(y\cdot x)(x\cdot z)>0\}} .
+\end{equation}
+Indeed $p$ covers $z$ for $y\cdot v\le0$, while for $y\cdot v>0$
+the free formula applies for small $\varepsilon$. In the second limit
+$z$ covers $x$ for the indicated sign and the cost is zero otherwise.
+Both ratios are at most $1$ by \eqref{eq:segment} and $H_{xz}\le t_x$.
+Their means tend to $1/4$ and $\one_{\{x\not\perp z\}}/4$ by symmetry.
+The planar average of $G_\gamma(A)/\varepsilon^2$ is
+$(\gamma a-Q_A)/2$ by Lemma~\ref{lem:average}. Hence dividing
+\eqref{eq:subtract} by $\varepsilon^2$ and averaging gives, for
+$\ell=\operatorname{rank}(I-P)$,
+\[
+      2m(\gamma-m)+C\ell\le\gamma a-Q_A+mb-ab+J_\perp .
+\]
+Indeed $C\E\|(I-P)y\|^2=C\ell/2$ since $C(I-P)p=0$.
+
+\newpage
+\noindent\emph{The two allowable counts.}\enspace
+Since $2m+\Delta=\gamma-b$, formula \eqref{eq:cut} gives
+\[
+  2\E[(r-m)(r-m-\Delta)]
+   =Q_A-(\gamma-b)a+2m(\gamma-m-b).
+\]
+Thus the last inequality from the normal variation becomes
+\begin{equation}\label{eq:product}
+    2\E[(r-m)(r-m-\Delta)]+(mb-J_\perp)+C\ell\le0 .
+\end{equation}
+For probability measures the product is a square since $\Delta=0$.
+For counting measures its roots are equal or consecutive integers and
+$r$ is an integer. Thus every term is nonnegative, and each must vanish.
+\end{proof}
+
+\subsection*{Finite equality}
+Suppose $b>0$. If $\Delta=1$, then $b=2(k-m)>0$ and \eqref{eq:two} gives
+$a\le2m+2$ by complementarity. Thus
+$3k<N=m+a+b\le 2k+m+2$, forcing $k=m+1$ and $b=2$.
+But $\Gamma=3$, and two oblique labels cannot span $\R^3$.
+Consequently $\Delta\le0$ and almost every semicircle contains at most $m$
+planar labels.
+
+Choose any oblique label $z$. Since $J_\perp=mb$, its perpendicular
+$q$ in $p^\perp$ occurs $m$ times. Every other planar direction must
+be perpendicular to $q$, since otherwise a positive proportion of
+semicircles would contain all $m$ copies of $q$ and an additional label.
+Now $q$ is perpendicular to the $m$ copies of $p$, the other $a-m$
+planar labels, and $z$. This contradicts our choice of $p$. Hence $b=0$.
+
+For a list on a plane and its normal, \eqref{eq:cut} gives
+$Q=\E[m^2+r^2+(a-r)^2]$. Three nonnegative integers of sum $N$ minimize
+their sum of squares precisely when they differ pairwise by at most one,
+as is seen by moving one unit from the largest to the smallest.
+The minimum is $\lceil N^2/3\rceil$, proving Theorem~\ref{thm:finite}.
+
+\subsection*{Probability equality}
+Here $\Delta=0$, so $r=m$ almost surely and $a=2m$.
+The two equations $m+a+b=1$ and $2m+b=2/3$ give $m=1/3$, $b=0$.
+Write $h_0=\pi/2$. The function $t\mapsto A([t,t+h_0))$ is left
+continuous by dominated convergence and thus constant everywhere.
+Subtract its values at $t$ and $t+s$ to get
+\[
+          A([t,t+s))=A([t+h_0,t+h_0+s))\qquad (0<s\le h_0).
+\]
+These arcs determine the measure, so $\nu=A/a$ is $R$-invariant.
+Conversely invariance gives equal semicircle masses, and then
+$Q_\xi=1/9+(2/3)^2/2=1/3$. This proves Theorem~\ref{thm:measure}.
+
+\subsection*{Mixtures of orthogonal frames}
+An equivalent description of all the maximizers is
+\begin{equation}\label{eq:mixture}
+      \mu=\int_{\mathbb P(p^\perp)}
+            \frac{\delta_p+\delta_x+\delta_{Rx}}{3}\dd\sigma(x),
+\end{equation}
+where $\sigma$ is any probability law on the lines in $p^\perp$. Each
+integrand is the uniform law on three mutually perpendicular lines.
+The planar law $\nu=(\sigma+R_\#\sigma)/2$ is invariant since $R^2$
+is the identity. Conversely, given any invariant $\nu$, choose
+$\sigma=\nu$ in \eqref{eq:mixture}.
+
+\newpage
+\section{Consequences}\label{sec:consequences}
+
+\subsection*{A finite test for equality}
+Fix a plane and pole as in Theorem~\ref{thm:finite}, with
+$a\in\{\lfloor2N/3\rfloor,\lceil2N/3\rceil\}$ planar labels. Delete as
+many perpendicular pairs in the plane as possible. Each contributes exactly one to every semicircle.
+For even $a$ the balance condition holds precisely when nothing remains,
+by the same half-open arc argument used for measures. For odd $a$ it
+holds precisely when the remaining lines have multiplicity one and
+their set $U$ alternates around the circle with $RU$.
+
+Indeed $U$ and $RU$ are disjoint. As the start of the semicircle passes
+$x\in U$ the count falls by its multiplicity, and as it passes $Rx$ the
+count rises by the same amount. Thus the count takes just two consecutive
+integer values if and only if the jumps alternate between $+1$ and $-1$.
+Complementarity makes the two values sum to $a$ when the deleted pairs
+are restored.
+
+\subsection*{Distinct lines}
+Restricting to distinct lines leaves the supremum unchanged by density
+and continuity. It is attained exactly for $N\le5$. Use orthogonal lines
+for $N\le3$, a pole and three equally spaced planar lines for $N=4$,
+and a pole and two disjoint planar perpendicular pairs for $N=5$.
+For $N\ge6$ the pole must occur at least twice.
+
+\subsection*{Higher powers}
+For the powers of projective distance studied in \cite{LM}, any
+$\beta>1$ gives
+\[
+   \sum_{i<j} d(X_i,X_j)^\beta\le\lfloor N^2/3\rfloor,\qquad
+   \iint d(X,Y)^\beta\dd\mu(X)\dd\mu(Y)\le 2/3 .
+\]
+Indeed $d^\beta\le d$, strictly when $0<d<1$. Equality forces all
+distinct support lines to be mutually perpendicular, by continuity
+in the measure case. The only maximizers are therefore balanced counts
+on three axes and the uniform law on an orthogonal frame, respectively.
+
+\subsection*{Second moments and integer rounding}
+Let $S=\int xx^{\mathsf T}\dd\xi(x)$, $M=|\xi|$. For a uniform unit
+$u$, $T_\xi=u^{\mathsf T}Su$. Diagonalizing $S$ gives
+\[
+ Q_\xi\ge 3\E T_\xi^2
+     =\frac{M^2}{3}+\frac25\tr\!\left((S-MI/3)^2\right).
+\]
+Here $\E u_i^4=1/5$ and $\E u_i^2u_j^2=1/15$ for $i\ne j$, since each
+coordinate is uniform on $[-1,1]$ and $\sum u_i^2=1$.
+For a counting measure, \eqref{eq:phi} adds the nonnegative term
+$3\E[\{T_\xi\}(1-\{T_\xi\})]$ to this lower bound.
+
+\newpage
+\subsection*{One additional row}
+For a stronger form of \eqref{eq:layer}, again discard labels with zero
+projection. Given a further base $a$ with $t_a\ge t_i$ for every
+$i\in V$, let $n_a(z)$ be the active count of $V$ in its row. Then
+\[
+ F_k(V)+\int_0^{p_a}\binom{(n_a(z)-k)_+}{2}\dd z\le C_k L .
+\]
+For $r=|V|\le k$ the integral vanishes. Otherwise prepend $r$ copies of
+$a$ and use the positive-part estimate following \eqref{eq:rows} for $k+r$
+bases. The old rows and $D$ are unchanged. Since copies of $a$ have
+empty intervals in each other's rows, the added rows contribute
+\[
+ \sum_{j=1}^r(n_a(z)-k-j)_+=\binom{(n_a(z)-k)_+}{2}
+ \qquad \text{at }z.
+\]
+Use \eqref{eq:rows} for the original list to conclude.
+
+\section*{AI statement}
+The proof was obtained through several months of intensive interaction with ChatGPT.
+
+\begin{thebibliography}{9}
+\bibitem{BM} D. Bilyk and R. W. Matzke,
+On the Fejes T\'oth problem about the sum of angles between lines,
+\emph{Proc. Amer. Math. Soc.} \textbf{147} (2019), 51--59.\newline
+\href{https://doi.org/10.1090/proc/14263}{DOI 10.1090/proc/14263}.
+\bibitem{FejesToth1959} L. Fejes T\'oth,
+\"Uber eine Punktverteilung auf der Kugel,
+\emph{Acta Math. Acad. Sci. Hungar.} \textbf{10} (1959), 13--19.\newline
+\href{https://doi.org/10.1007/BF02063286}{DOI 10.1007/BF02063286}.
+\bibitem{LM} T. Lim and R. J. McCann,
+Maximizing expected powers of the angle between pairs of points in projective space,
+\emph{Probab. Theory Related Fields} \textbf{184} (2022), 1197--1214.\newline
+\href{https://doi.org/10.1007/s00440-022-01108-1}{DOI 10.1007/s00440-022-01108-1}.
+\end{thebibliography}
+
+\bigskip
+{\footnotesize
+Shibing Chen: \href{mailto:chenshibing1982@hotmail.com}{\texttt{chenshibing1982@hotmail.com}}\par
+\bigskip
+Yeyao Hu: \href{mailto:huyeyao@gmail.com}{\texttt{huyeyao@gmail.com}}\par
+\bigskip
+Zhe-Feng Xu: \href{mailto:zxu@sissa.it}{\texttt{zxu@sissa.it}}\par
+}
+\end{document}
+
