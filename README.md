@@ -6,7 +6,7 @@ Read the papers on GitHub or visit [aiage.pro](https://aiage.pro/papers/). This 
 
 Shibing Chen, Yeyao Hu, Zhe-Feng Xu · 2026
 
-[Read on GitHub](_mirror/r-bdd2136921964862a0f5.md) · [aiage](https://aiage.pro/papers/r-bdd2136921964862a0f5/) · [PDF](papers/2026/r-bdd2136921964862a0f5.pdf)
+[Read on GitHub](_mirror/r-bdd2136921964862a0f5.md) · [aiage](https://aiage.pro/papers/fejes-toth-dimension-three/) · [PDF](papers/2026/r-bdd2136921964862a0f5.pdf)
 
 ## [The Sharp Perimeter Inequality for the First Neumann Eigenvalue of Planar Convex Domains](_mirror/r-773decfcb1264f2e931a.md)
 
