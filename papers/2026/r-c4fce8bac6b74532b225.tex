@@ -1,0 +1,3515 @@
+% Compile with pdfLaTeX twice, or until cross-references stabilize.
+\documentclass[11pt,letterpaper,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\numberwithin{equation}{section}
+\usepackage{booktabs,tabularx,array,float}
+\usepackage{enumitem}
+\usepackage{microtype}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[unicode,hidelinks,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\hypersetup{
+  pdftitle={Spherical Designs with (t+1)² Points},
+  pdfsubject={A proposed computer-assisted existence proof of spherical t-designs with (t+1)² points on the two-sphere},
+  pdfkeywords={Spherical designs, equal-weight quadrature, spherical harmonics, Fourier analysis, interval arithmetic, Brouwer fixed-point theorem}
+}
+\allowdisplaybreaks[2]
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Problem}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\sph}{\mathbb{S}^2}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\DD}{\mathcal{D}}
+\newcommand{\EE}{\mathcal{E}}
+\newcommand{\TT}{\mathcal{T}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=4pt,parsep=0pt}
+
+\title[Spherical Designs with $(t+1)^2$ Points]{Spherical Designs with $(t+1)^2$ Points}
+
+% Uncomment and complete author details as needed:
+% \author{First Author}
+% \address{Department, Institution, City, Postal Code, Country}
+% \email{first@example.edu}
+
+\date{December 2026}
+\subjclass[2020]{Primary 05B30, 65D32; Secondary 11E25, 33C55, 65G20}
+\keywords{Spherical designs; equal-weight quadrature; spherical harmonics;
+  Fourier analysis; interval arithmetic; Brouwer fixed-point theorem;
+  sums of squares}
+
+\begin{document}
+\begin{abstract}
+We prove, via a computer-assisted argument, that for every positive integer
+$t$ the unit two-sphere $\sph\subset\RR^3$ admits a spherical $t$-design
+consisting of exactly $(t+1)^2$ pairwise distinct points, matching the
+dimension of the space of spherical polynomials of degree at most $t$.
+Consequently, spherical $t$-designs on $\sph$ exist for every cardinality
+$N\ge 5(\sqrt{t+1}+3)^4$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+Let $\sph\subset\RR^3$ denote the unit two-sphere equipped with normalized
+surface area measure $\mu=\sigma/(4\pi)$.  The restrictions to $\sph$ of
+real polynomials in three variables of total degree at most $t$ form a
+vector space $\mathcal P_t(\sph)$ of dimension
+\[
+ \dim\mathcal P_t(\sph)=\sum_{\ell=0}^{t}(2\ell+1)=(t+1)^2.
+\]
+A finite set of points $x_1,\ldots,x_N\in\sph$ is called a \emph{spherical
+$t$-design} if the equal-weight quadrature rule at these nodes integrates
+every polynomial in $\mathcal P_t(\sph)$ exactly.  A central question at
+the intersection of numerical integration and spherical approximation is
+whether the polynomial dimension $(t+1)^2$ can itself be realized as the
+exact cardinality of a spherical $t$-design for every degree $t$.  Because
+all quadrature weights are constrained to equal $1/N$, changing the number
+of nodes alters every weight simultaneously; consequently, the prescribed
+cardinality $(t+1)^2$ cannot be obtained by appending extra nodes or
+relaxing weights, and must instead be built directly into the construction
+from the outset.
+
+The cardinality $N=(t+1)^2$ was highlighted by Chen and
+Womersley~\cite{CW} in their study of extremal fundamental systems for
+polynomial interpolation on $\sph$, where designs of size $(t+1)^2$ serve
+as natural candidate node sets matching the polynomial dimension.  Using
+verified interval enclosures for solutions of an associated nonlinear
+system, Chen, Frommer, and Lang~\cite[Sections~3--4]{CFL} proved the
+existence of spherical $t$-designs with $(t+1)^2$ points for every degree
+$1\le t\le 100$.
+
+In the asymptotic regime, Bondarenko, Radchenko, and
+Viazovska~\cite[Theorem~1]{BRV} resolved the Korevaar--Meyers conjecture in
+every dimension $d\ge 2$, proving that $\mathbb S^d$ admits spherical
+$t$-designs of every cardinality $N\ge C_d t^d$ for a constant $C_d$
+depending only on $d$.  On the two-sphere $\sph$, Xu and
+Xu~\cite[Theorem~1.1]{XX} recently sharpened the asymptotic leading
+constant, showing that for any fixed $c>4/(\pi\sqrt{3})\approx 0.7351$
+there exists a threshold beyond which spherical $t$-designs of every
+cardinality $N\ge c t^2$ exist.  Since $1>4/(\pi\sqrt{3})$, taking $c=1$
+implies the existence of $(t+1)^2$-point $t$-designs for all sufficiently
+large $t$, although without an explicit finite threshold covering all
+degrees.
+
+In a contemporary preprint, Guo, Li, and Wang~\cite[Sections~2, 3, and
+12]{GLW} also address the all-degree existence of $(t+1)^2$-point spherical
+$t$-designs on $\sph$.  Their approach combines dihedral orbits near the
+poles with a gradient flow on $\sph$.  By contrast, our large-degree
+construction retains a single regular polygon at each end of the latitude
+grid and staggered pairs of polygons in the interior, using a
+Fourier-analytic latitude update for the zonal moments and a minimum-norm
+right inverse on a constrained tangent subspace for the nonzonal moments.
+The underlying linearization and topological fixed-point strategy has an
+important methodological precedent in the work of Bondarenko and
+Viazovska~\cite{BV}, who applied the Brouwer fixed-point theorem to
+construct spherical designs from linearized moment equations.
+
+\subsection{Main results}\label{sub:main-result}
+
+The primary goal of this paper is to establish the following existence
+theorem.
+
+\begin{theorem}\label{thm:main}
+For every integer $t\ge 1$, there exist $N=(t+1)^2$ pairwise distinct
+points $x_1,\ldots,x_N\in\sph$ such that
+\begin{equation}\label{eq:design}
+ \frac{1}{N}\sum_{i=1}^{N}p(x_i)
+ =\frac{1}{4\pi}\int_{\sph}p(x)\dd\sigma(x)
+ \qquad\text{for all }p\in\mathcal P_t(\sph).
+\end{equation}
+\end{theorem}
+
+Because any spherical $(n-1)$-design with $n\ge t+1$ is automatically a
+spherical $t$-design, taking pairwise disjoint rotations in $\mathrm{SO}(3)$
+allows square cardinalities $n^2$ ($n\ge t+1$) to be combined additively.
+Pairing Theorem~\ref{thm:main} with an explicit lower-bounded five-squares
+decomposition yields an effective all-degree existence threshold for
+consecutive cardinalities, requiring no further numerical verification.
+
+\begin{corollary}\label{cor:consecutive}
+For every integer $t\ge 1$ and every integer
+\begin{equation}\label{eq:consecutive}
+ N\ge 5\bigl(\sqrt{t+1}+3\bigr)^4,
+\end{equation}
+there exists a spherical $t$-design on $\sph$ consisting of $N$ pairwise
+distinct points.  More generally, the same conclusion holds whenever
+\begin{equation}\label{eq:sum-squares}
+ N=n_1^2+\cdots+n_r^2,\qquad n_j\in\ZZ,\quad n_j\ge t+1,
+\end{equation}
+which also covers many cardinalities below the uniform
+threshold~\eqref{eq:consecutive}.
+\end{corollary}
+
+\begin{remark}\label{rem:scope}
+Theorem~\ref{thm:main} and Corollary~\ref{cor:consecutive} assert only the
+existence of pairwise distinct equal-weight quadrature nodes
+satisfying~\eqref{eq:design}.  They make no claim regarding unisolvence for
+polynomial interpolation, optimal point separation, or uniqueness of the
+resulting configurations.  Compared with the lower asymptotic threshold
+$N\ge(4/(\pi\sqrt{3})+o(1))t^2$ of Xu and Xu~\cite[Theorem~1.1]{XX},
+Corollary~\ref{cor:consecutive} provides an explicit, computable bound valid
+for every degree $t\ge 1$, while leaving open near-square cardinalities such
+as $N=(t+1)^2+1$ that lie strictly between $(t+1)^2$ and two admissible
+squares.  As with any computer-assisted argument, the proof of
+Theorem~\ref{thm:main} proposed here and its verification software await
+independent review.
+\end{remark}
+
+\subsection{Proof strategy and organization of the paper}\label{sub:organization}
+
+To cover every positive integer $t$, we combine the known low-degree
+result~\cite{CFL} with two complementary parts developed in this paper: a
+uniform large-degree construction for $t>999$
+(Sections~\ref{sec:fixed}--\ref{sec:end}) and finite-degree certificates
+for the intermediate range $101\le t\le 999$
+(Appendices~\ref{app:A}--\ref{app:C}).  Table~\ref{tab:ranges} summarizes
+the five degree regimes.  In fact, all uniform estimates in the main text
+hold over the entire parameter range $0<1/(t+1)\le 1/1000$, that is, for
+all $L=t+1\ge 1000$ ($t\ge 999$).  Thus the main text covers every degree
+$t>999$ and intentionally overlaps with Appendix~\ref{app:C} at the
+boundary degree $t=999$, where either construction suffices.
+
+\begin{table}[H]
+\centering\small
+\caption{Decomposition of the proof of Theorem~\ref{thm:main} across degree
+ranges, together with the number of degrees handled in each regime.}
+\label{tab:ranges}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}llrl@{}}
+\toprule
+Degree $t$ & Method & Count & Location\\
+\midrule
+$1\text{--}100$ & Interval enclosure & $100$ & Chen et al.~\cite[Section~4]{CFL}\\
+$101\text{--}256$ & Symmetry reduction & $156$ & Appendix~\ref{app:A}\\
+$257\text{--}300$ & Paired polygons (per-order matrices) & $44$ & Appendix~\ref{app:B}\\
+$301\text{--}999$ & Grouped harmonic orders & $699$ & Appendix~\ref{app:C}\\
+$t>999$ (all $t\ge 999$) & Uniform perturbation of latitude rings & $\infty$ & Sections~\ref{sec:fixed}--\ref{sec:end}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The paper is organized as follows.  Sections~\ref{sec:fixed}--\ref{sec:end}
+establish Theorem~\ref{thm:main} uniformly for all $t>999$ (in fact for all
+$L=t+1\ge 1000$):
+\begin{itemize}
+\item Section~\ref{sec:fixed} formulates the coupled Brouwer fixed-point
+criterion (Lemma~\ref{lem:coupled}) and reduces the large-degree proof to
+two uniform estimates: invariance of a latitude-correction map
+(Proposition~\ref{prop:latitude}) and quantitative surjectivity plus
+initial-error control for the nonzonal moment equations
+(Proposition~\ref{prop:sampling}).
+\item Sections~\ref{sec:grid}--\ref{sec:boxes} construct the integer
+polygon counts on the latitude grid, formulate the zonal moment equations
+via extended-grid Fourier inversion and exterior elimination, and prove
+Proposition~\ref{prop:latitude} by enclosing the latitude map over $25$
+subintervals of the grid parameter.
+\item Sections~\ref{sec:sample}--\ref{sec:high} prove
+Proposition~\ref{prop:sampling}.  After separating azimuthal orders modulo
+the polygon sizes (Section~\ref{sec:sample}), we treat small and
+intermediate orders $1\le m\le 309$ by polar spherical-Bessel expansions
+and finite matrix certificates and bound the initial nonzonal moment error
+using reserved polar energy for the six innermost rings and exponential
+decay for the remaining multiples (Section~\ref{sec:polar}), and establish a
+uniform signed sampling inequality for all higher orders $m\ge 310$
+(Section~\ref{sec:high}).
+\item Section~\ref{sec:end} combines these ingredients to complete the
+proof of Theorem~\ref{thm:main}, verifies that the perturbed points remain
+pairwise distinct, and documents the verification archive and arithmetic
+assumptions.
+\end{itemize}
+Section~\ref{sec:consecutive} then deduces Corollary~\ref{cor:consecutive}
+from Theorem~\ref{thm:main} via disjoint rotated unions, proves the
+lower-bounded five-squares representation (Lemma~\ref{lem:five-squares}), and
+shows that the leading constant $5$ is sharp for square-sum concatenation
+(Proposition~\ref{prop:concat-limit}).
+Finally, Appendices~\ref{app:A}--\ref{app:C} settle the $899$ intermediate
+degrees $101\le t\le 999$ bridging~\cite{CFL} and the large-degree
+threshold $t>999$: symmetry-reduced nonlinear certificates for
+$101\le t\le 256$ (Appendix~\ref{app:A}), paired-polygon per-order integer
+matrix witnesses for $257\le t\le 300$ (Appendix~\ref{app:B}), and
+grouped-order radial-space certificates with a complete floating-point
+error analysis for $301\le t\le 999$ (Appendix~\ref{app:C}).
+\section{A simultaneous correction of the moments for large degrees}\label{sec:fixed}
+
+From this section through Section~\ref{sec:end}, we develop the uniform
+construction for the large-degree regime $t>999$; in fact, every estimate
+holds uniformly for all $L=t+1\ge 1000$ (i.e., $t\ge 999$).
+
+Choose a real orthonormal basis of spherical harmonics in $L^2(\mu)$
+consisting of the constant function $1$ and $L^2-1$ nonconstant basis
+functions of degree at most $t$. Once the cardinality $N=L^2$ is fixed,
+constant polynomials are integrated exactly, while every nonconstant basis
+function has zero integral over $\sph$. Consequently, the quadrature
+identity~\eqref{eq:design} is equivalent to the vanishing of all $L^2-1$
+nonconstant harmonic sums. Passing to colatitude $\theta$ and longitude
+$\phi$, we separate azimuthal order zero---the \emph{zonal} harmonics---from
+the nonzonal harmonics of nonzero order $m$ carrying the factor
+$e^{\ii m\phi}$.
+
+For a regular $q$-gon on a circle of constant latitude with initial phase
+$\phi_0$, discrete Fourier orthogonality yields
+\begin{equation}\label{eq:polygon}
+ \sum_{j=0}^{q-1}e^{\ii m(\phi_0+2\pi j/q)}
+ =q\,e^{\ii m\phi_0}\mathbf 1_{q\mid m},
+\end{equation}
+which annihilates every nonzero order $m$ not divisible by $q$. Adding a
+second regular $q$-gon shifted in longitude by $\pi/q$ multiplies the
+surviving order $kq$ by $(-1)^k$. Because the radial factors evaluated on
+two distinct latitudes need not agree, this phase shift alone does not cancel
+the surviving contributions, and near either pole even small orders survive.
+The estimates in Sections~\ref{sec:sample}--\ref{sec:high} treat these
+residuals systematically.
+
+\subsection{A coupled fixed-point criterion}\label{sec:criterion}
+
+Adjusting the ring latitudes perturbs the nonzonal harmonic sums; conversely,
+perturbing individual vertices to cancel the nonzonal sums perturbs the
+zonal moment equations. The following topological lemma accommodates both
+couplings simultaneously. Throughout this criterion, all vector norms are
+Euclidean.
+
+\begin{lemma}\label{lem:coupled}
+Let $K$ be a nonempty compact convex subset of a finite-dimensional real
+vector space, and let $B_\rho$ be the closed ball of radius $\rho>0$
+centered at the origin in a Euclidean space $U$. Suppose that
+$A:K\times B_\rho\to K$ and $F:K\times B_\rho\to\RR^d$ are continuous,
+and that $J_z=D_u F(z,0)$ depends continuously on $z$ and admits a
+continuous family of right inverses $R_z$. If
+\begin{equation}\label{eq:self}
+ \|R_z(F(z,u)-J_z u)\|\le\rho
+ \qquad\text{for all }(z,u)\in K\times B_\rho,
+\end{equation}
+then there exists a pair $(z,u)\in K\times B_\rho$ satisfying $A(z,u)=z$
+and $F(z,u)=0$.
+\end{lemma}
+\begin{proof}\label{pf:coupled}
+By hypothesis, the continuous map
+\[
+ (z,u)\longmapsto\bigl(A(z,u),\,-R_z(F(z,u)-J_z u)\bigr)
+\]
+maps the compact convex product $K\times B_\rho$ into itself. By Brouwer's
+fixed-point theorem, it admits a fixed point $(z,u)\in K\times B_\rho$.
+The first coordinate gives $A(z,u)=z$, while applying $J_z$ to the second
+coordinate $u=-R_z(F(z,u)-J_z u)$ and using $J_z R_z=I$ yields
+$J_z u=-F(z,u)+J_z u$, and hence $F(z,u)=0$.
+\end{proof}
+
+\subsection{The two uniform estimates for the ring construction}\label{sec:interface}
+
+Fix $L=t+1\ge 1000$ for the remainder of the large-degree construction.
+The integer polygon sizes are determined first, before any continuous
+parameters are chosen. The variable $z$ in Lemma~\ref{lem:coupled} collects
+the free latitude coordinates of the polygon groups. At each initial vertex
+$x_i(z)$, we express a tangent displacement in the local orthonormal
+south--east frame by a vector $u_i\in\RR^2$ and restrict $u=(u_i)_{i=1}^N$
+to the linear subspace
+\[
+ U=\Bigl\{u:\ \sum_{i\in Q}(u_i)_{\mathrm{south}}=0
+                 \text{ for every polygon }Q\Bigr\},\qquad \rho=0.085.
+\]
+This subspace is independent of $z$, and the zero-sum constraint on the
+meridional components annihilates the first variation of every zonal harmonic
+sum under the vertex perturbations. The perturbed nodes are given by
+$\exp_{x_i(z)}(u_i/L)$, where $\exp$ denotes the spherical exponential
+map.
+
+\begin{proposition}\label{prop:latitude}
+For every $L\ge 1000$, the integer polygon counts and compact convex
+latitude box $K$ constructed in Sections~\ref{sec:grid}--\ref{sec:boxes}
+define $L^2$ initial vertices and a continuous map
+$A:K\times B_\rho\to K$ with the following property: whenever
+$A(z,u)=z$, the perturbed configuration $\{\exp_{x_i(z)}(u_i/L)\}$
+integrates every zonal polynomial of degree at most $L-1$ exactly with
+equal weights.
+\end{proposition}
+
+Let $F(z,u)$ be the vector of sums of the nonzonal real orthonormal
+harmonics through degree $L-1$, where each degree-$\ell$ component is
+divided by $\sqrt{\ell(\ell+1)}$. For a fixed $z\in K$, we abbreviate
+$F(u)=F(z,u)$ and write $J_1=D_u F(z,0)|_U$. We identify a nonzonal
+polynomial $P$ with its coefficient vector in this rescaled basis.
+Integration by parts shows that the Dirichlet energy of $P$ coincides with
+the squared Euclidean norm of its coefficient vector:
+\[
+ D(P)=\int_{\sph}|\nabla P|^2\dd\mu=\|P\|^2,\qquad
+ \EE(P)=P^\top J_1 J_1^\top P=\|J_1^\top P\|^2.
+\]
+
+\begin{proposition}\label{prop:sampling}
+For every choice of the latitude vector $z\in K$ and every nonzonal
+polynomial $P$ of degree at most $L-1$,
+\begin{equation}\label{eq:M5}
+ \EE(P)\ge 0.0017\,D(P),\qquad
+ |F(0)\cdot P|\le
+ \left(0.034+\frac{0.0001}{\sqrt{0.0017}}\right)\sqrt{\EE(P)}.
+\end{equation}
+\end{proposition}
+
+The first inequality in~\eqref{eq:M5} bounds the operator norm of the
+minimum-norm right inverse of $J_1$, while the second measures the initial
+nonzonal moment error directly in the dual norm relevant to that inverse.
+Bounding the Euclidean norm of $F(0)$ alone would forfeit essential
+cancellation among the six innermost polar contributions.
+Sections~\ref{sec:sample}--\ref{sec:high} establish
+Proposition~\ref{prop:sampling}, and Section~\ref{sec:end} applies
+Lemma~\ref{lem:coupled} to deduce Theorem~\ref{thm:main}.
+
+\section{The latitude grid and zonal moment equations}\label{sec:grid}\label{sec:zonal}
+
+A latitude band of fixed angular width carries far less surface area near a
+pole than near the equator. Because each regular polygon contributes an
+integer number of vertices whereas $L^2$ times the normalized area of a
+band is generally non-integral, we round the cumulative masses so that the
+resulting discrepancies have uniformly bounded partial sums. Two latitude
+coordinates per polygon group, processed through an extended-grid Fourier
+inverse and exterior projection operator, then define a continuous latitude
+update map absorbing all zonal moment discrepancies. Parameterizing the
+construction by $e=L^{-1}\in(0,1/1000]$ allows every estimate in
+Sections~\ref{sec:grid}--\ref{sec:boxes} to be verified over a compact
+parameter domain. Throughout the uniform argument, relative paths refer to
+the directory \path{uniform/} of the verification archive.
+
+\subsection{The latitude grid and prescribed cardinality}\label{sub:M2}
+
+We index the latitude groups from the north pole to the south pole by
+$j=0,1,\ldots,n-1$, and define the \emph{level} of group $j$ as its
+distance $d_j=\min(j,n-1-j)$ from the nearer pole, starting at $d_j=0$.
+The two polar groups ($d_j=0$) consist of single regular polygons, whereas
+every interior group consists of two polygons. When $N=L^2$ is odd, the
+special index $j=40$ absorbs the parity discrepancy; the special rule at
+level $40$ is applied whenever specified in the estimates below.
+
+Set $L_0=1000$, $e=1/L$, and $a_*=2\pi/5.935$. Choose a nearest odd
+integer $M=2n+1$ to $a_* L$, and define
+\[
+ a=M/L,\qquad h=2\pi/a,\qquad H=h/4,\qquad r=1/2.
+\]
+Then $|a-a_*|\le 0.001$, $5.929<h<5.941$, and $n>512$. We cover the
+range of $a$ by $25$ subintervals $|a-a_0|\le 40\cdot 10^{-6}$, where
+$a_0=a_*+i\cdot 10^{-6}$ for $i=-960,-880,\ldots,960$, and select an
+interval containing $a$ (at a shared endpoint, either choice works).
+
+Using the scaled colatitude $y=L\theta$, we define the nominal group
+centers and continuous reference masses by
+\[
+ c_j=h(j+3/4),\qquad w_j=2L^2\sin(He)\sin(ec_j),\qquad 0\le j<n.
+\]
+As verified in Section~\ref{sub:M6}, these reference masses satisfy
+$\sum_{j=0}^{n-1}w_j=N$. For the $21$ levels nearest either pole
+($d_j<21$), we assign the integer mass $m_j$ at position $d_j$
+(indexed from $0$) from the row of \path{bridge/fixed.txt} corresponding
+to the chosen parameter index $i$ (ordered by increasing $i$). Each row
+begins with $13$ and continues with even integers.
+
+\smallskip\noindent\textbf{Cumulative rounding.}
+The cumulative counts through group $20$ and from group $n-22$ onward
+are determined by the two polar lists and the fixed total $N=L^2$. At each
+remaining index $j$, we round $\sum_{k=0}^j w_k$ to a nearest integer of
+odd parity if $j<40$, and of parity $N-1$ if $j\ge 40$, and define
+$m_j$ by taking first differences. Thus every interior group mass $m_j$
+is even, with the sole exception of $j=40$ when $L$ is odd.
+
+Define the cumulative rounding discrepancy
+$R_j=\sum_{k=0}^j(m_k-w_k)$, so that $R_{-1}=R_{n-1}=0$. The interval
+verification in Section~\ref{sub:M13} establishes
+$|R_{20}|,|R_{n-22}|<4.5$, while at every rounded index we have
+$|R_j|\le 1$. Taking differences gives $|m_j-w_j|\le 2$ for all
+$d_j>21$ and $|m_j-w_j|\le 5.5$ at level $d_j=21$.
+
+Each ring is placed as a regular polygon. In an equal-size pair of polygons
+of size $q$, the second ring is staggered by half a step ($\pi/q$). The
+initial phase of the first ring is $0$ for $j<n/2$ and $\pi/(2q)$ for
+$j\ge n/2$. At level $40$ both phases may be taken as $0$, since the
+estimates treat the two rings there independently.
+
+\subsection{First and second moments within a group}\label{sub:M3}
+
+The center shift and the internal spacing of a two-ring group enter the
+zonal quadrature error through its first and second local moments. Choosing
+the first moment and a shifted second moment as coordinates keeps the linear
+and quadratic frequency terms linear in the variables, including at a single
+polar ring. Specifically, we introduce coordinates $(X_j,Y_j)$ and set
+\[
+ z_j=X_j/m_j,\qquad v_j=Y_j/m_j,\qquad s_j^2=r^2+2v_j-z_j^2.
+\]
+For a standard even interior group, the two rings are placed at scaled
+colatitudes $c_j+z_j\pm s_j$, each with $m_j/2$ vertices. At level
+$d_j=0$, we enforce $s_j=0$ so that the group collapses to a single ring.
+At the odd interior group $j=40$ (when $L$ is odd), we set
+$p=\sqrt{(m_j+1)/(m_j-1)}$ and place rings of sizes $(m_j+1)/2$ and
+$(m_j-1)/2$ at offsets $-s_j/p$ and $ps_j$ from $c_j+z_j$; by
+construction, their mass-weighted mean offset is zero and their weighted
+variance is $s_j^2$.
+
+The functions $\cos(k\theta)$, $0\le k\le t$, span the space of zonal
+polynomials of degree at most $t$. Setting $u=k/L$ and factoring out
+$e^{\ii uc_j}$, the contribution of group $j$ to the exponential test
+$\sum_i e^{\ii u y_i}$ expands as
+\begin{equation}\label{eq:M1}
+ m_j\cos(ru)+\ii u\left(\cos(ru)X_j+\ii\frac{\sin(ru)}{r}Y_j\right)
+ +\sum_{b\ge 3}(\ii u)^b f_{bj}.
+\end{equation}
+For an equal pair, $f_{bj}=m_j D_b(z_j,v_j)$, where $D_b$ consists of
+the monomials of total degree at least $2$ in
+\[
+ \frac{1}{b!}\sum_{\ell=0}^{\lfloor b/2\rfloor}
+ \binom{b}{2\ell}z^{b-2\ell}(r^2+2v-z^2)^\ell.
+\]
+This expansion remains valid when $s_j=0$. For the odd interior group, we
+add to $f_{bj}$ the difference between the actual and equal-pair sums of
+the $b$-th powers of the offsets from $c_j$, divided by $b!$.
+
+\smallskip\noindent\textbf{Extension to a full periodic grid.}
+Temporarily extend the group index to $j\in\ZZ/M\ZZ$ by reducing $c_j$
+modulo $2\pi L$. With $x=u/a=k/M$, define the discrete Fourier transform
+$\widehat b(x)=\sum_j b_j e^{2\pi\ii jx}$. A periodic multiplier with
+Fourier coefficients $G_l$ (with respect to the positive exponential) acts
+by circular convolution with those coefficients summed modulo $M$. Dividing
+a target linear correction by $\ii u\,e^{3\ii hu/4}$ transforms the linear
+part of~\eqref{eq:M1} into the frequency-domain equation
+\begin{equation}\label{eq:M2}
+ \cos(ru)\widehat X(x)+\ii\frac{\sin(ru)}{r}\widehat Y(x)=g(u).
+\end{equation}
+Because the original cosine tests are the real parts of the exponential
+tests, solving~\eqref{eq:M2} for real sequences suffices; at $k=0$, the
+total mass is already exact.
+
+\subsection{Fourier inversion on the extended grid}\label{sub:M4}
+
+Because $a>1$, at most two frequencies in the required range $[-1,1]$
+can share the same residue modulo $a$. The two variables $(X_j,Y_j)$
+provide precisely the two degrees of freedom needed to match both
+frequencies simultaneously. Set $p=u-a$ and $D=\sin(ar)>1/2$. Solving
+the $2\times 2$ system formed by~\eqref{eq:M2} at $u=ax$ and $p=u-a$
+yields the inversion operator
+\[
+ \mathcal T_x(g)=\frac{1}{D}
+ \begin{pmatrix}
+ \sin(ru)g(p)-\sin(rp)g(u)\\
+ \ii r\bigl(\cos(ru)g(p)-\cos(rp)g(u)\bigr)
+ \end{pmatrix}.
+\]
+Only frequencies with $|u|\le 1$ need to be matched, and each residue class
+contains at most two such frequencies. On $-1/2\le x<1/2$, we define the
+smoothly blended multiplier (extended $1$-periodically) by
+\[
+ K(g)(x)=w(x)\mathcal T_x(g)+\bigl(1-w(x)\bigr)\mathcal T_{x+1}(g),
+\]
+where $\delta=1/20$, $P=12$, and the transition function $w$ equals
+$0$ for $x\le -\delta$, equals $1$ for $x\ge\delta$, and on
+$[-\delta,\delta]$ is the regularized beta integral
+\[
+ w(x)=\int_0^{(x+\delta)/(2\delta)}
+ \frac{(2P-1)!}{((P-1)!)^2}\,t^{P-1}(1-t)^{P-1}\dd t.
+\]
+Since $a(1-\delta)>1$, both $\mathcal T_x(g)$ and $\mathcal T_{x+1}(g)$
+satisfy all required frequency equations throughout the transition interval
+$[-\delta,\delta]$, and outside this interval the active formula captures
+every required frequency in the class. The resulting periodic multiplier
+$K(g)$ is $C^{11}$, and conjugate symmetry guarantees real Fourier
+coefficients for real input sequences. We define $K_b=K(g_b)$ for the
+right-hand sides
+\[
+ g_0(u)=h\,\tau(x)\cos(ru),\qquad
+ \tau(x)=\int_0^1 e^{2\pi\ii xs}\dd s,\qquad
+ g_b(u)=-(\ii u)^{b-1}\quad (b\ge 1).
+\]
+Convolving $K_0$ with $R$ and $K_b$ with $f_b$ (extended by zero off
+the physical indices) cancels the mass-rounding discrepancy---since
+$h\tau(x)=-(1-e^{\ii hu})/(\ii u)$---together with the higher-order terms
+in~\eqref{eq:M1}.
+
+\smallskip\noindent\textbf{Returning exterior corrections to the sphere.}
+Partition $\ZZ/M\ZZ$ into the physical index set $I=\{0,\ldots,n-1\}$
+and the exterior index set $E=\{-p-1 : p=0,\ldots,n\}$, ordered by
+increasing $p$. Reflecting the exterior center $-h(p+1/4)$ across the
+pole to $h(p+1/4)$ negates the first moment while preserving the second
+moment in every cosine test; moreover, the reflected center lies half a grid
+step to the left of physical index $p$.
+
+Consequently, a pair $(X,Y)$ supported at exterior label $p$ can be
+replaced on the full grid by convolving a unit mass at index $p$ with a
+$2\times 2$ matrix multiplier $C$ applied to $(X,Y)$. Before smoothing,
+this multiplier is obtained by substituting
+$g(u)=e^{-\ii\pi x}\bigl(-\cos(ru)X+\ii\sin(ru)Y/r\bigr)$ into
+$\mathcal T_x$, giving
+\[
+ C_*(x)=\frac{e^{-\ii\pi x}}{D}
+ \begin{pmatrix}
+ \sin b & \ii(\cos b-\cos(ar))/r\\
+ \ii r(\cos b+\cos(ar)) & \sin b
+ \end{pmatrix},\qquad b=a(x-1/2).
+\]
+We then define the smooth multiplier $C(x)$ using the same blend of
+$C_*(x)$ and $C_*(x+1)$ via $w(x)$.
+
+\subsection{Elimination of the exterior variables}\label{sub:M5}
+
+Because the Fourier coefficients of $C$ decay rapidly, only the northern
+and southern ends of the grid interact appreciably with the exterior
+indices. We first state the exact algebraic elimination formula and then
+bound the error incurred by truncating the convolution kernel to finitely
+many shifts.
+
+Let $C_I$ and $A$ denote the restrictions of the replacement operator of
+Section~\ref{sub:M4} to physical and exterior target rows, respectively.
+Before periodization, the exterior-to-exterior block at labels $(l,p)$
+uses the Fourier coefficient $C_{-l-p-1}$. Given a full-grid correction
+$b=(b_I,b_E)$, we define the purely physical correction
+\begin{equation}\label{eq:M3}
+ \mathcal P b=b_I+C_I(I-A)^{-1}b_E.
+\end{equation}
+This physical vector has the same action as $b$ on every required cosine
+test: setting $v=(I-A)^{-1}b_E$, the exterior data $v$ are equivalent on
+cosine tests to $C_I v+A v$, whence $b_E=v-A v$ is equivalent to
+$C_I v$.
+
+\smallskip\noindent\textbf{The endpoint inverse.}
+We use the standard maximum vector norm and the induced maximum absolute row
+sum matrix norm $\|\cdot\|_\infty$. Fix the truncation radius $J=128$
+and restrict $C$ to shifts $-J,\ldots,J-1$, using the sampled
+coefficients enclosed in Sections~\ref{sub:M10}--\ref{sub:M11}. The
+truncated exterior operator vanishes outside its first $J$ and last $J$
+labels. Its first block uses coefficients $C_{-l-p-1}$ with
+$l+p+1\le J$. Direct substitution into the blended formula yields the
+reflection identity
+\[
+ C_{-l-1}=S C_l S,\qquad S=\operatorname{diag}(-1,1).
+\]
+Hence the reversed south-pole block coincides with the north-pole block
+conjugated by $S$; equivalently, working in local order inward from each
+pole simply reverses the sign of $X$ at the south pole. The same symmetry
+holds for the sampled coefficients because discrete sampling sums aliases.
+The first physical rows of $C_I$ acting on the first exterior labels use
+shifts $l-p$.
+
+Let $T$ be the identity minus the first exterior block (including both
+$(X,Y)$ components), and let $Q$ be a numerical approximate inverse
+obtained by inverting a midpoint matrix. Extend $Q$ symmetrically to an
+operator $\mathcal Q$ acting at both ends and as the identity in the
+middle. Letting $\eta$ bound the row-sum error from truncation and
+aliasing, set
+\[
+ b=\|Q\|_\infty,\qquad \epsilon=\|QT-I\|_\infty+b\eta.
+\]
+The verifier checks that $b>1$ and $\epsilon<1$, so a Neumann series
+gives
+\[
+ \|(I-A)^{-1}\|_\infty\le U=\frac{b}{1-\epsilon}<3,\qquad
+ \|(I-A)^{-1}-\mathcal Q\|_\infty\le \epsilon U.
+\]
+To sharpen the approximation, we perform one Schultz refinement step
+$Q_1=Q-(QT-I)Q$ on each endpoint block. Expanding the Neumann series
+through its linear term and allowing $b^2\eta$ to account for replacing
+the exact linear term by the truncated one bounds the refined inverse error
+by $V=(\epsilon^2+b\eta)U$. The retained replacement operator has row-sum
+norm below $7$.
+
+\subsection{Quadrature with the unrounded reference masses}\label{sub:M6}
+
+We decompose the zonal quadrature discrepancy into three sources---the
+analytic quadrature error of the unrounded reference masses $w_j$, the
+cumulative rounding discrepancies $R_j$, and the higher-order offset and
+vertex-motion terms---and process all three through the projection
+operator~\eqref{eq:M3}. Setting $u=k/L$ and $S(v)=1/(4\sin(Hv))$, a geometric summation gives
+\[
+ \sum_{j=0}^{n-1}\sin(vc_j)=\bigl(1-(-1)^m\bigr)S(v),\qquad
+ v=m/L,\quad m\in\ZZ,
+\]
+whenever the right-hand side is finite: indeed,
+$\ImPart\bigl(e^{3\ii hv/4}/(1-e^{\ii hv})\bigr)=S(v)$, and the
+upper endpoint contributes $-(-1)^m S(v)$ because $(n+1/2)h=\pi L$.
+Taking $m=1$ proves the total-mass identity $\sum_{j=0}^{n-1}w_j=N$
+stated in Section~\ref{sub:M2}.
+
+Starting from the reference masses $w_j$, we introduce a preliminary
+first-moment profile $X_j=X_*\cos(ec_j)$, where
+\[
+ C'=2L^2\sin(He),\qquad X_*=\frac{2H\sec(re)/e-C'}{e}.
+\]
+Retaining only the linear term of~\eqref{eq:M1} at this stage, odd degrees
+$k$ incur zero error by equatorial reflection symmetry. For even $k$,
+subtracting the exact target integral $L^2/(1-k^2)$ leaves the residual
+$2D_e(u)$, where
+\[
+ D_e(u)=\frac{\cos(ru)}{2}
+ \Bigl((C'-uX_*)S(e+u)+(C'+uX_*)S(e-u)\Bigr)
+ -\frac{1}{2(e^2-u^2)}.
+\]
+By our choice of $X_*$, the apparent poles at $u=\pm e$ are removable,
+and $D_e(0)=0$.
+
+Since $D_e$ is even, we cancel this analytic residual on the full grid as
+follows. First take the Fourier coefficients of $K(g)$ for
+\[
+ g(u)=\ii e^{-3\ii hu/4}\frac{D_e(u)}{u},\qquad g(0)=0,
+\]
+which contributes $-D_e(u)$ to the cosine test. Next add its equatorial
+reflection $j\mapsto n-1-j$ with component signs $S$; because
+$c_{n-1-j}=\pi L-c_j$, the reflected vector contributes
+$-(-1)^k D_e(u)$. Applying~\eqref{eq:M3} to the sum therefore eliminates
+the entire unrounded discrepancy. The preliminary profile
+$X_*\cos(ec_j)$ is placed solely on the physical indices $I$.
+
+\smallskip\noindent\textbf{Analytic representation in the complex plane.}
+Set $R(z)=z/\sin z$ and $\Phi(v)=(R(Hv)-1)/v$. Writing $T=u^2$,
+$v=e^2$, and $c(T)=\cos(r\sqrt{T})$, algebraic rearrangement gives
+$D_e=A+cB$ with
+\[
+ A=\frac{c(T)-c(v)}{2c(v)(v-T)},\qquad
+ B=\frac{\Phi(u+e)-\Phi(u-e)}{4e\,c(v)}
+   -\frac{X_*}{8H}\bigl(R(H(u+e))+R(H(u-e))\bigr).
+\]
+By continuity, these formulas also define the removable values at
+$u=\pm e$.
+
+\subsection{Uniform bounds and evaluation at removable singularities}\label{sub:M7}
+
+By the Weierstrass product for $\sin z$, the Maclaurin series
+$R(z)=\sum_{j\ge 0}b_j z^{2j}$ has nonnegative coefficients. On the disk
+$|u|\le 1.8$, we have $H(|u|+e)<2.7$, which yields
+$|R(H(u\pm e))|\le R(2.7)<7$ and, on $|w|\le 1.8+e$,
+\[
+ |\Phi'(w)|\le H^2\bigl(2.7^{-2}-\cos(2.7)/\sin^2(2.7)\bigr)<16.
+\]
+The series expansion below shows that $0<X_*<1.5$. On the circle
+$|u|=1.8$, one finds $|A|<1$ and $|c|<3$, so the maximum modulus
+principle gives $|D_e(u)/u|<30$ throughout $|u|\le 1.8$. On complex
+disks of radius $1/2$ centered at the real arguments used by the unblended
+operators $\mathcal T_x(g)$, both $|u|$ and $|u-a|$ stay below
+$1.55a<1.8$, the exponential factor in $g$ has modulus below $11$, and
+the trigonometric factors are bounded by $3$. Consequently, $10^5$
+bounds each unblended component on these disks.
+
+\smallskip\noindent\textbf{Stable evaluation on the real axis.}
+Expanding the representation of Section~\ref{sub:M6} yields
+\[
+\begin{aligned}
+ B(T)&=\frac{1}{2c(v)}\sum_{p\ge 1}b_p H^{2p}
+ \sum_{j=0}^{p-1}\binom{2p-1}{2j}v^{p-1-j}T^j\\
+ &\quad-\frac{X_*}{4H}\sum_{p\ge 0}b_p H^{2p}
+ \sum_{j=0}^p\binom{2p}{2j}v^{p-j}T^j,
+\end{aligned}
+\]
+where $X_*/(4H)=\bigl(1/c(v)-\sinc(He)\bigr)/(2v)$. Using $D_e(0)=0$, we
+evaluate $D_e(u)/T$ stably as the sum of $(A(T)-A(0))/T$,
+$(c(T)-1)B(0)/T$, and $c(T)(B(T)-B(0))/T$, shifting the series
+coefficients prior to evaluation so that no catastrophic cancellation occurs
+at $T=0$.
+
+For $|u|\le 1.14$, the verifier truncates the series at $p=48$. Since
+$R(3)<22$, Cauchy's inequality implies $b_p\le 22/3^{2p}$. Majorizing
+$|u|$ by $1.14$, pulling out up to three factors from the binomial
+coefficients, and noting that $H(1.14+e)/3<0.57$, the tail of either
+series in $B$ (both constant and shifted) is bounded by
+$22\sum_{p\ge 49}(2p)^3(0.57)^{2p}<10^{-15}$. The truncation tails of the
+cosine and sinc series are each below $10^{-35}$, and the enclosure of
+$D_e(u)/T$ incorporates a total slack of $10^{-13}$.
+
+\subsection{Single polygons at the two poles}\label{sub:M8}
+
+The linear correction on the extended grid does not automatically preserve
+the single-ring constraint $s_j=0$ at the two polar endpoints
+$j=0,n-1$. To enforce both constraints without disturbing any required
+zonal moment, we add a linear combination of two vectors lying in the null
+space of the cosine tests.
+
+Define a full-grid vector by taking the Fourier coefficients (summed modulo
+$M$) of the smooth multiplier on $[-1/2,1/2]$ given by
+\[
+ \nu(x)=e^{16\pi\ii x}\bigl(1-(x/\delta)^2\bigr)_+^{12}
+ \begin{pmatrix}-\ii\sin(rax)/r\\ \cos(rax)\end{pmatrix}.
+\]
+On the support of $\nu$, the only required frequency in each residue class
+modulo $a$ is $u=ax$, and the row vector in~\eqref{eq:M2} annihilates
+$\nu(x)$ identically there. Hence the projected physical vector $g$
+defined via~\eqref{eq:M3}, together with its equatorial reflection $g'$,
+has zero action on all required cosine tests; reflection commutes
+with~\eqref{eq:M3} by the coefficient symmetry of Section~\ref{sub:M5}.
+
+By symmetry, the $2\times 2$ matrix formed by the two endpoint
+$Y$-entries of $g$ and $g'$ has identical diagonal entries $d$ and
+identical off-diagonal entries $b$. The verifier checks that $|d|>|b|$.
+Right-multiplying $(g,g')$ by the inverse of this $2\times 2$ matrix
+produces two null-space vectors $F$ and $G$ whose endpoint
+$Y$-entries form the $2\times 2$ identity matrix.
+
+\smallskip\noindent\textbf{The continuous latitude update.}
+We restrict all variables except the two endpoint coordinates $Y_0$ and
+$Y_{n-1}$ to the coordinate intervals of Section~\ref{sub:M13}, and at
+each endpoint $j\in\{0,n-1\}$ we prescribe
+\[
+ Y_j=T_j(X_j)=\frac{1}{2}(X_j^2/m_j-m_j r^2),
+\]
+which enforces $s_j=0$. Form the physical vector $P$ by summing the
+preliminary profile and both analytic corrections of Section~\ref{sub:M6}
+together with
+\[
+ \mathcal P\left(K_0*R+\sum_{b\ge 3}K_b*f_b+\sum_{b\ge 1}K_b*\Delta f_b\right),
+\]
+where $*$ denotes convolution and $\Delta f_b$ encodes the vertex-motion
+contribution analyzed in Section~\ref{sub:M14}. Setting
+$A_j=T_j(X_j)-P_{Y,j}$ for $j\in\{0,n-1\}$, we define the latitude map
+output to be
+\begin{equation}\label{eq:M4}
+ P+F A_0+G A_{n-1},
+\end{equation}
+dropping the two endpoint $Y$-coordinates. By construction, the omitted
+endpoint $Y$-entries of~\eqref{eq:M4} already equal $T_j(X_j)$.
+Consequently, at a fixed point of the update, the entire vector~\eqref{eq:M4}
+matches the trial vector, and by~\eqref{eq:M1}--\eqref{eq:M3} its linear
+terms cancel the unrounded quadrature error, the integer mass-rounding
+discrepancy, and all nonlinear and vertex-motion terms. Thus every required
+zonal moment vanishes at a fixed point. Uniform convergence of the series
+and invariance of the coordinate box are verified in Section~\ref{sec:boxes}.
+
+\subsection{Effect of moving individual vertices}\label{sub:M14}
+
+We now bound the vertex-motion source terms $\Delta f_b$ entering the
+latitude update. Because the sum of the meridional components vanishes on
+each polygon, the induced zonal discrepancy depends quadratically on the
+displacement norm.
+
+At each vertex $i$, let $u_i\in\RR^2$ denote the tangent displacement in
+the local south--east frame, subject to $\sum_i|u_i|^2\le 0.085^2$ and
+zero meridional sum on each polygon. Under the spherical exponential map
+applied to $u_i/L$, the change $\Delta_i$ in scaled colatitude satisfies
+$|\Delta_i|\le |u_i|$, and on each polygon we have
+\[
+ \left|\sum_{i\in Q}\Delta_i\right|\le \kappa\sum_{i\in Q}|u_i|^2.
+\]
+Indeed, the linear term vanishes by the constraint on $U$, while the second
+derivative of scaled colatitude along a unit-speed geodesic has magnitude at
+most $|u_i|^2|\cot\theta|/L$. Hence taking $\kappa$ to be half the
+reciprocal of the minimum scaled distance from either pole during the motion
+suffices. Letting $t_0$ bound the initial scaled offsets from the group
+center, the lower bound $h>5.929$ and the geometry checks confirm the
+valid level-dependent values:
+\[
+\begin{array}{c|ccccc}
+ d & 0 & 1 & 2 & 3 & \ge 4\\\hline
+ t_0 & 0.08 & 0.25 & 0.68 & 0.86 & 0.90\\
+ \kappa & 0.13 & 0.06 & 0.04 & 0.025 & 0.025
+\end{array}
+\]
+
+\smallskip\noindent\textbf{New latitude source coefficients.}
+In~\eqref{eq:M1}, the vertex motions contribute for every $b\ge 1$ the
+change $\Delta f_{bj}$ in the $b$-th power sum of offsets from $c_j$,
+divided by $b!$. Expanding to first order separately on each polygon and
+bounding the second-order Taylor remainder shows that $|\Delta f_{bj}|$ is
+bounded by the group's squared displacement budget $\sum|u_i|^2$
+multiplied by
+\[
+ \frac{\kappa t_0^{b-1}}{(b-1)!}
+ +\mathbf{1}_{b\ge 2}\frac{(t_0+0.085)^{b-2}}{2(b-2)!}.
+\]
+Applying the multipliers $K_b$ of Section~\ref{sub:M4}, the combined row
+estimate in Section~\ref{sub:M13} uses $0.085^2$ times the maximum over
+source columns of the sum over $b=1,\ldots,15$ of the absolute kernel
+coefficient times this factor; coarser bounds may simply assign the full
+displacement budget $0.085^2$ to every source.
+
+\section{Uniform verification of the latitude map}\label{sec:boxes}
+
+Although the grid length $n$ grows with $L$, the latitude box $K$
+admits a finite uniform description: the first $J=128$ levels from either
+pole carry individual intervals, while all deeper interior levels share a
+single merged box. The verification encloses both the exact update
+map~\eqref{eq:M4} and the truncation and aliasing errors arising when the
+periodic convolution kernels are replaced by finite coefficient tables.
+
+\subsection{Bounds for the nonlinear sources}\label{sub:M9}
+
+Index levels by $d=\min(d_j,J)$. For $d<21$, the verifier uses the exact
+prescribed integer mass $m_j$. For $d\ge 21$, it substitutes the
+interval lower bound $b_d$ on
+\[
+ 2Hy\,\sinc(He)\sinc(ey)-2,\qquad y=h(d+3/4),
+\]
+evaluated over the parameter interval of Section~\ref{sub:M2} (subtracting
+$5.5$ rather than $2$ at $d=21$). By monotonicity of $\sin$ up to
+the equator, this lower bound remains valid at the merged level $d=J$.
+Setting $b_d=m_j$ for $d<21$, every lower bound satisfies
+$b_d\in(0,2500)$.
+
+Each monomial $A z^i v^k$ occurring in $D_b$ has total degree
+$i+k\ge 2$. Letting $x_d$ and $y_d$ bound $|X_j|$ and $|Y_j|$,
+respectively, we have
+\[
+ |m_j A z_j^i v_j^k|\le b_d|A|(x_d/b_d)^i(y_d/b_d)^k.
+\]
+For $3\le b\le 15$, the program collects like powers exactly over the
+rationals and evaluates the resulting polynomials with signed interval
+arithmetic on the first $21$ levels, while summing absolute monomial
+bounds elsewhere. At every level the verifier confirms that
+\[
+ \frac{x_d}{b_d}+\sqrt{r^2+\frac{2y_d}{b_d}+\left(\frac{x_d}{b_d}\right)^2}<0.9.
+\]
+Consequently, even before cancellation, the summed monomial bound is at most
+$2500\,(0.9)^b/b!$ for every $b$.
+
+\smallskip\noindent\textbf{The odd interior split and the high-order tail.}
+At level $40$ we have $m_j>680$, $p<1.002$, and $|z_j|+p s_j<0.62$.
+By the mean value theorem, the odd-parity split alters the $b$-th power
+coefficient by at most $(b+2)0.62^b/b!$ for $b\le 100$: the unit count
+imbalance costs at most $0.62^b/b!$, while each offset shifts by at most
+$(p-1)s_j$ with $m_j(p-1)<1.01$. For $b>100$ we replace $b+2$ by
+$1+1.01b$. This extra allowance is included at level $40$ from both
+ends.
+
+For $b\ge 16$, Sections~\ref{sub:M10}--\ref{sub:M11} bound the sum of
+absolute coefficients in either component of $K_b$ by
+\[
+ A_b=255\cdot 4(1.14)^{b-1}+\frac{2M_b}{11\cdot 127^{11}}.
+\]
+Combining the preceding estimates with Section~\ref{sub:M14}, the nonlinear
+and vertex-motion sources together are bounded by
+$(2520\,(0.9)^b+0.16^2 b^2(1.06)^b)/b!$. After multiplying by $A_b$, the
+ratio of successive terms is at most
+$1.06(1.14)(17/16)^{14}/17<1/2$, and twice the $b=16$ term is below
+$10^{-6}$. This establishes uniform convergence of the series
+in~\eqref{eq:M4} and justifies a uniform pre-projection tail allowance of
+$10^{-6}$ at every site.
+
+\subsection{Decay of the convolution coefficients}\label{sub:M10}
+
+For any component $G$ of $C$ or $K_b$, every derivative of order
+$j\le 12$ of the corresponding unblended expression is bounded on its
+active subinterval by $A d^j$, with the constants
+\[
+\begin{array}{c|cc}
+ G & A & d\\\hline
+ C & 8 & 5\\
+ K_0 & 24 & 7.5\\
+ K_b,\ b\ge 1 & 4(1.14)^{b-1} & b
+\end{array}
+\]
+Indeed, for $C_*$ we use $\pi+a<5$; for $K_0$ we differentiate under
+the integral defining $\tau$ and use $2\pi+a<7.5$; and for $K_b$
+($b\ge 1$), differentiating a product of $(\ii ax)^{b-1}$ (or its
+translate) with a sine or cosine factor multiplies the majorant by at most
+$(b-1)/1.05+a/2<b$, since $|x|,|x-1|\le 1.05$ on the active regions and
+$1.05a<1.14$.
+
+Let $\Gamma_j$ bound $\int_{-\delta}^{\delta}|w^{(j)}(x)|\dd x$ on the
+transition interval. The script \path{kernels0.py} takes $\Gamma_j$ to
+be $(2\delta)^{1-j}$ times the $L^2[0,1]$ norm of the $(j-1)$-st
+derivative of the beta density from Section~\ref{sub:M4}, whose squared norm
+is integrated exactly as a polynomial. Because the blended multiplier has
+matching derivatives through order $11$ at the transition endpoints,
+repeated integration by parts and Leibniz's rule give, for every $l\ne 0$,
+\[
+ |G_l|\le M_G|l|^{-12},\qquad
+ M_G=\frac{A}{(2\pi)^{12}}
+ \left(d^{12}+2\sum_{j=1}^{12}\binom{12}{j}\Gamma_j d^{12-j}\right).
+\]
+We write $M_b$ when $G$ is a component of $K_b$.
+
+\smallskip\noindent\textbf{The two special multipliers.}
+For the analytic correction $K(g)$ of Section~\ref{sub:M6}, Section~\ref{sub:M7}
+and Cauchy's integral estimate replace the unblended derivative bound
+$A d^k$ by $10^5 k!\,2^k$, which substitutes directly into the formula
+for $M_G$ at $k=12$ and $k=12-j$.
+
+For the null-space multiplier $\nu$ of Section~\ref{sub:M8}, set
+$p(x)=(1-x^2)^{12}$. Its $j$-th derivative on $[-1,1]$ has $L^1$
+norm at most $\sqrt{2}\,\|p^{(j)}\|_2$, evaluated by exact polynomial
+integration, while the $k$-th derivative of the product of $e^{16\pi\ii x}$
+with either trigonometric component is bounded by
+$2(16\pi+ar)^k\le 2\cdot 51^k$. Hence
+\[
+ M_\nu=\frac{2}{(2\pi)^{12}}\sum_{j=0}^{12}\binom{12}{j}
+ 51^{12-j}\delta^{1-j}\sqrt{2}\,\|p^{(j)}\|_2
+\]
+provides the same $|l|^{-12}$ decay rate for $\nu$.
+
+\subsection{Aliasing and truncation of the convolution kernels}\label{sub:M11}
+
+We sample each periodic multiplier at multiples of $1/D_0$ with
+$D_0=1024$, producing discrete Fourier coefficients
+$\widetilde G_l=\sum_{k\in\ZZ}G_{l+kD_0}$. Over one centered period, the
+sum of aliasing errors plus the sum of omitted tail magnitudes is at most
+\[
+ E_G=\frac{4M_G}{11\cdot 511^{11}}.
+\]
+Retaining only the sampled shifts $-J,\ldots,J-1$ therefore incurs a
+convolution error of at most
+\[
+ T_G=E_G+\frac{2M_G}{11(J-1)^{11}}
+\]
+times the maximum absolute input entry; this bound persists after summing
+shifts modulo the actual grid size $M$. Since each row of $C$ has two
+components, the truncation-and-aliasing error parameter of Section~\ref{sub:M5}
+satisfies $\eta=2T_C$.
+
+\smallskip\noindent\textbf{The special input vectors.}
+For either special input of Section~\ref{sub:M10}, we use the sampled
+coefficients $\widetilde G_l$ for $-J\le l<J$ with entrywise error
+$E_G+4M_G/(3J)^{12}$, accounting for both aliasing and omitted wrap-around
+terms modulo $M$: the omitted shifts on each side start at distance at
+least $3J$ and step by $M>4J$. By distance alone, the same bound around
+zero holds at the opposite end of the grid, while at every physical or
+exterior site at distance at least $J$ from both ends we enclose the value
+within $E_G+4M_G/J^{12}$ of zero (with local physical and exterior indices
+$d$ and $-d-1$, respectively).
+
+\smallskip\noindent\textbf{Evaluating the samples over each parameter interval.}
+For $C$ and $K_b$, write $a=a_0+\xi/25000$ with $|\xi|\le 1$. We
+factor out $1/\sin(ar)$, together with $2\pi/a$ for $K_0$ or
+$a^{b-1}$ for $K_b$ ($b\ge 1$). After applying product-to-sum
+identities, every remaining trigonometric argument depending on $a$ has
+the form $av$ with $|v|\le 0.55$. Expanding through degree $4$ in
+$\xi$ leaves a remainder (prior to restoring the outer factors) bounded by
+\[
+ \frac{(0.55/25000)^5}{5!}
+ \begin{cases}
+ 4 & \text{for } C,\\
+ 2(1.05)^{\max(0,b-1)} & \text{for } K_b.
+ \end{cases}
+\]
+We transform the Taylor terms separately and bound the combination using
+$|\xi|\le 1$. For the two special inputs, we transform the sample
+midpoints and add the average of the sample radii. All discrete Fourier
+transforms are carried out in Arb complex ball arithmetic, taking real parts
+by conjugate symmetry.
+
+\subsection{Projection estimates at both ends of the grid}\label{sub:M12}
+
+To express rows in local order inward from the south pole, we reverse the
+physical ordering and negate the first coordinate $X$. Equatorial
+reflection sends $f_{bj}$ to $(-1)^b f_{b,n-1-j}$ and $R_j$ to
+$-R_{n-2-j}$ (including zero extensions). Both~\eqref{eq:M2} and the
+symmetric blend commute with this symmetry: explicitly,
+$K_b(-x)=(-1)^b S K_b(x)$ for $b\ge 1$ and
+$K_0(-x)=-e^{-2\pi\ii x}S K_0(x)$. Consequently, the exact same local
+calculation applies at both poles.
+
+For a source sequence in local order, let $H_d$ bound its magnitude at all
+levels $\ge d$. At a physical target level $d<J$, physical sources
+$l\ge 0$ enter with shift $d-l$; the tail $l\ge J$ is bounded by
+$H_J$ times the sum of absolute kernel coefficients over shifts $-J$
+through $d-J$. An exterior target at local label $d$ uses shifts
+$-d-1-l$, so only sources $l<J$ occur within the retained shifts. At the
+merged physical level $J$, shift $k$ is weighted by
+$H_{\max(0,J-|k|)}$, whereas at the merged exterior level the retained sum
+vanishes identically. In every case we add the kernel error bounds from
+Section~\ref{sub:M11}.
+
+\smallskip\noindent\textbf{Evaluating the projection operator.}
+Let $C^0$ be the retained sampled replacement operator, let $D$ denote
+its block mapping the nearest $J$ exterior labels to the nearest $J$
+physical rows (in local order), and set $B=DQ_1$. For an exterior input
+$u$, we apply $B$ directly to its near block $u_{\mathrm{near}}$ on
+these physical rows. Middle exterior labels still contribute through shifts
+$-J$ through $d-J$, where $\mathcal Q_1$ acts as the identity. At the
+merged physical rows, shift $k$ uses bounds on $\mathcal Q_1 u$ at
+exterior levels at least $\max(0,J-1-|k|)$; since $n>4J$, a retained
+shift can reach only middle labels or the nearer endpoint block.
+
+Denoting by $c$ the retained row-sum bound for $C^0$, we add
+$(cV+\eta U)\|u\|_\infty$ to cover the approximation errors of both
+operators. For a one-sided input from Section~\ref{sub:M11}, the verifier
+uses the sharper bound
+\[
+ cV\|u\|_{\mathrm{local}}+(1+cU)\eta U\|u\|_\infty,
+\]
+where $\|u\|_{\mathrm{local}}$ is the maximum over the nearer block and
+all middle labels. Indeed, replacing $(I-A)^{-1}$ by the exact inverse
+associated with $C^0$ incurs an operator-norm error of at most $U^2\eta$
+by the resolvent identity, and the latter inverse differs from
+$\mathcal Q_1$ by at most $V$ on each separate endpoint block, thereby
+retaining any possible contribution from the distant pole.
+
+\subsection{Invariance of the latitude box}\label{sub:M13}
+
+For each parameter index $i$, the file \path{bridge/boxes/}$i$\path{.txt}
+lists rows $d,x_-,x_+,y_-,y_+$ for $0\le d\le 128$; scaling the last
+four integers by $10^{-6}$ yields the coordinate intervals for $(X,Y)$
+in local order. At $d=0$, the $Y$-interval is unused and replaced by the
+single-ring target $T_0(X_0)$ of Section~\ref{sub:M8}. From level $21$
+onward, all intervals are symmetric about zero. The verification evaluates
+every bound over $e\in[0,1/L_0]$ and the chosen subinterval for $a$ from
+Section~\ref{sub:M2}.
+
+\smallskip\noindent\textbf{Preserving cancellation in the first $58$ rows.}
+For any component $i$ belonging to the first $58$ groups, let $v$ be
+the midpoint of the interval enclosing $F_i$, and let $o$ index the
+local endpoint $Y$-coordinate. In local order, the update~\eqref{eq:M4}
+rewrites as
+\[
+ (P_i-vP_o)+vT_0+(F_i-v)A_0+G_i A_{n-1}.
+\]
+Setting $W=e_i^\top-v e_o^\top$, we evaluate the first term by forming the
+combined linear row
+\[
+ W K_{b,I}+W B K_{b,E}
+\]
+prior to contracting with the source intervals, where $K_{b,I}$ and
+$K_{b,E}$ denote the retained convolution blocks from the nearest $J$
+physical sources to the nearest $J$ physical and exterior rows,
+respectively ($0\le b\le 15$). The same row $W$ is applied to the
+preliminary profile and the analytic correction. Contributions from middle
+levels and the projection errors of Section~\ref{sub:M12} are bounded
+separately in rows $i$ and $o$ with factors $1$ and $|v|$, while the
+common convolution error (including the $10^{-6}$ tail allowance from
+Section~\ref{sub:M9}) is scaled by $1+|v|+\|WB\|_1$.
+
+\smallskip\noindent\textbf{Rounding errors with shared parameters.}
+For $d<21$, set $k=d+3/4$, $h_0=2\pi/a_0$, and $t=hk/L_0$. Using the
+alternating Maclaurin series for the two $\sinc$ factors, we expand the
+rounding summand $m_d-w_d$ as
+\[
+ m_d-\frac{k h_0^2}{2}-\frac{k}{2}(h^2-h_0^2)
+ +\frac{k}{2}(k^2+1/16)\frac{h^4 e^2}{6}+E_d,\qquad
+ |E_d|\le\frac{k h^2 t^4}{80},
+\]
+where the product remainder divided by $t^4$ is at most
+$(1+1/81)/120+1/324<1/40$ because $H/(hk)\le 1/3$. The linear operators
+are applied to the four cumulative columns before multiplying by their
+common parameter factors; at levels $d\ge 21$, only the first column is
+used, enclosed in $[-1,1]$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:latitude}]\label{pf:latitude}
+By Section~\ref{sub:M2}, the prescribed cumulative counts yield exactly
+$L^2$ vertices, and all bounds on the nonlinear and vertex-motion sources
+hold uniformly over $u\in B_\rho$. Executing \path{bridge/batch.py} in
+$160$-bit Arb ball arithmetic across all $25$ parameter intervals
+verifies that every free coordinate of~\eqref{eq:M4} lies within $0.99$
+interval radii of its box midpoint, and that every paired group satisfies
+$0.00025<s^2<0.65$. Hence~\eqref{eq:M4} defines a continuous self-map of
+the prescribed latitude box $K$ for every $u\in B_\rho$. The polar
+single-ring coordinates satisfy the endpoint equations by construction, so
+at any fixed point of the latitude map the cancellation mechanism of
+Section~\ref{sub:M8} holds for the perturbed vertices (including the motion
+terms $\Delta f_b$). Because the cosine tests span all zonal polynomials
+of degree at most $L-1$, the perturbed vertices integrate every zonal
+polynomial exactly with equal weights.
+\end{proof}
+\section{Sampling the nonzonal harmonics}\label{sec:sample}
+
+Fix an arbitrary latitude configuration $z\in K$. On any regular polygon,
+azimuthal orders belonging to the same residue class modulo the polygon size
+can partially cancel one another. In this section we decouple the different
+orders via signed Cauchy--Schwarz inequalities before applying
+one-dimensional bandlimited sampling estimates. In particular, residue zero
+is discarded from the lower bound even though its harmonics contribute to
+the initial moment error.
+
+\subsection{Normalization and signed azimuthal orders}\label{sub:M15}
+
+Let $Y_l$ denote the vector of real spherical harmonics of degree $l$,
+orthonormal with respect to $\mu$ and with azimuthal order zero omitted,
+and set $\lambda_l=l(l+1)$. At the initial nodes $x_i=x_i(z)$ determined
+by the current latitude vector $z$, the nonzonal moment map and its
+linearization are
+\[
+ F(u)=\left(\sum_{i=1}^N Y_l\bigl(\exp_{x_i}(u_i/L)\bigr)/\sqrt{\lambda_l}
+ \right)_{l=1}^{L-1},\qquad J_1=DF(0)|_U,
+\]
+where $U$ is the constrained tangent subspace of Section~\ref{sec:interface}.
+Restricting to $U$ subtracts the polygon-wise mean of the meridional
+gradient component on each ring; hence $\EE(P)$ equals the sum of squared
+lengths of these projected gradients divided by $L^2$, and only nonzero
+azimuthal orders enter.
+
+Expand a real nonzonal polynomial as
+$P=\sum_{0<|m|<L}f_m(y)e^{\ii m\phi}$ with $f_{-m}=\overline{f_m}$.
+For a fixed positive order $m>0$, write $f=f_m$ and---reusing the letter
+$H$ locally for the azimuthal gradient component---set
+\[
+ w(y)=L\sin(y/L),\qquad V=f',\qquad H=mf/w,\qquad
+ \DD=\int_0^{\pi L}w\bigl(|V|^2+|H|^2\bigr)\dd y,
+\]
+where primes denote differentiation with respect to the scaled colatitude
+$y$. In this normalization, a single sign $\pm m$ contributes $\DD$ to
+$2D(P)$, and each polygon of size $q$ carries weight $2q$ in
+$2\EE(P)$ prior to splitting. Because opposite signs satisfy identical
+bounds, once the orders are separated the pair $\{m,-m\}$ contributes
+$\DD$ to $D(P)$ and one copy of the resulting single-sign lower bound to
+$\EE(P)$.
+
+Writing $f(\theta)=\sin^m(\theta)\,Q(\cos\theta)$ with
+$\deg Q\le t-m$, we see that both $V$ and $H$ are trigonometric
+polynomials of scaled bandwidth at most $1$ having parity $m-1$ and
+vanishing to order at least $m-1$ at both poles.
+
+\subsection{Separation by residues and a signed lower bound}\label{sub:M16}
+
+On a regular polygon of size $q$, discrete Fourier orthogonality decomposes
+the sampled gradient energy into a sum of squares indexed by residue classes
+modulo $q$. We discard residue zero for both gradient components. For an
+equal-size pair outside level $40$, choose the residue representative $r$
+satisfying $-q/2<r\le q/2$. Removing the common phase between the two
+rings multiplies the term of order $r+kq$ by $(-1)^k$ on the second
+ring. Forming the half-sum and half-difference of the two ring sums yields,
+up to signs and unit phases,
+\[
+ C=\frac{g(y_+)+g(y_-)}{2},\qquad D_1=\frac{g(y_+)-g(y_-)}{2}
+\]
+for even $k$, and interchanges the roles of $C$ and $D_1$ for odd
+$k$, where $g$ stands for either $V$ or $H$. In the units of
+Section~\ref{sub:M15}, both squares carry the common outside multiplier
+$4q$.
+
+\smallskip\noindent\textbf{Decoupling a square.}
+For a distinguished term $z$ and accompanying terms $z_i$, weighted
+Cauchy--Schwarz gives
+\begin{equation}\label{eq:M6}
+ \Bigl|z+\sum_i z_i\Bigr|^2\ge
+ \beta|z|^2-\frac{\beta}{1-\beta}\sum_i p_i|z_i|^2,
+ \qquad 0<\beta<1,\quad \sum_i\frac{1}{p_i}\le 1.
+\end{equation}
+Orders exceeding degree $t$ may be included as zero terms. In the rules
+below we abuse notation slightly by writing $r$ for $|r|$, $m$ for the
+absolute order, and $P_m=\max(1,\lfloor m/q+1/2\rfloor-1)^2$. A pair of
+coefficients $(b,c)$ applies to $(|C|^2,|D_1|^2)$, while a single
+number indicates equal coefficients on both (equivalently, separate polygon
+bounds). Single rings use only their own value.
+
+\smallskip\noindent\textbf{Selecting the closest order.}
+On single rings (which always have odd size $q$), or on paired groups
+satisfying $100r\le 22q$ (replacing $22$ by $19$ at level $1$), we
+select the closest order in each sum with $\beta=0.6$, assign the two
+neighboring orders of sizes $q\pm r$ coefficient $-3.75$, and assign all
+remaining orders coefficient $-33P_m$. This is valid by~\eqref{eq:M6}
+because the reciprocal costs satisfy $4/5+2\zeta(2)/22<1$.
+
+\subsection{Competing orders and the exceptional level}\label{sub:M17}
+
+For an equal pair outside level $40$ not covered by the preceding rule, we
+select the two closest $C$-terms, one in each of the two sums (including
+both signs when $r=q/2$). In each sum, the competing order among these two
+is assigned cost $p$ from the table below, yielding the listed
+coefficients $(b,c)$ on $(|C|^2,|D_1|^2)$ for both orders, while every
+other order receives the coefficient in the last column multiplied by
+$P_m$ on both squares:
+\[
+\begin{array}{c|cc|cc}
+ & (b,c)_H & (b,c)_V & p & \text{other}\\ \hline
+ r\le 66 & (0.32,-0.588236) & (0.32,-0.588236) & 1.25 & -10.36\\
+ r>66,\ d\le 44 & (0.135,-0.16) & (0.27,-0.378) & 1.02 & -100\\
+ r>66,\ d\ge 45 & (0.082,-0.091) & (0.16,-0.194) & 1.018 & -100
+\end{array}
+\]
+Here $\beta=b$. Among the remaining orders, at most one has rounded value
+$\lfloor m/q+1/2\rfloor=1$ and at most two share each larger rounded
+value, so their reciprocal weights $\sum 1/P_m$ are bounded by
+$B_*=1+2\zeta(2)$. In the first row, setting $p_i=22P_m$ yields
+$0.8+B_*/22<1$; in the second and third rows, setting
+$p_i=100(1-b)P_m/b$ likewise keeps the reciprocal sum below $1$.
+
+For $17\le d\le 27$ and $41\le r\le 66$, we replace the first row by
+$(b,c)=(0.2,-0.27)$ for both $H$ and $V$, with $p=1.079$ and
+remaining coefficient $-30$ (verified by $1/p+B_*/120<1$).
+
+\smallskip\noindent\textbf{Level $40$.}
+At level $40$, we treat each ring separately even when the two polygon
+sizes are equal. For residues remaining after Section~\ref{sub:M16}, choose
+the first column of the following table whose header threshold is at least
+$1000r/q$:
+\[
+\begin{array}{c|rrrrrrr}
+ & 320 & 380 & 410 & 435 & 450 & 470 & 500\\ \hline
+ b & 0.025 & 0.012 & 0.008 & 0.0053 & 0.0033 & 0.0025 & 0\\
+ c & 0.028 & 0.0131 & 0.0087 & 0.0058 & 0.0036 & 0.0027 & 0
+\end{array}
+\]
+We assign weight $b$ to $m=r$, weight $-c$ to $m=q-r$, and weight
+$-4P_m$ to all other orders. For $b>0$, this follows from~\eqref{eq:M6}
+since $b(1/c+B_*/4)/(1-b)<1$; the final zero column simply discards the
+square.
+
+Denote by $E_m$ the resulting single-sign lower quadratic form at order
+$m$ in the units of Section~\ref{sub:M15}. Since $E_m$ acts identically
+and separately on real and imaginary parts, we obtain
+$\EE(P)\ge\sum_{m>0}E_m(f_m)$. Section~\ref{sub:M18} through
+Section~\ref{sec:high} establish $E_m\ge 0.0017\,\DD$ for every $m$ while
+reserving positive polar energy for the initial moment errors.
+
+\subsection{Bandlimited sampling away from the poles}\label{sub:M18}
+
+Consider the infinite grid of centers $c_j=h(j+3/4)$ ($j\in\ZZ$) on
+$\RR$ with ideal sample points $c_j\pm 1/2$. For any function
+$g\in L^2(\RR)$ of radian bandwidth at most $1.057$, the ideal sampling
+energy
+\[
+ \frac{h}{2}\sum_{j\in\ZZ,\;\pm}|g(c_j\pm 1/2)|^2
+\]
+lies between $\bigl(1-\cos(0.5288)\bigr)\|g\|_2^2$ and $2\|g\|_2^2$.
+Indeed, partitioning the unitary Fourier integral by residue classes modulo
+$a>1.0576$ and applying Parseval's identity yields at most two active
+frequencies per class, whose $2\times 2$ Gram matrix has diagonal entries
+$1$ and off-diagonal modulus $\cos(a/2)$.
+
+If selected ordinates are perturbed by at most $\Delta$, Taylor expansion
+together with the upper sampling bound applied to each derivative shows that
+the weighted sample vector changes in $\ell^2$-norm by at most
+$\sqrt{2}(e^{1.057\Delta}-1)\|g\|_2$. Consequently, the lower sampling
+constant becomes
+\[
+ Q_\Delta=\left(\sqrt{1-\cos(0.5288)}
+ -\sqrt{2}\bigl(e^{1.057\Delta}-1\bigr)\right)^2,
+\]
+which exceeds $0.106$ at $\Delta=0.026$ and exceeds $0.070$ at
+$\Delta=0.0652$.
+
+\smallskip\noindent\textbf{A rapidly decaying localization window.}
+For a periodic function $U$ of scaled bandwidth at most $1$, we localize
+via $g(y)=U(y)K(y-z)$, where
+\[
+ k(v)=\frac{\sinc v}{(1-v^2/\pi^2)(1-v^2/(4\pi^2))},\qquad
+ K(y)=\frac{k(0.057y)}{\sqrt{Z}},
+\]
+interpreted continuously at removable singularities. Integrating the cosine
+expansion gives $k(v)=\frac{4}{3}\int_{-1}^1\cos^4(\pi s/2)e^{\ii vs}\dd s$,
+so $g$ has bandwidth at most $1.057$, and Parseval's identity yields
+$\int_\RR K^2=1$ with $Z=(2\pi/0.057)(35/36)>106$.
+
+For $T>2\pi/0.057$ and $j\in\{0,1\}$, setting $v=0.057T$ and bounding
+$|\sin|\le 1$ yields the explicit tail bound
+\[
+ \int_{|y|>T}|y|^j K(y)^2\dd y\le
+ B_j(T)=\frac{2T^{j+1}}{106(9-j)}
+ \left(\frac{1}{v(v^2/\pi^2-1)(v^2/(4\pi^2)-1)}\right)^2.
+\]
+
+\subsection{Integration of the sampling window}\label{sub:M19}
+
+Integrating the localized lower bound in $z$ against the density $w(z)$
+over $[b,\pi L-b]$ multiplies the sample square at $y$ by the smoothed
+weight $W(y)=\int_b^{\pi L-b}w(z)K(y-z)^2\dd z$. Whenever $y$ lies at
+distance at least $130$ inside $[b,\pi L-b]$, integrating symmetrically
+to radius $130$ gives
+$W(y)\ge\cos(130/1000)\bigl(1-B_0(130)\bigr)w(y)>0.98\,w(y)$.
+
+We move only the physical pairs at levels $d\ge d_0$ to their actual
+perturbed ordinates, leaving all other copies on $\RR$ at their ideal
+positions, using the parameters below:
+\[
+\begin{array}{c|rrrrr}
+ & d_0 & b & \Delta & T & \text{loss constant }J_0\\\hline
+ 1\le m\le 190 & 110 & 1205 & 0.026 & 550 & 0.000002\\
+ 191\le m\le 309 & 214 & 1505 & 0.026 & 230 & 0.0021\\
+ m\ge 310 & 45 & 550 & 0.0652 & 280 & 0.00015
+\end{array}
+\]
+The displacement bounds $\Delta$ are verified in \path{arc/checks.py}.
+By $h<5.941$, every removed ideal site lies at distance at least $T$
+from $[b,\pi L-b]$. Because $w(z)\le b+|z-y|$ and shifts modulo
+$2\pi L$ are disjoint, summing $W$ over all omitted copies of a given
+site modulo $2\pi L$ contributes at most $bB_0(T)+B_1(T)<J_0$. For any
+periodic $U$ whose modulus reflects evenly across both poles, the ideal
+periodic sampling energy is at most twice its full-period integral by the
+same two-frequency upper bound, so the omitted ideal sites contribute at
+most $4J_0\int_0^{\pi L}|U|^2\dd y$.
+
+For retained physical sites, extending the convolution against $w$ to
+$\RR$ discards only negative sine lobes at distance above $255$; since
+$w$ is $1$-Lipschitz, $W(y_\pm)\le w(y_\pm)+B_1(255)$. Because
+$B_1(255)<0.001$, $w(c_j)>260>255$, and rounding gives
+$2m_j/(hw(c_j))\ge 0.997$ at these levels, we obtain
+\[
+ h w(c_j),\; 2m_j\ \ge\ 0.98\,h W(y_\pm).
+\]
+
+\subsection{Allocation between the polar and interior estimates}\label{sub:M20}
+
+To absorb the small unweighted energy loss from the omitted window tails in
+Section~\ref{sub:M19}, we first compare the unweighted $L^2$ norm with the
+$w$-weighted integral. If $U$ has scaled bandwidth at most $1$, reflects
+with even modulus across both poles, and vanishes to order at least $m-1$
+at each pole, then $I=\int_0^{\pi L}|U|^2\dd y$ satisfies
+$I\le C_m\int_0^{\pi L}w|U|^2\dd y$ with the following constants:
+\[
+\begin{array}{c|rrrr}
+ m\text{ at least} & 1 & 11 & 67 & 191\\\hline
+ C_m & 5.5 & 0.34 & 0.051 & 0.017\\
+ s & 0.3 & 3 & 20 & 60
+\end{array}
+\]
+Indeed, Fourier Cauchy--Schwarz gives $\sup|U^{(j)}|^2\le 2I/\pi$ for
+every $j\ge 0$; removing intervals of length $s$ at each pole, applying
+Taylor's theorem of order one less than the threshold in the first row, and
+using $w\ge s\sinc(s/1000)$ on the remainder yields the stated values of
+$C_m$.
+
+\smallskip\noindent\textbf{Sample allocation for $1\le m\le 309$.}
+Using the first two rows of the table in Section~\ref{sub:M19}, we divide
+the available sample weights between the two polar regions and the interior
+scalar estimate according to the parameters below (where polar level indices
+$d\ge 0$ increase inward from the chosen pole, continuing past the equator
+if needed):
+\[
+\begin{array}{c|rrrrrrr}
+ m & d_0 & d_1 & T_1 & T_2 & n_* & \gamma & \omega\\\hline
+ 1\text{--}190 & 110 & 244 & 1340 & 1560 & 1870 & 0.40 & 0.20\\
+ 191\text{--}309 & 214 & 304 & 1640 & 1830 & 2160 & 0.18 & 0.24
+\end{array}
+\]
+At each pole, we allocate the full signed rule of Sections~\ref{sub:M16}--\ref{sub:M17}
+at all levels $d<d_0$, and for $d_0\le d<d_1$ we allocate the tapered
+positive weight
+\[
+ \gamma\min\!\bigl(1,\bigl((d_1-d)/15\bigr)^6\bigr)
+\]
+on both squares. At every physical level with distance at least $d_0$ from
+both poles, we reserve weight $\omega$ on both squares for the interior
+scalar estimate applied to $V$ and $H$.
+
+By the lower count bound at $d_0$ and monotonicity up to the equator, all
+levels $d\ge d_0$ satisfy $100m\le 22q$, so weight $0.60$ is
+available. For $1\le m\le 190$, the two polar ranges $d<d_1$ are
+disjoint; for $191\le m\le 309$, they may overlap in the taper region, but
+$2\gamma+\omega=0.60$ and $n\ge 528>214+304$. Thus no sample is used
+beyond its available coefficient.
+
+\section{Polar estimates through order 309 and the initial moment error}\label{sec:polar}\label{sec:error}
+
+For each azimuthal order $1\le m\le 309$, we compare the signed sample
+squares assigned to a pole against integrals over two nested polar arcs.
+Expanding the rescaled radial functions in spherical Bessel functions
+reduces this comparison to a finite positive-definite matrix test plus an
+explicit tail bound. Part of the positive matrix form is held in reserve and
+then used directly in Sections~\ref{sub:M28}--\ref{sub:M30}, together with
+exponential decay bounds on the remaining multiples, to control the initial
+nonzonal moment error $F(0)$.
+
+\subsection{Local polar functions and the target inequality}\label{sub:M21}
+
+Measure $y$ locally from either pole, orienting the derivative $V$ away
+from that pole, and set
+\[
+ \alpha=\frac{5.935}{h},\qquad x=\alpha y,\qquad B=1.001,\qquad
+ G=\sinc(y/L)H,\qquad U=\frac{(xG)'}{m}=V(y).
+\]
+Since $yG(x)=mf(y)$ and $H$ has $y$-bandwidth at most $(t-1)/L$,
+the function $G$ belongs to $L^2(\RR)$ with bandwidth at most $B$
+(noting that $\alpha,\alpha^{-1}<1.001$). Periodizing $\sinc^2$ with
+period $\pi$ sums to $1$ by Parseval's identity (so summing shifts by
+$2\pi$ is at most $1$), which gives
+\[
+ \|G\|_2^2\le 2\alpha\int_0^{\pi L}|H|^2\dd y.
+\]
+Summing over both poles and applying Section~\ref{sub:M20} bounds the sum
+of the two squared norms $\|G\|_2^2$ by $4.004\,C_m\DD$.
+
+\smallskip\noindent\textbf{Spherical Bessel expansion.}
+Expanding the Fourier transform of $G$ on $[-B,B]$ in Legendre
+polynomials produces the spherical Bessel series
+\[
+ G(x)=\sum_{\ell=m-1,m+1,\ldots}a_\ell j_\ell(Bx),\qquad
+ j_\ell(v)=\frac{1}{2\ii^\ell}\int_{-1}^1 P_\ell(s)e^{\ii vs}\dd s,\qquad
+ \|G\|_2^2=\sum_\ell\frac{\pi|a_\ell|^2}{B(2\ell+1)},
+\]
+where parity and vanishing to order $m-1$ at the origin eliminate all
+other indices by orthogonality to monomials. Write
+$A(T)=\int_0^T x\bigl(|U|^2+|G|^2\bigr)\dd x$, and let $E_{\mathrm{pole}}$
+denote the portion of $E_m$ assigned to the pole in Section~\ref{sub:M20}.
+Our target polar inequality is
+\begin{equation}\label{eq:M7}
+ E_{\mathrm{pole}}\ge c\,A(T_1)-v\bigl(A(T_2)-A(T_1)\bigr)
+ -\epsilon\sum_{\ell\le n_*}|a_\ell|^2-10^{-7}\|G\|_2^2+R,
+\end{equation}
+where $R\ge 0$ is reserved for the initial error analysis of
+Section~\ref{sub:M28}, and the parameters are given by
+\[
+\begin{array}{c|rrrr}
+ m & 1\text{--}10 & 11\text{--}66 & 67\text{--}190 & 191\text{--}309\\\hline
+ c & 0.0035 & 0.009 & 0.00365 & 0.0044\\
+ v & 0.005 & 0.005 & 0.005 & 0.00035\\
+ \epsilon & 4\cdot 10^{-9} & 2.8\cdot 10^{-6} & 5.2\cdot 10^{-7} & 5.2\cdot 10^{-7}
+\end{array}
+\]
+
+\subsection{Ordinate enclosures and weight bounds}\label{sub:M22}
+
+The script \path{arc/geom.py} reads all $25$ latitude boxes. At level
+$d$, set $c_0=5.935(d+3/4)$. For $d<21$, the exact prescribed counts
+are used; for $d\ge 21$, Section~\ref{sub:M2} and monotonicity of
+$\sinc$ imply that the integer mass $m_j$ lies between
+\[
+ 2.961\,c_0\sinc(1.001\,c_0/1000)-D\qquad\text{and}\qquad 2.974\,c_0+D,
+\]
+with $D=5.5$ at $d=21$ and $D=2$ elsewhere (valid even when $d$
+passes the equator, since the actual level then exceeds $128$ and falls
+into the merged box). Enclosing $z$ and $s$ in each box---dividing the
+symmetric coordinate bounds by the minimum possible mass for $d\ge 21$---taking
+the union over all $25$ intervals, scaling by $\alpha$, and adding
+$c_0$ yields two nominal radii (rounded to millionths) and a common
+enclosure radius $t_0<0.32$ (including $1\le p\le 1.002$ from
+Section~\ref{sub:M3} at level $40$).
+
+For each order group and component, we take the least signed coefficients
+$(b,c)$ from Sections~\ref{sub:M16}--\ref{sub:M17} over all permitted
+polygon sizes, and enclose the weight factor (four times the polygon size on
+a pair, twice on a single ring) in $[w_-,w_+]$. This applies at level
+$40$ as well, because the equal coefficients decouple the two rings;
+single rings are represented with a repeated ordinate.
+
+\smallskip\noindent\textbf{Returning from $G$ to $H$.}
+For the $G$-component, we factor out $\lambda=1/\sinc(y_*/L)$ at the
+mean ordinate $y_*$. On $[0,1.84]$, the logarithmic derivative
+$1/u-\cot u$ rises monotonically from $0$ to below $0.83$, and the
+ordinate offset is below $0.9/L$; hence each residual sample multiplier
+lies within $0.001$ of $1$. We multiply negative coefficients by an
+upper bound on $\lambda^2$ (evaluating $\sinc$ at the largest allowed
+radius times $1.001/1000$) and leave positive coefficients unchanged.
+
+For $m\ge 191$ and $d\ge 45$, we instead anchor $y_*$ at the group
+center $c_j$, where the two polygon sizes agree, and absorb $\lambda^2$
+into the weight. Setting $S=\sinc(1.001\,c_0/1000)$, Section~\ref{sub:M2}
+and monotonicity of $1/\sinc$ yield the weight bounds
+$2(2.961\,c_0-2)$ and $2(2.974\,c_0/S+2/S^2)$.
+
+\subsection{A matrix lower bound for a pair of samples}\label{sub:M23}
+
+In the $x$-coordinate, write the two ordinates of a group as
+$x_0+\delta\pm s$, and take $A\in\{G,U\}$ in turn. After the scaling of
+Section~\ref{sub:M22}, the sample multipliers lie within $\eta=0.001$ of
+$1$ for $G$ and within $\eta=0$ of $1$ for $U$. We test the
+average ($i=0$) and the half-difference divided by $s$ ($i=1$),
+omitting $i=1$ on single rings.
+
+For the square of index $i$, let $W$ lower-bound the product of the
+signed coefficient of Section~\ref{sub:M22}, the weight, and $s^{2i}$
+(using the minimum weight and spacing when the coefficient is positive, and
+the maximum when negative). Writing the sample as $a+e$ with
+\[
+ a=\sum_{k=0}^{14}g_k D_k,\qquad D_k=B^{-k}A^{(k)}(x_0),\qquad
+ |e|\le\sum_{k=0}^{14}h_k|D_k|+q\|G\|_2,
+\]
+where the Taylor coefficients $g_k,h_k$ and remainder $q$ are specified
+in Section~\ref{sub:M40}, expanding $W|a+e|^2$ and applying weighted
+Cauchy--Schwarz with $S=\sum_{k=0}^{14}h_k$ and $0<\rho<1$ gives the
+lower bound
+\[
+ (W-\rho|W|)|a|^2
+ -\bigl(|W|/\rho-W\bigr)\left(\frac{S}{0.999}\sum_{k=0}^{14}h_k|D_k|^2
+ +\frac{q^2}{0.001}\|G\|_2^2\right).
+\]
+All derivative penalties are subtracted; summing the final $\|G\|_2^2$
+terms across all samples costs less than $10^{-8}\|G\|_2^2$.
+
+\smallskip\noindent\textbf{The finite matrix test.}
+Take an order block $[l,h]$ within one column of Section~\ref{sub:M21} and
+fix one parity of spherical Bessel indices starting from the first index of
+that parity at least $l-1$ (unused leading coefficients vanish). Form the
+signed sum of sample matrices and subtract $(c+v)A(T_1)-vA(T_2)$,
+truncated at index $n_*$.
+
+The resulting quadratic-form matrix has the affine form
+$M_0+(l/m)^2 M_1$, where $M_0$ and $M_1$ arise from $G$ and
+$(xG)'/l$, respectively. By linearity in $(l/m)^2$, verifying the lower
+bound at the two endpoints $m=l$ and $m=h$ suffices for every $m$ in
+the block (even if an endpoint has the opposite parity). Each endpoint
+matrix is certified by a Cholesky product minus a scalar multiple of the
+identity. Orders $m\le 66$ are tested individually, while larger blocks
+are subdivided adaptively if needed.
+
+\subsection{Taylor bounds in the pair comparison}\label{sub:M40}
+
+For the pair expansion in Section~\ref{sub:M23}, take the $x$-coordinate
+interval for the group mean from Section~\ref{sub:M22}, let $x_0$ be its
+midpoint rounded to millionths, let $z$ upper-bound $|\delta|$, and
+denote by $s$ the interval enclosing the half-spacing in $x$-coordinates.
+At level $40$, the odd split adds $[0,0.002]$ times the original
+half-spacing to the mean and multiplies the half-spacing by
+$[1,1.000004]$, as follows from $(p\mp 1/p)/2$. The geometry checks
+confirm $z+s<0.9$, and $s>0.01$ on every paired group.
+
+For $0\le k\le 14$, set $P_k=s^{k-i}$ when $k\equiv i\pmod{2}$ and
+$P_k=0$ otherwise. With $b_k=B^k/k!$, we take
+$g_k=b_k\operatorname{mid}(P_k)$ and
+\[
+ h_k=b_k\left(\operatorname{rad}(P_k)
+ +\sum_{\substack{0\le r<k\\ r\equiv i\bmod 2}}
+ \binom{k}{r}s^{r-i}z^{k-r}
+ +\eta\frac{(z+s)^k}{s^i}\right),
+\]
+where the first two terms bound the expansion of $(\delta\pm s)^k$ after
+forming the average or divided half-difference, and the last accounts for
+the multiplier uncertainty $\eta$ (taking $s^0=1$ even on single rings).
+
+By Fourier Cauchy--Schwarz, $|G^{(k)}|\le B^k\|G\|_2$. Applying the
+product rule to $xG$ bounds the degree-$15$ Taylor remainder by
+\[
+ q=1.001\,\frac{(B(z+s))^{15}}{15!\,s^i}
+ \begin{cases}
+ 1 & \text{if }A=G,\\
+ \bigl(16+B(x_0+1)\bigr)/l & \text{if }A=U,
+ \end{cases}
+\]
+where $l$ is the smallest order in the group.
+
+\smallskip\noindent\textbf{Choice of the cross-term parameter.}
+We set $\rho$ to the upper endpoint of $1.1S$ for $i=0$ and $1.3S$
+for $i=1$, clipped to $[0.001,0.5]$. For $m\le 10$ and $i=0$, when
+the difference coefficient is positive and $d\ge 4$, we triple this value
+and clip to $[0.18,0.59]$, except at $d=10$ and $d=21$ where we take
+$\rho=0.82$. These choices affect only the tightness of the bound, not its
+validity.
+
+\subsection{Series truncation and integral matrices}\label{sub:M24}
+
+For every $v\ge 0$ and $u>0$, the spherical Bessel functions satisfy
+\[
+ |j_\ell(v)|\le\frac{2e^{v\sinh u-\ell u}}{1-e^{-u}}.
+\]
+Indeed, expanding $e^{\ii v\cos\theta}$ in Chebyshev polynomials and
+shifting the contour for the Fourier coefficients gives the bound
+$2e^{v\sinh u-ku}$ at index $k$; orthogonality eliminates $k<\ell$,
+and $|P_\ell|\le 1$.
+
+At $u=0.45$, this tail bound at $\ell=n_*$ is below $10^{-39}$ across
+$0\le v\le BT_2$. Repeatedly applying the derivative recurrence
+$j_\ell'=(\ell j_{\ell-1}-(\ell+1)j_{\ell+1})/(2\ell+1)$ (which has
+absolute row sum $1$) up to $15$ times, together with the coefficient
+bound $|a_\ell|\le\sqrt{B(2\ell+1)/\pi}\,\|G\|_2$ and the product rule
+for $xG$, yields omitted series tails below $10^{-30}\|G\|_2$ by
+geometric summation. Since there are fewer than $25\,000$ weighted squares
+of individual magnitude below $3000\|G\|_2$, weights below $10^{13}$,
+and total integral weight at most $T_2^2$, the truncation error in the
+quadratic form is below $10^{-8}\|G\|_2^2$.
+
+\smallskip\noindent\textbf{Exact recurrences for the integral matrices.}
+Set $b=BT$, $\lambda_i=i(i+1)$, and
+$I^r_{ik}=\int_0^b v^r j_i(v)j_k(v)\dd v$, omitting the argument $b$
+from Bessel evaluations below. The script \path{entries.py} evaluates
+these integrals via
+\[
+ I^0_{ik}=b^2\frac{j_i'j_k-j_i j_k'}{\lambda_i-\lambda_k}\quad (i\ne k),\qquad
+ I^r_{ik}=(2k-1)I^{r-1}_{i,k-1}-I^r_{i,k-2},
+\]
+derived by subtracting the spherical Bessel differential equations and
+applying the three-term recurrence, starting from the diagonal and adjacent
+seeds
+\[
+\begin{aligned}
+ I^1_{ii}&=I^1_{i+1,i+1}+b\,j_i j_{i+1}+I^0_{i,i+1},\\
+ I^2_{i,i+1}&=(i+1)I^1_{ii}-\frac{b^2}{2}j_i^2,\\
+ I^3_{ii}&=I^3_{i+1,i+1}+b^3 j_i j_{i+1}-I^2_{i,i+1},
+\end{aligned}
+\]
+which follow by differentiating $v^r j_i(v)j_{i+1}(v)$ ($r=1,3$) and
+$v^2 j_i(v)^2$. Initializing the downward diagonal recurrences at
+$i=n_*$ with zero incurs a seed error below $10^{-60}$ by the
+exponential bound above. In $A(T)$, the $G$-matrix is $I^1/B^2$, and
+the $U$-matrix (prior to dividing by $m^2$) is
+\[
+ \frac{1}{B^2}\left(I^3_{ik}-\frac{\lambda_i+\lambda_k}{2}I^1_{ik}
+ +\frac{b^2}{2}\bigl(j_i j_k+b\,j_i' j_k+b\,j_i j_k'\bigr)\right),
+\]
+obtained by integration by parts using $(v j_i(v))''=(\lambda_i/v^2-1)v j_i(v)$.
+
+\subsection{Integer arithmetic certification and orders 1 through 10}\label{sub:M25}
+
+In \path{arc/entries.py}, we fix the integer scale $Q=2^{204}$ and
+compute spherical Bessel values by upward recurrence from
+$j_0(x)=\sin x/x$ and $j_1(x)=(j_0(x)-\cos x)/x$ at adaptively
+increasing Arb precision until every scaled integer entry has error below
+$1$. Where trailing zeros are inserted in the tables, the verifier checks
+the exponential bound of Section~\ref{sub:M24} at $u=0.7$ (accounting for
+derivative shifts); for samples at levels $d<7$ in the small-order table,
+truncation at index $420$ is justified since the bound for $v\le 42$ and
+$\ell\ge 405$ is below $1/Q$.
+
+The derivative recurrence and the $xG$ formula keep unweighted row errors
+below $10^6/Q$, while at the integral endpoints the error in $b j_\ell'$
+is below $5000/Q$, yielding off-diagonal $I^0$ errors below $10^9/Q$.
+Each row or diagonal recurrence executes fewer than $2200$ steps with
+coefficients at most $4400$. Charging $1/Q$ per integer floor together
+with the seed bound of Section~\ref{sub:M24} bounds the errors of
+$I^1,I^2,I^3$ by $10^{-44}$, $10^{-36}$, and $10^{-27}$,
+respectively (the diagonal of $I^3$ uses only adjacent entries of $I^2$),
+leaving all final integral matrix entries accurate to better than $10^{-23}$.
+
+\smallskip\noindent\textbf{Orders $1$ through $10$.}
+The script \path{tiny.py} computes the multipliers and $g_k$ via Arb to
+error below $10^{-28}$ on a $2^{-104}$ grid, then floors the weighted
+factors onto a $2^{-62}$ grid after exact products. With at most $15$
+terms per sample, derivative entries below $3000$, $\sum|g_k|\le 3$, and
+multipliers below $10^6$, each entry error is below $10^{-17}$. The Gram
+products are formed in exact integer arithmetic (retaining the factor
+$m^2$ until the end and reusing rows from level $7$ onward per parity).
+Because the squared factor norm is below $10^8$ across fewer than $10^7$
+entries, the total Gram error is below $7\cdot 10^{-10}$, and integral
+floors contribute below $10^{-15}$.
+
+After adding $10^{-9}I$, a Cholesky factor proposed on a grid of step
+$1/(m2^{62})$ is verified in exact integer arithmetic to have maximum
+absolute residual row sum below $10^{-9}$ in original units. This proves
+\eqref{eq:M7} with $R=0$ for all $1\le m\le 10$.
+
+\subsection{Floating-point error analysis for orders 11 through 309}\label{sub:M26}
+
+For $11\le m\le 309$, matrix assembly and residual checks use
+round-to-nearest binary64 arithmetic with unit roundoff $u=2^{-53}$ and
+standard sums of products (permitting fused multiply-add, while prohibiting
+algebraic rearrangements that combine distinct rows). Positive multipliers
+are computed in Arb and verified upon conversion to relative error below
+$10^{-15}$ (or exact zero); in \path{choices.py}, the decimal
+coefficients have at most six decimal places with products below $10^7$,
+so rounding to integer millionths recovers them exactly.
+
+\smallskip\noindent\textbf{Operator-norm error budget.}
+The verifier \path{assemble.py} records the sum of squared Frobenius norms
+of the signed sample factors together with the Frobenius norms of the four
+scaled integral matrices, bounding both this diagnostic and the squared
+Frobenius norm of the proposed Cholesky factor $K$ by $D_*=530\,000$ for
+$m\le 66$ and $D_*=15\,000$ for $m\ge 67$, with computed Frobenius
+residual below $10^{-9}$. Replacing Taylor products by sums of absolute
+products keeps the squared sample-factor norm below $4D_*$, thereby
+controlling cancellation:
+\begin{itemize}
+\item Diagnostics sum fewer than $10^8$ squares. Using
+$\gamma_k=ku/(1-ku)$, the true norms are bounded by $D_*+1$ and
+$2\cdot 10^{-9}$, respectively, with gradual underflow contributing below
+$10^{-200}$.
+\item Table conversion and at most $40$ arithmetic operations per factor
+entry yield Frobenius error below $10^{-13}\sqrt{D_*+1}+10^{-18}$ (by the
+absolute-product bound and Section~\ref{sub:M25}), while integral scaling
+and conversion cost below $10^{-13}(D_*+1)+10^{-15}$.
+\item Every inner product of length at most $256$ incurs error at most
+$\gamma_{512}$ times the sum of absolute products, whose matrix for a
+block $Y$ has operator norm at most $\|Y\|_F^2$; fewer than $500$
+further additions or scalings occur along any path, including the residual.
+\end{itemize}
+Consequently, $2\cdot 10^{-12}(2D_*+2)+2\cdot 10^{-9}$ bounds the total
+operator error, well below the added diagonal margin of $4.5\cdot 10^{-7}$.
+This establishes~\eqref{eq:M7} for $11\le m\le 309$, while retaining the
+positive reserve $R=\|K^\top a\|^2+10^{-7}\|a\|^2$ for $11\le m\le 66$,
+where $a$ is the truncated Bessel coefficient vector.
+
+\subsection{The lower bound for small and intermediate orders}\label{sub:M27}
+
+In $x$-coordinates, the true spherical integral multiplies $x|U|^2$ and
+$x|G|^2$ by $\sinc(y/L)/\alpha^2$ and $1/(\alpha^2\sinc(y/L))$,
+respectively. On $[0,T]$, both factors lie between $s(T)$ and
+$1/s(T)$, where $s(T)=\sinc(1.001\,T/1000)/1.001^2$.
+
+On the two inner polar arcs of scaled length $T_1/\alpha$, \eqref{eq:M7}
+therefore contributes at least $c\,s(T_1)$. For $1\le m\le 190$, the two
+outer arcs of length $T_2/\alpha$ are disjoint because
+$2(1.001)(1560)<1000\pi$; for $191\le m\le 309$, we also subtract one
+negative overlap $v/s(T_2)$ on each inner arc. Whenever a point lies at
+distance at least $T_1/\alpha$ from both poles, it lies at least $130$
+inside the interior integration interval $[b,\pi L-b]$, where the scalar
+sampling estimate applies after subtracting at most one negative overlap for
+$m\le 190$ and at most two for $m\ge 191$.
+
+\smallskip\noindent\textbf{Uniform lower constant.}
+Set $j=0$ for $1\le m\le 190$ and $j=1$ for $191\le m\le 309$.
+Combining Sections~\ref{sub:M18}--\ref{sub:M21} and noting that
+$\sum_{\ell\le n_*}|a_\ell|^2\le (2n_*+1)B\|G\|_2^2/\pi$, the lower
+constant for $E_m/\DD$ after reserving $R$ at both poles is at least
+\[
+\begin{aligned}
+ &\min\!\left(c\,s(T_1)-\frac{jv}{s(T_2)},\;
+ 0.106\,(0.98)^2\omega-\frac{(1+j)v}{s(T_2)}\right)\\
+ &\qquad -4.004\,C_m\left(\epsilon\frac{(2n_*+1)B}{\pi}+10^{-7}\right)
+ -4C_m\omega J_0.
+\end{aligned}
+\]
+Across the four order ranges of Section~\ref{sub:M21}, \path{checks.py}
+certifies the respective lower bounds
+\[
+ 0.00241,\qquad 0.00197,\qquad 0.00251,\qquad 0.00192.
+\]
+In particular, $E_m\ge 0.0017\,\DD$ for all $1\le m\le 309$, while the
+positive reserve $R$ remains available to absorb the leading polar initial
+errors.
+
+\subsection{The six leading polar contributions}\label{sub:M28}
+
+Because the unperturbed configuration consists of regular polygons,
+\eqref{eq:polygon} ensures that each ring contributes to $F(0)$ only at
+multiples of its vertex count $q$. We bound the first multiples from the six
+innermost levels directly against the reserved polar energy $R$ from
+Section~\ref{sub:M26}, and bound all remaining multiples in
+Sections~\ref{sub:M29}--\ref{sub:M30} via the Dirichlet norm.
+
+At levels $d=0,\ldots,5$, the polygon sizes are
+$q=13,15,24,34,42,50$. For each $m=q$, the contribution of orders
+$\pm m$ to $F(0)\cdot P$ from the north pole is
+$2\RePart\bigl(q(f(y_-)-f(y_+))\bigr)$ (omitting the second term
+on the single ring $d=0$), while by our phase convention the south pole
+contributes the imaginary part up to sign in local coordinates. Using
+$qf(y)=xG(x)/\alpha$, we evaluate these linear functionals directly in the
+Bessel basis.
+
+\smallskip\noindent\textbf{Dual matrix solves.}
+At each nominal ordinate $z$ of Section~\ref{sub:M22}, form the columns
+$T_{z,k}$ representing the $k$-th derivative of $x j_\ell(Bx)$ at
+$z$ divided by $B^{k-1}$ for $1\le k\le 9$---explicitly,
+$k j_\ell^{(k-1)}(Bz)+Bz j_\ell^{(k)}(Bz)$---together with
+$T_{z,0}=\bigl(z j_\ell(Bz)\bigr)_\ell$. The script \path{dual.py}
+solves $KY=T$ against the Cholesky factor $K$ of Section~\ref{sub:M26},
+verifying $\|Y\|_F<1$, $\|T\|_F<2$, and computed residual below
+$10^{-10}$. Combining $\gamma_{1900}\sqrt{530\,001}$ with the table
+bounds keeps the true residual below $5\cdot 10^{-10}$.
+
+Taking the Euclidean norm of the difference of the two order-zero solution
+columns, adding the higher-order column norms weighted by
+$B^{k-1}t_0^k/k!$ at each active ordinate, adding $10^{-5}$, and
+multiplying by $2(1.001)$ accounts for all residuals and scalar rounding
+(since $\|a\|\le R^{1/2}/\sqrt{10^{-7}}$ and $t_0<0.07$). The degree-$9$
+Taylor remainder costs below $10^{-12}\sqrt{\DD}$ per pole (using
+$x<36$, Section~\ref{sub:M40}, and Section~\ref{sub:M21}), and the Bessel
+truncation tail is smaller still.
+
+The Euclidean norm of the six resulting bounds is below $0.03395$.
+Applying Cauchy--Schwarz---pairing the real-part reserve at the north pole
+with the imaginary-part reserve at the south pole via
+Section~\ref{sub:M17}---bounds the sum of all six leading contributions by
+$0.034\sqrt{\EE(P)}$ once the lower bound on $E_m$ holds for every
+$m$.
+
+\subsection{The remaining multiples of the polygon sizes}\label{sub:M29}
+
+For $m>0$, let $Q_{\ell m}e^{\pm\ii m\phi}$ denote the complex
+spherical harmonics orthonormal with respect to $\mu$, where
+\[
+ Q_{\ell m}(\theta)=\sqrt{\frac{(2\ell+1)(\ell-m)!}{(\ell+m)!}}\,
+ \sin^m\theta\,P_\ell^{(m)}(\cos\theta),
+\]
+and set $y_m=(Q_{\ell m}/\sqrt{\lambda_\ell})_{\ell=m}^t$. A regular
+$q$-gon contributes only when $q\mid m$, with combined Euclidean norm
+$\sqrt{2}\,q\|y_m\|$ across both signs $\pm m$. At every level $d$,
+\[
+ q\ge 5(d+1),\qquad q\ge 1.43\,L\sin\theta.
+\]
+For $d<21$ these inequalities are verified directly; for $d\ge 21$ they
+follow from $w_c=w(c_j)\ge (2/\pi)h(d+3/4)$, $q\ge 1.482\,w_c-2.75$,
+and $w(y)\le w_c+0.9$.
+
+\smallskip\noindent\textbf{Exponential decay.}
+Whenever $m\ge u\,w(y)$ with $u>1$, set $v=\operatorname{arcosh} u$
+and $b(u)=v-\tanh v$. Evaluating the addition theorem at imaginary
+longitude difference $2\ii z$ yields
+\[
+ |Q_{\ell m}|^2 e^{2mz}\le (2\ell+1)P_\ell(1+2\sin^2\theta\sinh^2 z).
+\]
+Using the integral bound $P_\ell(\cosh s)\le e^{\ell s}$ ($s\ge 0$)
+with $x=\ell/L$ and $z=v-\log x$, the exponent for $|Q_{\ell m}|$
+satisfies
+\[
+ \ell\sin\theta\sinh z-mz
+ \le m\left(-b(u)+\log x+\frac{e^{-v}(1-x^2)}{2u}\right)
+ \le m\bigl(-b(u)+\tfrac{1}{2}\log x\bigr)
+\]
+for all $u\ge 1.43$. Since $(2\ell+1)/\lambda_\ell\le 2/\ell$ and
+$\sum_{\ell<L}\ell^{m-1}\le L^m/m$, summing over $\ell$ gives
+$\|y_m\|\le\sqrt{2/m}\,e^{-mb(u)}$.
+
+Applying this bound with $u=2.86$ to all multiples $m\ge 2q$, and with
+$u=1.43$ to all multiples $m\ge q$ at levels $d\ge 10$ (with at most
+four rings per level, using $q\ge 5(d+1)$ and geometric ratio
+$\sqrt{23/22}\,e^{-5b(1.43)}$ from level $21$ onward), yields a rapidly
+convergent bound on the tail.
+
+\subsection{Four intermediate polygons and the total residual}\label{sub:M30}
+
+It remains to bound the first multiples $m=q=60,68,77,86$ at levels
+$d=6,7,8,9$. Working in local scaled colatitude $y\in(0,T]$ with $T<m$
+and dropping the parity sign, write $x=(\ell+1/2)/L$ and
+$z=x^2-m^2/L^2>0$. The Legendre differential equation
+\[
+ (\sin\theta\,Q_{\ell m}')'=(m^2/\sin\theta-\lambda_\ell\sin\theta)Q_{\ell m}
+\]
+shows that $Q_{\ell m}$ is positive and strictly increasing on $(0,T]$.
+Setting $Q_{\ell m}=\sqrt{(2\ell+1)\theta/\sin\theta}\,U(y)$ transforms
+the radial equation into
+\[
+ U''+\frac{U'}{y}+\left(x^2-\frac{m^2-1/4}{L^2}
+ (\csc^2\theta-\theta^{-2})-\frac{m^2}{y^2}\right)U=0.
+\]
+Since $0\le\csc^2\theta-\theta^{-2}\le 1$, the squared frequency is at
+least $z$. Comparing with the constant-frequency solution
+$V(y)=(x y/2)^m F_m(z y^2)/m!$, where $F_m(s)={}_0F_1(m+1;-s/4)$, the
+leading coefficient of $U$ multiplying $(y/2)^m/m!$ is
+$\sqrt{\prod_{k=0}^{m-1}(x^2-(k+1/2)^2/L^2)}\le x^m$, and $V$ remains
+positive on $(0,T]$; hence $(y(U'V-UV'))'\le 0$, so $U/V$ is
+nonincreasing and $U(T)\le(xT/2)^m F_m(zT^2)/m!$.
+
+\smallskip\noindent\textbf{Summing over degree.}
+Taking $T$ to be the largest permitted radius and partitioning $[0,1]$
+into $256$ equal subintervals $[a,b]$, we bound $F_m(zT^2)$ on each
+subinterval by $F_m\bigl(\max(0,a^2-m^2/1000^2)T^2\bigr)$ (using
+$F_m'=-F_{m+1}/(4(m+1))$) and bound $\sum x^{2m-1}/L$ by
+$(b^{2m}-a^{2m})/(2m)+b^{2m-1}/1000$, together with
+$\theta/\sin\theta<1.003$ and
+$L^2 x^2/\lambda_\ell\le\bigl(1-1/(2m+1)^2\bigr)^{-1}$.
+
+The script \path{arc/tail.py} verifies that the combined Euclidean norm of
+all contributions in Sections~\ref{sub:M29}--\ref{sub:M30} is below
+$0.0001$. Together with Section~\ref{sub:M28}, this yields the second
+inequality of~\eqref{eq:M5} once the first is proved for all $m$.
+
+\section{A uniform estimate for the higher orders}\label{sec:high}
+
+For azimuthal orders $m\ge 310$, performing an individual matrix test for
+each order is unnecessary. Instead, the ratio $x=m/(L\sin\theta)$
+partitions the sphere into an exponential-decay region near the poles and an
+oscillatory equatorial region where we establish a uniform signed sampling
+inequality that tracks the pair averages and half-differences separately.
+
+\subsection{Exponential decay and retained polygon pairs}\label{sub:M31}
+
+Fix $m\ge 310$ and set $F=(V,H)$ in the notation of
+Section~\ref{sub:M15}. At any ordinate satisfying $m/|w(y)|\ge u>1$,
+\begin{equation}\label{eq:M8}
+ |F(y)|^2\le 3\DD\exp\bigl(2v-2m\,b(u)\bigr),\qquad
+ v=\operatorname{arcosh} u.
+\end{equation}
+Indeed, applying Section~\ref{sub:M29} with $z=v$ to orders of magnitude
+$m$ and $m\pm 1$ bounds each harmonic by
+$\sqrt{2\ell+1}\,e^{v-mb(u)}$. The three infinitesimal rotation
+derivatives have pointwise squared sum equal to $|\nabla P|^2$, involve
+only orders $m$ and $m\pm 1$, and in degree $\ell$ have squared
+coefficient norms summing to $\lambda_\ell$ times the original squared
+norm. Applying Cauchy--Schwarz with $\sum_{\ell<L}(2\ell+1)=L^2$ and
+rescaling by $L$ gives~\eqref{eq:M8}, extending to the exterior meridian
+by reflection.
+
+\smallskip\noindent\textbf{Retained groups.}
+Define the signed ratio $x=m/w(y)$ across the full period $2\pi L$, set
+$w_c=w(c_j)$ and $x_c=m/w_c$, and retain all physical groups satisfying
+$0<x_c\le 1.152$. Every retained group has level $d\ge 45$ and polygon
+size $q>1.478\,w_c$ (by rounding, since $w_c\ge 310/1.152$), whence
+$m<0.78\,q$. Consequently, the rule of Section~\ref{sub:M16} yields only
+positive weights, while the remaining case has $r>0.22\,q>66$ and falls
+into the last row of the table in Section~\ref{sub:M17}. Because the mass
+ratio $2m_j/(hw_c)$ lies in $[0.997,1.003]$, dividing a retained group's
+contribution by $hw_c$ leaves available lower coefficients
+\[
+\begin{array}{c|cc}
+ & |C|^2 & |D_1|^2\\\hline
+ V & 0.997(0.16) & -1.003(0.194)\\
+ H & 0.997(0.082) & -1.003(0.091)
+\end{array}
+\]
+Whenever $x_c<0.324$, we have $m<0.22\,q$, so coefficient $0.59$ is
+available on all four squares. All unretained groups are bounded separately
+below.
+
+\subsection{A signed sampling inequality on the periodic grid}\label{sub:M32}
+
+Using the $M$ grid centers of Section~\ref{sub:M3}, place actual perturbed
+pairs at the retained physical groups and ideal pairs elsewhere. For any
+trigonometric polynomial $U$ of scaled bandwidth at most $1$, set
+$G=(U',rU)$ with $r\in\{0.29,1.18\}$, and write $C_i,D_i$ for the
+average and half-difference of component $i\in\{1,2\}$ at each pair. With
+\[
+ (\gamma_1,\gamma_2)=(0.154,0.079),\qquad
+ (\eta_1,\eta_2)=(0.201,0.094),
+\]
+we establish the uniform signed sampling inequality
+\begin{equation}\label{eq:M9}
+ \TT(G)=h\sum_{j,i}\bigl(\gamma_i|C_i|^2-\eta_i|D_i|^2\bigr)
+ \ge 0.0021\int_0^{2\pi L}|G|^2\dd y.
+\end{equation}
+
+\smallskip\noindent\textbf{Perturbing from the ideal grid.}
+At every retained pair, the offsets from the group center take the form
+$z\pm(1/2+s)$ with $|z|\le Z=0.0102$ and $|s|\le S=0.055$ (where $s$
+here denotes the change in half-spacing). On ideal pairs, frequency $k$
+acquires multipliers $\cos(k/2)$ and $\ii\sin(k/2)$, and frequencies
+(multiples of $1/L$) interact only modulo $a=M/L$, with at most two per
+class. By Parseval's identity on the grid, the joint $\ell^2$-norm of
+averages and differences (with weight $h$) is at most $\sqrt{2}\|G\|_2$,
+and the same bound holds for every derivative of $G$.
+
+To first order, perturbing an ideal component pair $(C,D)$ adds
+$(zC'+sD',\,zD'+sC')$, where primes denote the corresponding samples of
+the derivative. Taylor expansion bounds the joint norm of the full
+perturbation by $\sqrt{2}(e^\Delta-1)\|G\|_2$ with $\Delta=Z+S$, and
+the remainder beyond first order by $\sqrt{2}(e^\Delta-1-\Delta)\|G\|_2$.
+Retaining only the linear cross terms with the first-order perturbation,
+Cauchy--Schwarz and $\eta_1=\max_i(\gamma_i,\eta_i)$ bound all higher-order
+terms together by $R_0\|G\|_2^2$, where
+\[
+ R_0=2\eta_1\bigl(2(e^\Delta-1-\Delta)+(e^\Delta-1)^2\bigr).
+\]
+
+\subsection{Two-frequency positivity verification}\label{sub:M33}
+
+We initialize the weights on the four squares $|C|^2$, $|D|^2$, $|C'|^2$,
+and $|D'|^2$ to $(\gamma_i,-\eta_i,0,0)$. For each row of the table below, we absorb the
+linear cross term $2u|A||B|$ by subtracting $uv$ from the coefficient of
+$|A|^2$ and $u/v$ from the coefficient of $|B|^2$, using $v=v_i$ for
+component $i$:
+\[
+\begin{array}{c|cc|cc}
+ u & A & B & v_1 & v_2\\\hline
+ \gamma_i Z & C & C' & 1.52 & 0.966\\
+ \gamma_i S & C & D' & 0.516 & 0.512\\
+ \eta_i Z & D & D' & 0.648 & 0.918\\
+ \eta_i S & D & C' & 1.91 & 1.835
+\end{array}
+\]
+Denoting the modified coefficients by $(c_i,d_i,l_i,n_i)$ and absorbing
+the grid shift into the Fourier coefficients, the two-frequency kernel for
+component $i$ at frequencies $(u,v)$ is
+\[
+ B_i(u,v)=(c_i+uv\,l_i)\cos(u/2)\cos(v/2)
+ +(d_i+uv\,n_i)\sin(u/2)\sin(v/2),
+\]
+and combining both components of $G=(U',rU)$ gives
+\[
+ T(u,v)=uv\,B_1(u,v)+r^2 B_2(u,v).
+\]
+Subtracting $(0.0021+R_0)(u^2+r^2)$ from the diagonal $T(u,u)$ yields
+the $2\times 2$ matrix to be certified positive definite.
+
+\smallskip\noindent\textbf{Interval verification.}
+The script \path{wind/fibers.py} partitions $a_*+[-0.001,0.001]$ into
+$8$ equal subintervals and, for both values of $r\in\{0.29,1.18\}$,
+verifies positive diagonals over $0\le u\le 1$ and positive $2\times 2$
+determinants over the interacting range $a-1\le u\le a/2$ with $v=u-a$
+(which suffices by reflection and interchange). Each frequency interval is
+subdivided into $4000$ subintervals in Arb, proving~\eqref{eq:M9} by
+Parseval's identity with all displacement errors accounted for.
+
+\subsection{Polynomial multipliers for the gradient}\label{sub:M34}
+
+Let $M_1,M_2,B$ be the three real polynomials defined by the columns of
+\path{wind/low.txt}, whose integer entries specify coefficients in the
+Chebyshev basis $10^{-14}T_k(x/1.6)$ for $0\le k\le 150$. Each column
+has absolute coefficient sum at most $4\cdot 10^{14}$; $M_1$ and $M_2$
+vanish at $0$, while $B$ is even. Set $Q_i=M_i/x$, $r_1=0.29$, and
+$r_2=1.18$.
+
+We apply~\eqref{eq:M9} to $U_i=\sqrt{m}\,M_i(x)f$ with parameter $r_i$
+($i=1,2$), and define $g=B(x)F$ where $F=(V,H)$. Because $f$ carries
+a factor $\sin^m\theta$ and $F$ carries $\sin^{m-1}\theta$ with
+$m\ge 310>150$, all negative powers of $\sin\theta$ cancel, so $U_1$,
+$U_2$, and $g$ are smooth trigonometric polynomials of scaled bandwidth
+at most $1$.
+
+\smallskip\noindent\textbf{Pointwise continuous comparison.}
+Writing $\rho=\cos(y/L)$, direct differentiation gives
+\[
+ G_i=(U_i',r_i U_i)=\sqrt{m}\left(M_i V-\frac{\rho x}{m}M_i' H,\;
+ r_i Q_i H\right).
+\]
+On $0<x\le 1.16$, the interval verification of Section~\ref{sub:M35}
+proves
+\begin{equation}\label{eq:M10}
+ \sum_{i=1}^2|G_i|^2+\mathbf{1}_{x\le 0.45}\,w|g|^2\ge 0.94\,w|F|^2.
+\end{equation}
+Notice that the scalar term is active only where $w(y)\ge m/0.45$, hence
+at distance at least $310/0.45>688$ from both poles. Indeed, setting
+$s=|x|$ and
+\[
+ A=s\sum_{i=1}^2 M_i^2,\qquad C=s\sum_{i=1}^2 r_i^2 Q_i^2,\qquad
+ Z=\frac{s^3}{310^2}\sum_{i=1}^2(M_i')^2,
+\]
+the interval checks confirm $B^2<1.05$, $Z<0.0004$, and
+$\min(A,C)+\mathbf{1}_{x\le 0.45}\,B^2>0.985$; hence
+$(\sqrt{0.985}-0.02)^2>0.94$ implies~\eqref{eq:M10}. On the negative
+interval $-1.16\le x<0$, the same checks yield $A+C+Z<10^{-8}$.
+
+\subsection{Comparison at retained samples}\label{sub:M35}
+
+At every retained pair, we verify that the available signed form of
+Section~\ref{sub:M31} dominates
+\begin{equation}\label{eq:M11}
+ \sum_{i=1}^2\TT_j(G_i)+0.04\,hw_c\,\frac{|g(y_-)|^2+|g(y_+)|^2}{2},
+\end{equation}
+where $\TT_j$ denotes the $j$-th summand of~\eqref{eq:M9} (including
+the factor $h$).
+
+\smallskip\noindent\textbf{Local $4\times 4$ matrix test.}
+Use the pair coordinates $(C_V,C_H,D_V,D_H)$ at the actual ordinates. For
+each component of $G_i/\sqrt{m}$ in Section~\ref{sub:M34}, let $a_+$
+and $a_-$ denote the row vectors of multipliers evaluated at $y_+$ and
+$y_-$, set $c=(a_++a_-)/2$ and $d=(a_+-a_-)/2$, and form
+\[
+ K=\begin{pmatrix}c & d\\ d & c\end{pmatrix}.
+\]
+Divided by $hw_c$, its contribution to~\eqref{eq:M11} has matrix
+$x_c K^\top\operatorname{diag}(\gamma_k,-\eta_k)K$ (with $k\in\{1,2\}$
+indexing the component). Summing over all four component rows, adding the
+two scalar terms per component of $F$ with weights $0.02\,B(x_\pm)^2$ on
+$|C\pm D|^2$, and subtracting the result from the available diagonal
+matrix of Section~\ref{sub:M31}, the verifier certifies strict positive
+diagonal dominance.
+
+\smallskip\noindent\textbf{Interval implementation.}
+The verification covers $[-1.16,1.16]$ in bins of width $1/4000$ for
+Section~\ref{sub:M34}. For positive centers $x_c\le 1.152$, the offset
+bound $0.6$ gives
+\[
+ |x_\pm-x_c|\le\frac{0.61\,x_c^2}{310},\qquad
+ \left|\frac{x_\pm}{x_c}-1\right|\le 0.0024,
+\]
+using independent enclosures for the two ordinates and $|\rho|\le 1$. The
+scripts \path{profiles.py} and \path{testmask.py} re-expand the
+polynomials in the local variable $u=100x-(2j+1)$ on each enclosing bin
+$[2j/100,(2j+2)/100]$, divide by $x$ by dropping the exact zero constant
+term in the power basis, and obtain $M_i'$ by differentiating in $u$ and
+multiplying by $100$. Truncating at degree $22$ and inflating the
+constant term by the discarded absolute coefficients times $1.29^k$ (after
+checking $|u|<1.29$) produces valid polynomial enclosures.
+
+\subsection{The cost of omitted polar samples}\label{sub:M36}
+
+At every center with $|w_c|<m/1.152$, the displacement bound $0.9$
+implies $|x|>1.148$ at both ideal and physical sample points. Since
+$m\ge 310$ lies above the maximum of $m^2\exp(-2mb(1.148))$,
+\eqref{eq:M8} yields
+\[
+ m^2|F|^2\le 2.7\cdot 10^{-7}\,\DD
+\]
+at all such ordinates.
+
+\smallskip\noindent\textbf{Measure and weight bounds.}
+By the chord bound for sine, the subset of a half-period where
+$|w|\le m/1.152$ has length at most $\pi m/1.152$, so its continuous
+$w$-weight is at most $4m^2$ and it contains at most
+$\pi m/(1.152h)+2<0.47m$ grid centers. Combining Section~\ref{sub:M2} with
+the first $21$ exact masses shows that the total physical polygon weight
+$2m_j$ on these groups is below $6m^2$, and over the full period of
+these centers the sum of $h|w_c|$ (or $h|w(y_\pm)|$ at either ideal
+ordinate) is below $12m^2$.
+
+\smallskip\noindent\textbf{Unretained terms of $E_m$.}
+When $1.152<x_c\le 1.20$, we have $w_c\ge 310/1.20$ and $d>40$, which
+implies $m<q<2m$ and keeps every negative coefficient in the signed rules
+bounded in magnitude by $4$. When $x_c>1.20$, the actual ordinates
+satisfy $|x|>1.19$, and every negative coefficient is bounded in magnitude
+by $100(m/13)^2$ since $q\ge 13$. Applying~\eqref{eq:M8} and the weight
+bound above---verified in \path{wind/checks.py} at $m=310$, where even
+$m^4$ times the exponential is decreasing---bounds the unretained negative
+contribution in $E_m$ by $0.000009\,\DD$.
+
+\smallskip\noindent\textbf{Transformed terms.}
+On $1.148\le |x|\le 1.2$, the coefficient-sum bounds and the Chebyshev
+derivative bound $|M_i'|\le 4\cdot 150/\sqrt{1.6^2-1.2^2}$ give
+$A+C+Z<90$, whence $m^2\sum_i|G_i|^2/|w|<0.000025\,\DD$. Section~\ref{sub:M37}
+extends this bound to all larger arguments.
+
+\subsection{The exterior half-period}\label{sub:M37}
+
+For $s=|x|\ge 1.2$, set $v=\operatorname{arcosh}\max(1,s/1.6)$. Using
+$|T_k'|\le k^2$ on $[-1,1]$ and the hyperbolic representation beyond,
+the polynomial and derivative magnitudes are bounded by $4e^{150v}$ and
+$56\,250\,e^{150v}$, respectively, yielding
+$A+C+Z\le 4\cdot 10^5 e^{303v}$. On $[1.2,1.6]$ we invoke~\eqref{eq:M8}
+at $1.2$, while for $s>1.6$ integrating $b'(s)=\sqrt{1-s^{-2}}/s$
+gives
+\[
+ b(s)\ge b(1.6)+0.78\log\cosh v>0.09+0.50\,v
+\]
+(the final margin being minimized at $\tanh v=0.50/0.78$), together with
+$3e^{2\operatorname{arcosh}s}\le 32e^{2v}$. Substituting into~\eqref{eq:M8}
+extends the tail bound $m^2\sum_i|G_i|^2/|w|<0.000025\,\DD$ to all
+$|x|\ge 1.148$, and simultaneously proves
+$m^2|g|^2\le 16(2.7\cdot 10^{-7})\DD$ across the entire tail (covering
+the poles by continuity).
+
+\smallskip\noindent\textbf{Negative half-period.}
+At ideal exterior pairs with $w_c\le -m/1.152$, Section~\ref{sub:M34}
+bounds the transformed energy by $10^{-8}|w||F|^2$. Moreover, the ideal
+sample sum of $|w||F|^2$ with weight $h/2$ per ordinate is below
+$30\DD$: parallel transport along meridians and the integrated Bochner
+identity $\int|\nabla^2 P|^2=\int|\Delta P|^2-\int|\nabla P|^2$ on
+$\sph$ (with $t(t+1)<L^2$) give $\int|w||F'|^2\le\DD$ on each
+half-period; placing disjoint unit intervals around the samples, bounding
+each midpoint square by twice the integral of $|F|^2+|F'|^2$ via the
+fundamental theorem of calculus, and noting that the weight ratio across
+each unit interval is below $1.01$ gives the constant $4.04h<30$.
+
+Multiplying by the largest positive coefficient $0.154$ in~\eqref{eq:M9},
+all omitted signed terms together cost at most
+$(12\cdot 0.000025\cdot 0.154+30\cdot 10^{-8})\DD<0.00005\,\DD$.
+
+\subsection{Assembly of the high-order lower bound}\label{sub:M38}
+
+We apply the last row of Section~\ref{sub:M19} to the scalar term
+of~\eqref{eq:M11}, placing actual pairs at levels $d\ge 45$ and ideal
+pairs elsewhere. By Sections~\ref{sub:M36}--\ref{sub:M37}, omitted physical
+pairs with $d\ge 45$ and $x_c>1.152$ cost below $0.000003\,\DD$. The
+components of $g$ vanish to order at least $m-151\ge 159$ at both poles
+and reflect with even modulus; applying Section~\ref{sub:M20} with vanishing
+order $159$, excised length $50$, and constant $C=0.022$, together
+with $\int_0^{\pi L}w|g|^2\dd y\le 1.051\,\DD$ (from Sections~\ref{sub:M34}
+and~\ref{sub:M36}--\ref{sub:M37}), bounds the omitted ideal terms of the
+scalar window by
+\[
+ 0.04\cdot 4\cdot 0.00015\cdot 0.022\cdot 1.051\,\DD<0.000001\,\DD.
+\]
+On $x\le 0.45$, the scalar sampling constant is
+$0.04(0.070)(0.98)^2>0.0021$. Combining~\eqref{eq:M9}--\eqref{eq:M11},
+discarding the nonnegative exterior continuous integral, and noting from
+Section~\ref{sub:M36} that the continuous energy on $x>1.16$ is at most
+$4\cdot 2.7\cdot 10^{-7}\,\DD$, we obtain for every $m\ge 310$ with
+$\DD>0$:
+\[
+ \frac{E_m}{\DD}\ge 0.94(0.0021)\bigl(1-4\cdot 2.7\cdot 10^{-7}\bigr)
+ -0.000009-0.00005-0.000003-0.000001>0.0017.
+\]
+
+\begin{proof}[Proof of Proposition~\ref{prop:sampling}]\label{pf:sampling}
+By Section~\ref{sub:M17}, $\EE(P)\ge\sum_{m>0}E_m(f_m)$.
+Section~\ref{sub:M27} establishes $E_m\ge 0.0017\,\DD$ for all
+$1\le m\le 309$, and Section~\ref{sub:M38} establishes the same lower
+bound for every $m\ge 310$ with nonzero Dirichlet energy (components with
+$\DD=0$ contribute identically zero). Summing over $m$ in the
+normalization of Section~\ref{sub:M15} proves the first inequality
+of~\eqref{eq:M5}. For the second inequality, Section~\ref{sub:M28} bounds
+the six innermost polar contributions by $0.034\sqrt{\EE(P)}$, while
+Sections~\ref{sub:M29}--\ref{sub:M30} bound all remaining terms by
+$0.0001\sqrt{D(P)}$; substituting the first inequality of~\eqref{eq:M5}
+into the latter completes the proof.
+\end{proof}
+
+\section{Completion of the proof and verification protocol}\label{sec:end}
+
+We now combine Lemma~\ref{lem:coupled} with Propositions~\ref{prop:latitude}
+and~\ref{prop:sampling} to settle the large-degree regime $t>999$ (in fact
+all $L=t+1\ge 1000$), unite it with the low- and intermediate-degree
+results to prove Theorem~\ref{thm:main}, and summarize the verification
+archive and arithmetic hypotheses.
+
+\subsection{Exactness, distinctness, and proof of Theorem~\ref{thm:main}}\label{sub:main-proof}
+
+We verify the contraction hypothesis of Lemma~\ref{lem:coupled} and confirm
+pairwise separation of the perturbed nodes.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]\label{pf:main}
+The low-degree range $1\le t\le 100$ is established by Chen, Frommer, and
+Lang~\cite[Section~4]{CFL}. The intermediate range $101\le t\le 999$ is
+covered by Propositions~\ref{prop:A}, \ref{prop:B}, and~\ref{prop:C} in
+Appendices~\ref{app:A}--\ref{app:C}. It remains to treat all large degrees
+$t>999$; in fact, the argument below applies uniformly to every
+$L=t+1\ge 1000$ (including the boundary degree $t=999$).
+
+\smallskip\noindent\textbf{Verification of the fixed-point contraction.}
+For every latitude vector $z\in K$, Proposition~\ref{prop:sampling}
+implies that $J_1=D_u F(z,0)|_U$ is surjective, so its minimum-norm right
+inverse $T=J_1^\top(J_1 J_1^\top)^{-1}$ is well defined and depends
+continuously on $z$. The first inequality in~\eqref{eq:M5} gives
+$\|T\|\le 1/\sqrt{0.0017}$. Because $TF(0)$ lies in the range of
+$J_1^\top$, the second inequality in~\eqref{eq:M5} yields
+\[
+ \|TF(0)\|=\sup_{P\ne 0}
+ \frac{|\langle TF(0),J_1^\top P\rangle|}{\|J_1^\top P\|}
+ =\sup_{P\ne 0}\frac{|F(0)\cdot P|}{\sqrt{\EE(P)}}
+ \le 0.034+\frac{0.0001}{\sqrt{0.0017}}.
+\]
+Along any unit-speed scaled geodesic motion, the second derivative of a
+single point's contribution to $F$ has squared Euclidean norm below
+$3/16$: differentiating the addition-theorem kernel
+$(2\ell+1)P_\ell(\cos(s-v))$ twice in each variable, dividing by
+$\lambda_\ell L^4$, and summing over $1\le\ell\le L-1$ (prior to
+omitting order zero) gives
+$\sum_{\ell=1}^{L-1}(2\ell+1)(3\lambda_\ell-2)/(8L^4)<3/16$. By Taylor's
+integral remainder and $\sum_i|u_i|^2=\|u\|^2\le 0.085^2$, we obtain for
+every $u\in B_\rho$ (with $\rho=0.085$)
+\[
+ \|-T(F(u)-J_1 u)\|\le
+ 0.034+\frac{0.0001+(\sqrt{3}/8)(0.085)^2}{\sqrt{0.0017}}<0.07437<0.085,
+\]
+where the factor $\sqrt{3}/8$ incorporates the factor $1/2$ from
+Taylor's formula. Thus condition~\eqref{eq:self} holds with $R_z=T$.
+Together with Proposition~\ref{prop:latitude}, Lemma~\ref{lem:coupled}
+produces a simultaneous fixed point $(z,u)\in K\times B_\rho$ for which
+both $F(z,u)=0$ and all zonal moment equations hold at the same perturbed
+nodes $\exp_{x_i(z)}(u_i/L)$.
+
+\smallskip\noindent\textbf{Distinctness and exactness.}
+Consecutive latitude groups are separated in scaled colatitude by more than
+$5.929-1.8>4.1$, and at level $40$ the box check ensures that the two
+rings have scaled separation above $0.8$. On every ring, the initial count
+checks and mass bounds give $q<4w(y)$. Within any other paired group (as
+well as within any single polygon), distinct vertices have circular
+longitude separation at least $\pi/q$, yielding chord length at least
+$2\min\sin\theta\,\sin(\pi/(2q))>0.5/L$. Since each vertex moves by
+angular distance at most $0.085/L$, all $N=L^2$ perturbed points remain
+pairwise distinct. Because all positive-degree spherical harmonic sums
+through degree $t=L-1$ vanish and constant polynomials are integrated
+exactly, the points satisfy~\eqref{eq:design}.
+\end{proof}
+
+\subsection{Verification archive and arithmetic assumptions}\label{sec:verification}
+
+The ancillary archive \path{spherical-designs-verification.zip} contains
+all input data, verification scripts, C source files, and recorded execution
+logs, with its directory layout documented in the root \path{README.md}.
+An inventory script checks file digests and log coverage; reproducing the
+proof requires running the verifiers themselves. In particular, the finite
+certificates in Appendices~\ref{app:A}--\ref{app:C} operate solely on the
+stored integer data and depend on no convergence hypothesis for the
+numerical search that produced them.
+
+\smallskip\noindent\textbf{Arithmetic environment.}
+Reference runs were performed on Windows (x86-64) with Python~3.13.2,
+NumPy~2.4.5, SciPy~1.17.1, and \texttt{python-flint}~0.9.0. The error
+analyses assume IEEE~754 binary64 arithmetic with round-to-nearest-even,
+gradual underflow, and full-precision binary64 inner products. The
+assumptions specific to the polar matrix certificates are stated in
+Sections~\ref{sub:M25}--\ref{sub:M26}, while Appendix~\ref{app:C} also
+relies on explicit fused multiply-add instructions, analyzed in
+Sections~\ref{sub:C8}--\ref{sub:C12}.
+
+\smallskip\noindent\textbf{Uniform checks ($t>999$, uniformly $t\ge 999$).}
+Set \path{OPENBLAS_NUM_THREADS=1} and work inside \path{uniform/}. In
+\path{bridge/}, run \texttt{python batch.py all2} to verify all $25$
+latitude boxes. In \path{arc/}, execute in sequence:
+\begingroup\small
+\begin{verbatim}
+python checks.py
+python momtables.py
+python rows.py
+python tiny.py 0
+python tiny.py 1
+python dual.py
+python batch.py
+\end{verbatim}
+\endgroup
+The final script automatically subdivides any order block that fails on a
+coarse interval, raises an exception if any individual order cannot be
+certified, and prints \texttt{DONE} upon full success. Finally, in
+\path{wind/}, run \texttt{python fibers.py}, \texttt{python testmask.py},
+and \texttt{python checks.py}. All computational claims require every check
+to pass under the stated arithmetic hypotheses.
+
+\smallskip\noindent\textbf{Finite-degree checks ($101\le t\le 999$).}
+In \path{101-256/}, run \texttt{python verify.py}. In \path{257-300/},
+run \texttt{python check.py 2}, which verifies all
+$\sum_{t=257}^{300}(t+1)=12\,298$ harmonic orders (including order zero at
+each degree). In \path{301-999/}, compile the C library as specified in
+Section~\ref{sub:C13} and run \texttt{python checkrange.py 301 999 4} (where
+the final argument specifies the worker count).
+
+\section{From square cardinalities to consecutive cardinalities}\label{sec:consecutive}
+
+With Theorem~\ref{thm:main} established for every positive integer degree, we
+now deduce Corollary~\ref{cor:consecutive} by combining disjoint rotated
+copies of square-cardinality spherical designs with an elementary
+representation of large integers as sums of five bounded-below squares.  We
+also determine the exact asymptotic limit of this concatenation mechanism.
+
+\subsection{Additive cardinalities via disjoint rotated unions}\label{sub:union}
+
+We first show that any integer $N$ admitting a representation of the
+form~\eqref{eq:sum-squares} is realized as the exact cardinality of a
+spherical $t$-design on $\sph$, and illustrate the resulting bounds at
+$t=999$.
+
+\begin{lemma}\label{lem:five-squares}
+Let $s\ge 2$ be an integer.  Every integer $N\ge 5(\sqrt{s}+3)^4$ can be
+written as
+\[
+ N=n_1^2+n_2^2+n_3^2+n_4^2+n_5^2
+\]
+with integers $n_1,\ldots,n_5\ge s$.
+\end{lemma}
+
+Assuming Lemma~\ref{lem:five-squares} for the moment (proved in
+Section~\ref{sub:five-squares}), Corollary~\ref{cor:consecutive} follows
+immediately from Theorem~\ref{thm:main}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:consecutive}]
+Set $s=t+1\ge 2$, and suppose first that $N=n_1^2+\cdots+n_r^2$ for integers
+$n_1,\ldots,n_r\ge s$.  For each $j=1,\ldots,r$, applying
+Theorem~\ref{thm:main} at degree $n_j-1\ge 1$ yields a spherical
+$(n_j-1)$-design $X_j\subset\sph$ consisting of $n_j^2$ pairwise distinct
+points.  Because $n_j-1\ge t$, we have
+$\mathcal P_t(\sph)\subset\mathcal P_{n_j-1}(\sph)$, so each $X_j$ is a
+spherical $t$-design.
+
+Choose rotations $R_1,\ldots,R_r\in\mathrm{SO}(3)$ sequentially so that the
+rotated sets $R_1 X_1,\ldots,R_r X_r$ are pairwise disjoint.  Such rotations
+always exist: for any two fixed points $x,y\in\sph$, the transporter
+$\{R\in\mathrm{SO}(3):Rx=y\}$ is a coset of $\mathrm{SO}(2)$ and therefore
+has zero Haar measure in $\mathrm{SO}(3)$, while at step $j$ only the
+finitely many pairs $(x,y)\in X_j\times\bigcup_{i<j}R_i X_i$ need to be
+excluded.
+
+Set $X=\bigcup_{j=1}^r R_j X_j$, which consists of $\sum_{j=1}^r n_j^2=N$
+pairwise distinct points on $\sph$.  Since rotations preserve both
+$\mathcal P_t(\sph)$ and the normalized surface measure $\mu=\sigma/(4\pi)$,
+every $p\in\mathcal P_t(\sph)$ satisfies
+\[
+ \frac{1}{N}\sum_{x\in X}p(x)
+ =\sum_{j=1}^r\frac{n_j^2}{N}
+  \left(\frac{1}{n_j^2}\sum_{x\in X_j}p(R_j x)\right)
+ =\sum_{j=1}^r\frac{n_j^2}{N}\int_{\sph}p\dd\mu
+ =\int_{\sph}p\dd\mu.
+\]
+Thus $X$ is a spherical $t$-design of cardinality $N$.  Finally, if
+$N\ge 5(\sqrt{t+1}+3)^4$, Lemma~\ref{lem:five-squares} with $s=t+1$ produces
+a representation~\eqref{eq:sum-squares} with $r=5$.
+\end{proof}
+
+\smallskip\noindent\textbf{Illustration at $t=999$.}
+At degree $t=999$ ($s=1000$), condition~\eqref{eq:consecutive} guarantees the
+existence of an $N$-point spherical $999$-design on $\sph$ for every integer
+$N\ge\lceil 5(\sqrt{1000}+3)^4\rceil=7\,184\,848$.  At the initial integer of
+this range, the constructive proof of Lemma~\ref{lem:five-squares} produces
+\[
+ 7\,184\,848=1002^2+1261^2+1249^2+1231^2+1231^2,
+\]
+where the repeated summand $1231^2$ is realized by applying two generic
+rotations to the same $1230$-design so that all five rotated point sets are
+pairwise disjoint.  Many smaller cardinalities are covered
+by~\eqref{eq:sum-squares} as well: for instance, taking the disjoint rotated
+union of a $1000^2$-point $999$-design and a $1001^2$-point $1000$-design
+yields a spherical $999$-design with $2\,002\,001$ points.
+
+\subsection{Sums of five squares with a uniform lower bound}\label{sub:five-squares}
+
+We now establish Lemma~\ref{lem:five-squares} in three elementary steps.
+
+\begin{proof}[Proof of Lemma~\ref{lem:five-squares}]
+\emph{Step~1: Congruence control via the first square.}
+Among the eight consecutive integers $s,s+1,\ldots,s+7$, choose $b$ of the
+same parity as $N$ such that $D=N-b^2$ is not divisible by $16$.  Such an
+integer $b$ always exists because eight consecutive integers cover all
+residue classes modulo $8$: the squares of even integers modulo $16$ attain
+both values in $\{0,4\}$, whereas the squares of odd integers modulo $16$
+attain both values in $\{1,9\}$, and in either case at most one of the two
+values is congruent to $N$ modulo $16$.
+
+Set $B=(\sqrt{s}+3)^2=s+6\sqrt{s}+9$.  Since $s\ge 2$, we have
+$b\le s+7<B$, whence $D=N-b^2\ge 4B^2$.  Define
+\[
+ Y=\frac{\sqrt{D}}{2}\ge B,\qquad
+ q=\begin{cases}1 & \text{if }4\mid D,\\ 2 & \text{if }4\nmid D,\end{cases}
+ \qquad m=\frac{q^2 D}{4}.
+\]
+Because $D$ is even and $16\nmid D$, the number $m$ is a positive integer not
+divisible by $4$, and $\sqrt{m}=qY$.
+
+\smallskip
+\emph{Step~2: Three-square decomposition of a small remainder.}
+Choose $a\in\{\lfloor\sqrt{m}\rfloor,\lfloor\sqrt{m}\rfloor-1\}$ so that
+$r=m-a^2\equiv 1$ or $2\pmod{4}$: explicitly, choose $a$ even when
+$m\equiv 1$ or $2\pmod{4}$, and choose $a$ odd when $m\equiv 3\pmod{4}$.
+Note that if $m$ is a perfect square, then $4\nmid m$ forces $\sqrt{m}$ to be
+odd and $m\equiv 1\pmod{4}$, so our parity rule selects
+$a=\sqrt{m}-1<\sqrt{m}$.  In all cases $\sqrt{m}-2<a<\sqrt{m}$, and hence
+\[
+ 0<r=(\sqrt{m}-a)(\sqrt{m}+a)<4\sqrt{m}=4qY.
+\]
+By the Gauss--Legendre three-square theorem (see, e.g., Shiu~\cite{Shi}), a
+positive integer is a sum of three integer squares if and only if it is not
+of the form $4^u(8v+7)$ with integers $u,v\ge 0$.  Since $r\equiv 1$ or
+$2\pmod{4}$, it does not lie in the exceptional set, so there exist integers
+$x,y,z$ satisfying $r=x^2+y^2+z^2$.
+
+\smallskip
+\emph{Step~3: Four summands close to $Y$.}
+Define $(n_1,n_2,n_3,n_4)^\top$ by the Hadamard transform
+\[
+ \begin{pmatrix}n_1\\ n_2\\ n_3\\ n_4\end{pmatrix}
+ =\frac{1}{q}H_4\begin{pmatrix}a\\ x\\ y\\ z\end{pmatrix},\qquad
+ H_4=\begin{pmatrix}
+ 1 & 1 & 1 & 1\\
+ 1 & 1 & -1 & -1\\
+ 1 & -1 & 1 & -1\\
+ 1 & -1 & -1 & 1
+ \end{pmatrix}.
+\]
+When $q=1$, the coordinates $n_1,\ldots,n_4$ are visibly integers; when
+$q=2$, the integer $m=D=a^2+x^2+y^2+z^2$ is even, so
+$a\pm x\pm y\pm z\equiv a+x+y+z\equiv m\equiv 0\pmod{2}$ and all four
+quotients are again integers.  Because $H_4^\top H_4=4I_4$, we obtain
+\[
+ \sum_{i=1}^4 n_i^2=\frac{4}{q^2}(a^2+x^2+y^2+z^2)=\frac{4m}{q^2}=D.
+\]
+Moreover, Cauchy--Schwarz gives $|x|+|y|+|z|\le\sqrt{3r}<\sqrt{12qY}$, and
+combining this with $a>qY-2$ yields, for each $i\in\{1,2,3,4\}$,
+\[
+ n_i\ge\frac{a-\sqrt{3r}}{q}
+ >Y-\frac{2}{q}-\sqrt{\frac{12Y}{q}}
+ \ge Y-2-\frac{7}{2}\sqrt{Y}\ge s,
+\]
+where the third inequality holds for both $q=1$ and $q=2$ (since
+$\sqrt{12}<7/2$), and the final inequality holds because $u\mapsto
+u^2-\frac{7}{2}u-2$ is strictly increasing on $u\ge\sqrt{s}+3$ and evaluates
+at the left endpoint to $s+(5\sqrt{s}-7)/2>s$ for all $s\ge 2$.  Setting
+$n_5=b\ge s$ gives $N=\sum_{i=1}^5 n_i^2$ with $n_1,\ldots,n_5\ge s$.
+\end{proof}
+
+\subsection{Sharpness of the leading constant 5 for concatenation}\label{sub:concat-limit}
+
+For each integer $s\ge 2$, let $A(s)$ denote the smallest positive integer
+such that every integer $N\ge A(s)$ is representable in the
+form~\eqref{eq:sum-squares} for some $r\ge 1$ and integers
+$n_1,\ldots,n_r\ge s$.  Lemma~\ref{lem:five-squares} gives
+$A(s)\le\lceil 5(\sqrt{s}+3)^4\rceil=5s^2+60s^{3/2}+O(s)$.  The next result
+shows that the leading coefficient $5$ cannot be lowered within the
+square-sum concatenation framework (though this arithmetic obstruction does
+not constrain spherical designs constructed by other methods).
+
+\begin{proposition}\label{prop:concat-limit}
+The threshold function $A(s)$ satisfies
+\[
+ \limsup_{s\to\infty}\frac{A(s)}{s^2}=5,\qquad
+ \limsup_{s\to\infty}\frac{A(s)-5s^2}{s^{3/2}}\ge 1.
+\]
+\end{proposition}
+
+\begin{proof}
+For integers $k\ge 1$, set $N=6\cdot 4^k$ and $Y=\sqrt{N/5}$, so that
+$5Y=2^k\sqrt{30}$.  Because $\sqrt{30}$ is irrational, the fractional part of
+$5Y$ exceeds $1/2$ for infinitely many $k$: otherwise $\{2^k\sqrt{30}\}$
+would lie in $(0,1/2)$ for all sufficiently large $k$, and repeated doubling
+would eventually push the fractional part past $1/2$, a contradiction.  Along
+this infinite subsequence of exponents $k$, define
+\[
+ d=\frac{\sqrt{Y}}{10},\qquad s=\lceil Y-d\rceil.
+\]
+Since $Y=2^k\sqrt{6/5}$ with $\sqrt{6/5}>1$, all sufficiently large $k$ in
+the subsequence satisfy $2^k<s$ and $N=5Y^2<6s^2$.  Consequently, any
+representation $N=\sum_{j=1}^r n_j^2$ with integers $n_j\ge s$ uses at most
+$r\le 5$ summands.
+
+\smallskip
+\emph{At most four summands.}
+Suppose $r\le 4$, and pad with zeros to obtain four nonnegative integers
+satisfying $u_1^2+u_2^2+u_3^2+u_4^2=6\cdot 4^k$.  Squares modulo $8$ take
+values only in $\{0,1,4\}$, so any four squares whose sum is divisible by $8$
+must all have even bases (four odd squares sum to $4\pmod{8}$).  Because
+$8\mid 6\cdot 4^m$ for every $m\ge 1$, dividing the equation by $4$
+repeatedly $k$ times shows that $u_i=2^k v_i$ with nonnegative integers
+satisfying $v_1^2+v_2^2+v_3^2+v_4^2=6$.  Up to permutation, the unique
+representation of $6$ as a sum of four nonnegative squares is
+$6=2^2+1^2+1^2+0^2$, which forces $r=3$ and produces nonzero summands equal
+to $2^k<s$, a contradiction.
+
+\smallskip
+\emph{Exactly five summands.}
+Suppose $\sum_{i=1}^5 n_i^2=N=5Y^2$ with integers $n_i\ge s\ge Y-d$.  By
+Cauchy--Schwarz, the integer $S=\sum_{i=1}^5 n_i$ satisfies $S\le 5Y$.  Since
+$n_i-Y\ge -d$ for each $i$ and $\sum_{i=1}^5(n_i-Y)=S-5Y\le 0$, every summand
+satisfies $-d\le n_i-Y\le 4d$, and hence
+\[
+ 2Y(5Y-S)=\sum_{i=1}^5(n_i-Y)^2\le 80d^2=0.8Y.
+\]
+Dividing by $2Y$ gives $0\le 5Y-S\le 0.4$, which implies $\{5Y\}\le 0.4<1/2$,
+contradicting our choice of $k$.
+
+Thus $N$ admits no representation of the form~\eqref{eq:sum-squares}, so
+$A(s)>N$.  From $s=Y-\sqrt{Y}/10+O(1)$ we obtain
+$Y=s+\sqrt{s}/10+O(1)$ and therefore
+$A(s)>N=5Y^2=5s^2+s^{3/2}+O(s)$ along an infinite sequence of integers $s$.
+Combining this lower bound with Lemma~\ref{lem:five-squares} yields both
+claimed limits.
+\end{proof}
+
+\section*{AI statement}
+
+ChatGPT 6.3 Astra was used as an AI-assisted tool in the development
+and debugging of the computational code used in this work. The authors
+are responsible for verifying and using the code, interpreting its
+computational outputs, and ensuring the correctness of all mathematical
+statements and conclusions in the paper.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{BRV}
+A. Bondarenko, D. Radchenko, and M. Viazovska,
+\emph{Optimal asymptotic bounds for spherical designs},
+Ann. of Math. (2) \textbf{178} (2013), no.~2, 443--452;
+\url{https://doi.org/10.4007/annals.2013.178.2.2}.
+
+\bibitem{BV}
+A. V. Bondarenko and M. S. Viazovska,
+\emph{Spherical designs via Brouwer fixed point theorem},
+SIAM J. Discrete Math. \textbf{24} (2010), 207--217;
+\url{https://doi.org/10.1137/080738313}.
+
+\bibitem{CFL}
+X. Chen, A. Frommer, and B. Lang,
+\emph{Computational existence proofs for spherical $t$-designs},
+Numer. Math. \textbf{117} (2011), 289--305;
+\url{https://doi.org/10.1007/s00211-010-0332-5}.
+
+\bibitem{CW}
+X. Chen and R. S. Womersley,
+\emph{Existence of solutions to systems of underdetermined equations and spherical designs},
+SIAM J. Numer. Anal. \textbf{44} (2006), 2326--2341;
+\url{https://doi.org/10.1137/050626636}.
+
+\bibitem{GLW}
+J. Guo, C. Li, and L. Wang,
+\emph{Spherical $t$-designs on $\sph$ with exactly $(t+1)^2$ points},
+arXiv:2612.37120v1 (2026);
+\url{https://arxiv.org/abs/2612.37120v1}.
+
+\bibitem{ORO}
+T. Ogita, S. M. Rump, and S. Oishi,
+\emph{Accurate sum and dot product},
+SIAM J. Sci. Comput. \textbf{26} (2005), 1955--1988;
+\url{https://doi.org/10.1137/030601818}.
+
+\bibitem{Shi}
+P. Shiu,
+\emph{The three-square theorem of Gauss and Legendre},
+Math. Gaz. \textbf{104} (2020), 209--214;
+\url{https://doi.org/10.1017/mag.2020.42}.
+
+\bibitem{XX}
+Z. Xu and Z. Xu,
+\emph{Spherical $t$-designs on $\sph$ for every
+$N\ge(4/(\pi\sqrt{3})+o(1))t^2$},
+arXiv:2612.32057v1 (2026);
+\url{https://arxiv.org/abs/2612.32057v1}.
+
+\end{thebibliography}
+
+\clearpage
+\appendix
+\numberwithin{table}{section}
+\section{Symmetric configurations in degrees 101 to 256}\label{app:A}
+
+Appendices~\ref{app:A}--\ref{app:C} supply the finite-degree certificates
+covering all $899$ intermediate degrees $101\le t\le 999$, bridging the
+result of Chen, Frommer, and Lang~\cite[Section~4]{CFL} for
+$1\le t\le 100$ and the uniform large-degree proof for $t>999$
+(Sections~\ref{sec:fixed}--\ref{sec:end}).
+
+\begin{proposition}\label{prop:A}
+For every integer $101\le t\le 256$, the symmetry-reduced certificates in
+\path{101-256/} yield $N=(t+1)^2$ pairwise distinct points on $\sph$
+satisfying~\eqref{eq:design}.
+\end{proposition}
+
+Throughout this range, we preserve the finite symmetry group of the initial
+configuration during perturbation, which reduces both the number of free
+variables and the number of moment equations. In this appendix tangent
+displacements are measured directly in radians (without rescaling by $L$),
+and each vertex moves by at most $10^{-8}$ radians.
+
+\subsection{Orbit counts and input data}\label{sub:A1}
+
+The verification directory \path{101-256/} contains the approximate
+starting centers in \path{nodes/}, the verifier \path{verify.py}, the
+optional C accelerator \path{gram.c} for the exact integer matrix check,
+and logs for all $156$ degrees. Table~\ref{tab:appA} displays selected
+representative cases, where $g$ denotes the azimuthal rotation order,
+$h=2$ indicates an additional equatorial reflection, $n$ is the number
+of nonpolar orbit representatives, and $d$ is the number of surviving
+moment equations. The rounded starting centers need not form exact designs.
+
+\begin{table}[H]
+\centering\small
+\caption{Selected symmetry-reduced parameters for degrees $101\le t\le 256$.}\label{tab:appA}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{0.95\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+Degree $t$ & Points $N$ & $g$ & $h$ & Orbits $n$ & Equations $d$\\
+\midrule
+$101$ & $10\,404$ & $6$ & $2$ & $461$ & $458$ \\
+$109$ & $12\,100$ & $5$ & $2$ & $636$ & $637$ \\
+$128$ & $16\,641$ & $8$ & $1$ & $1\,104$ & $1\,104$ \\
+$150$ & $22\,801$ & $8$ & $1$ & $1\,500$ & $1\,500$ \\
+$200$ & $40\,401$ & $8$ & $1$ & $2\,629$ & $2\,625$ \\
+$240$ & $58\,081$ & $8$ & $1$ & $3\,755$ & $3\,750$ \\
+$256$ & $66\,049$ & $8$ & $1$ & $4\,271$ & $4\,256$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Symmetry group and surviving moment equations}\label{sub:A2}
+
+Parameterize $\sph$ by
+\[
+ x(\theta,\phi)=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta).
+\]
+The header line of each data file specifies integers $(t,g,h,b)$. Let the
+symmetry group be generated by longitude rotation through $2\pi/g$ and the
+reflection $\phi\mapsto -\phi$, together with equatorial reflection
+$\theta\mapsto\pi-\theta$ when $h=2$. The north pole is included if
+$b\ge 1$ and both poles are included if $b=2$ (the incompatible case
+$h=2,b=1$ is excluded).
+
+Each remaining line $(a,c,k,e)$ defines one nonpolar orbit representative:
+we set $\theta=a/2^{48}$ radians unless $e=1$ (in which case
+$\theta=\pi/2$), and take $\phi=c/2^{48}$, $0$, or $\pi/g$ radians
+for $k=0,1,2$, respectively. The verifier confirms membership in the
+fundamental domain $0\le\phi\le\pi/g$, $0<\theta<\pi$ (restricted to
+$\theta\le\pi/2$ when $h=2$), with the flags $(k,e)$ recording
+incidence on reflecting walls. Each representative has orbit cardinality
+\[
+ w=g\bigl(1+\mathbf{1}_{k=0}\bigr)\bigl(1+(h-1)(1-e)\bigr)\le 32,
+\]
+and the verifier checks that $b+\sum_{j=1}^n w_j=(t+1)^2$.
+
+Setting $x=\cos\theta$ and denoting by $P_l$ the Legendre polynomial
+normalized by $P_l(1)=1$, define
+\[
+ q_{lm}(\theta)=
+ \sqrt{(2l+1)\frac{(l-m)!}{(l+m)!}}\,
+ (\sin\theta)^m P_l^{(m)}(x),\qquad
+ Y_{lm}(\theta,\phi)=q_{lm}(\theta)\cos(m\phi),
+\]
+where the superscript $(m)$ denotes the $m$-th ordinary derivative.
+Rotation invariance annihilates all harmonics with $g\nmid m$, longitude
+reflection annihilates all sine harmonics, and equatorial reflection
+multiplies $Y_{lm}$ by $(-1)^{l-m}$. Thus the only nontrivial moment
+equations have indices
+\[
+ 1\le l\le t,\qquad 0\le m\le l,\qquad g\mid m,\qquad h\mid(l-m),
+\]
+whose count is $d$. Each surviving $Y_{lm}$ is group-invariant; at the
+poles it vanishes for $m>0$, while for $m=0$ it takes the value
+$\sqrt{2l+1}$ at the north pole and $(-1)^l\sqrt{2l+1}$ at the south
+pole.
+
+\smallskip\noindent\textbf{The symmetry-reduced moment map.}
+Assign two real displacement variables per orbit representative in the
+orthonormal tangent directions of increasing $\theta$ and $\phi$,
+projecting out the $\phi$-component on longitude walls and the
+$\theta$-component on the equator when fixed by equatorial reflection.
+Denoting the resulting tangent vector at representative $j$ by $v_j$ and
+the full vector of variables by $u\in\RR^{2n}$, each representative moves
+along the great circle
+\[
+ x_j(u)=\cos(|v_j|)x_j+\frac{\sin(|v_j|)}{|v_j|}v_j
+\]
+(interpreted continuously at $v_j=0$). Because the stabilizer of $x_j$
+fixes $v_j$, applying one group element per coset generates a
+group-invariant orbit of the same cardinality; distinctness is verified
+below.
+
+The reduced moment map $F:\RR^{2n}\to\RR^d$ has components
+\[
+ F_{lm}(u)=s_l\left[\sum_{j=1}^n w_j Y_{lm}\bigl(x_j(u)\bigr)
+ +\sum_{\text{included poles }p}Y_{lm}(p)\right],\qquad
+ s_l=\frac{1}{t\sqrt{l(l+1)}},
+\]
+with nonzero scaling factors $s_l$. The columns of the Jacobian
+$J=DF(0)$ contain $w_j s_l\partial_\theta Y_{lm}$ and
+$w_j s_l(\sin\theta)^{-1}\partial_\phi Y_{lm}$, with projected coordinates
+set to zero.
+
+\subsection{Interval enclosures and integer matrix witnesses}\label{sub:A3}
+
+The verifier evaluates $q_{lm}$ and $\partial_\theta q_{lm}$ using the
+standard normalized associated-Legendre recurrences:
+\[
+\begin{aligned}
+ q_{mm}&=(\sin\theta)^m\prod_{k=1}^m\sqrt{\frac{2k+1}{2k}},\qquad q_{m-1,m}=0,\\
+ q_{lm}&=a_{lm}\bigl(x q_{l-1,m}-b_{lm}q_{l-2,m}\bigr)\quad (l>m),\\
+ a_{lm}&=\sqrt{\frac{4l^2-1}{l^2-m^2}},\qquad
+ b_{lm}=\sqrt{\frac{(l-1)^2-m^2}{4(l-1)^2-1}},\\
+ \partial_\theta q_{lm}&=\frac{l x q_{lm}-r_{lm}q_{l-1,m}}{\sin\theta},\qquad
+ r_{lm}=\sqrt{\frac{(l^2-m^2)(2l+1)}{2l-1}}\quad (l\ge 1).
+\end{aligned}
+\]
+
+\smallskip\noindent\textbf{Certified finite inequalities.}
+Using Euclidean vector norms throughout, the verifier checks three rigorous
+conditions for every degree $101\le t\le 256$:
+\begin{itemize}
+\item Using Arb real ball arithmetic at $2t+96$ bits of precision, it
+encloses every component of $F(0)$ and certifies $\|F(0)\|^2<2^{-64}$
+(the decimal residual printed in the log is purely diagnostic).
+\item With scale $S=2^{21}$, it constructs a $d\times 2n$ integer
+matrix $A$ and verifies entrywise in ball arithmetic that
+$|SJ_{ij}-A_{ij}|<1$.
+\item From an approximate floating-point Cholesky factorization of
+$AA^\top-2^{37}I$, it proposes an integer matrix $B$ and checks in exact
+signed integer arithmetic that
+\[
+ \max_i\sum_j\bigl|(AA^\top-BB^\top-2^{37}I)_{ij}\bigr|<2^{36}.
+\]
+No accuracy hypothesis is placed on the Cholesky factorization itself; any
+integer witness $B$ passing this test is valid.
+\end{itemize}
+
+The C routine checks $|A_{ij}|,|B_{ij}|\le 2^{24}$ and
+$2n+d\le 16\,384$, so each product has magnitude at most $2^{48}$ and
+every partial dot product and difference stays within $2^{62}$ prior to
+the diagonal shift. Because accepted row sums stay below $2^{36}$, adding
+the diagonal shift and the next absolute entry remains strictly within
+signed $64$-bit integer range. The dimensions also satisfy $d\le 5000$
+and $2n\le 11\,000$.
+
+Since the spectral norm of a symmetric matrix is bounded by its maximum
+absolute row sum and $BB^\top\succeq 0$, the integer test implies
+$AA^\top\succeq 2^{36}I$, so the smallest singular value of $A/S$ is at
+least $1/8$. Hence for every unit vector $y\in\RR^d$,
+\[
+ \|J^\top y\|\ge\frac{1}{8}-\|J-A/S\|_F
+ \ge\frac{1}{8}-\frac{\sqrt{5000\cdot 11\,000}}{2^{21}}>0.12,
+\]
+showing that $J$ admits the right inverse $R=J^\top(JJ^\top)^{-1}$ with
+$\|R\|<9$.
+
+\smallskip\noindent\textbf{Example ($t=256$).}
+At the top of this range ($t=256$), the verifier certifies $66\,049$
+points using $4\,271$ orbit representatives and one fixed pole, checking a
+matrix with $4\,256$ rows and $8\,542$ columns (including columns zeroed
+by reflection walls). All $156$ degrees pass the identical rigorous tests,
+as recorded in the attached results log.
+
+\subsection{Displacement and separation bounds}\label{sub:A4}
+
+\begin{proof}[Proof of Proposition~\ref{prop:A}]\label{pf:A}
+Complete the degree-$l$ harmonics to the standard real orthonormal vector
+$\mathcal Y_l$ with respect to $\dd\sigma/(4\pi)$ (comprising $q_{l0}$
+together with $\sqrt{2}\,q_{lm}\cos(m\phi)$ and
+$\sqrt{2}\,q_{lm}\sin(m\phi)$ for $m>0$). By the addition theorem,
+$\|\mathcal Y_l(x)\|=\sqrt{2l+1}$; restricting to the symmetry-invariant
+components and removing the factors $\sqrt{2}$ is a contraction.
+
+Along a speed-$a$ great circle (an orbit of a one-parameter rotation
+group), choosing coordinates with the rotation axis vertical makes the
+frequency blocks of the degree-$l$ representation rotate at speeds $ma$
+($0\le m\le l$), so by orthogonality the second derivative of
+$\mathcal Y_l$ has norm at most $a^2 l^2\sqrt{2l+1}$. A single
+representative moving with velocity $v_j$ therefore contributes to the
+second derivative of $s\mapsto F(su)$ at most
+\[
+ |v_j|^2\left(\sum_{l=1}^t\frac{l^4(2l+1)}{t^2 l(l+1)}\right)^{1/2}
+ \le (t+1)|v_j|^2.
+\]
+Summing over $j$ with $w_j\le 32$ and $\sum_j|v_j|^2\le\|u\|^2$,
+Taylor's integral formula gives
+\[
+ \|F(u)-F(0)-Ju\|\le 16(t+1)\|u\|^2.
+\]
+On the closed ball of radius $\rho=10^{-8}$, the continuous map
+$H(u)=-R\bigl(F(u)-Ju\bigr)$ satisfies (even for all $t\le 400$)
+\[
+ \|H(u)\|\le 9\bigl(2^{-32}+16\cdot 401\cdot 10^{-16}\bigr)<10^{-8}.
+\]
+By Brouwer's fixed-point theorem, $H$ has a fixed point $u$ in this
+ball, and applying $J$ with $JR=I$ yields $F(u)=0$.
+
+\smallskip\noindent\textbf{Separation and conclusion.}
+Set $\delta=1/1024$. For the initial representatives, the verifier checks
+two geometric conditions:
+\begin{itemize}
+\item Every nonpolar colatitude lies more than $\delta$ from $0$ and
+$\pi$; every representative off a longitude wall lies more than $\delta$
+in longitude from both walls; and when $h=2$, every representative off the
+equator lies more than $\delta$ from $\pi/2$.
+\item No two representatives occupy the same or adjacent cells in both
+coordinates of the mesh $(\lfloor\theta/\delta\rfloor,\lfloor\phi/\delta\rfloor)$,
+so any two distinct representatives differ by at least $\delta$ in at
+least one coordinate.
+\end{itemize}
+Folding longitudes into $[0,\pi/g]$ by distance to the nearest multiple of
+$2\pi/g$ is $1$-Lipschitz for circular distance, and folding colatitudes
+across the equator is $1$-Lipschitz; hence distinct orbits are separated
+by at least $\delta$ in at least one coordinate. Within a single orbit,
+distinct longitudes differ by at least $2\delta$ (by the wall checks or a
+full rotation step $2\pi/g$) and distinct colatitudes differ by at least
+$2\delta$.
+
+Because the squared chord distance between two nonpolar points with circular
+longitude difference $\Delta\phi\in[-\pi,\pi]$ is
+\[
+ 4\sin^2\bigl((\theta-\theta')/2\bigr)
+ +4\sin\theta\sin\theta'\sin^2(\Delta\phi/2),
+\]
+applying $\sin y\ge 2y/\pi$ on $[0,\pi/2]$ shows that every pairwise
+chord distance (including to any included pole) exceeds
+$4\delta^2/\pi^2>2\cdot 10^{-8}$. Since each point moves by chord distance
+at most $\|u\|\le 10^{-8}$, all $N=(t+1)^2$ perturbed points remain
+pairwise distinct. All positive-degree spherical harmonic sums through
+degree $t$ vanish (by $F(u)=0$ and symmetry) and constants integrate
+exactly, proving~\eqref{eq:design}.
+\end{proof}
+
+\section{Paired polygons in degrees 257 to 300}\label{app:B}
+
+\begin{proposition}\label{prop:B}
+For every integer $257\le t\le 300$, the paired-polygon configurations
+specified in \path{257-300/} admit vertex displacements of angular length
+at most $0.067/(t+1)$ producing $(t+1)^2$ pairwise distinct points
+satisfying~\eqref{eq:design}.
+\end{proposition}
+
+In this range, each vertex is allowed to move independently; the paired-ring
+structure is used solely to lower-bound the Jacobian at the initial
+configuration, and the resulting exact design need not retain ring symmetry.
+
+\subsection{Polygon coordinates and initial separation}\label{sub:B1}
+
+Set $L=t+1$. In each data file \path{t.txt} (relative to
+\path{257-300/}), the first line specifies $t$ and the second lists
+$L$ positive integers $10^6 e_m$ ($0\le m\le t$). Each subsequent line
+$(q,A,B)$ describes a group of vertices: for $0\le j<q$ we place
+$x(a,2\pi j/q)$ with $a=A/2^{50}$ radians, and whenever $B\ne 0$ we
+also place a staggered ring $x(b,(2j+1)\pi/q)$ with $b=B/2^{50}$
+radians. Every single-ring group ($B=0$) has odd size $q$.
+
+The verifier confirms that the total count is $L^2$ and that every ring
+satisfies $0<\theta<\pi$ and $2L\sin\theta\sin(\pi/(2q))>1$. Within any
+group, distinct vertices have circular longitude difference at least
+$\pi/q$, so the chord-distance formula of Section~\ref{sub:A4} yields
+chord separation greater than $1/L$. Furthermore, adjacent sorted
+colatitudes belonging to different groups are separated by more than
+$1/L$. Hence every pair of initial vertices has angular separation greater
+than $1/L$.
+
+\smallskip\noindent\textbf{Construction of the input files.}
+The candidate inputs were initialized from Gauss--Legendre colatitudes and
+cumulative-rounded polygon counts near $L^2$ times the normalized
+quadrature weights, split into staggered pairs and refined numerically to
+reduce the zonal residual. The proof uses only the stored integer files and
+\path{check.py}, which certifies all $t+1$ azimuthal orders (including
+$m=0$) for each of the $44$ degrees.
+
+\subsection{The moment map and a sufficient displacement bound}\label{sub:B2}
+
+With $Q_{lm}$ and $\lambda_l=l(l+1)$ as in Section~\ref{sub:M29}, form
+the real orthonormal harmonics $Q_{l0}$, $\sqrt{2}\,Q_{lm}\cos(m\phi)$,
+and $\sqrt{2}\,Q_{lm}\sin(m\phi)$ ($m>0$), collected in degree $l$ as
+the vector $Y_l$. For tangent vectors $u_i$ at the starting points
+$x_i$, define
+\[
+ F(u)=\left(\sum_{i=1}^{N}Y_l\bigl(\exp_{x_i}(u_i/L)\bigr)/\sqrt{\lambda_l}
+ \right)_{l=1}^t,\qquad J=DF(0),
+\]
+equipped with Euclidean norms $\|u\|^2=\sum_i|u_i|^2$. Along a unit-speed
+great circle $x(s)$, the addition theorem gives
+$Y_l(x(s))\cdot Y_l(x(v))=(2l+1)P_l(\cos(s-v))$. Differentiating twice in
+each variable at $s=v$ and using $P_l'(1)=\lambda_l/2$,
+$P_l''(1)=\lambda_l(\lambda_l-2)/8$, and
+$\sum_{l=1}^t(2l+1)\lambda_l=L^2(L^2-1)/2$ bounds the squared norm of a
+single vertex's scaled second derivative by
+\[
+ \frac{1}{8L^4}\sum_{l=1}^t(2l+1)(3\lambda_l-2)<\frac{3}{16}.
+\]
+Taylor's integral remainder and the triangle inequality therefore yield
+$\|F(u)-F(0)-Ju\|\le(\sqrt{3}/8)\|u\|^2$.
+
+\smallskip\noindent\textbf{Two sufficient bounds.}
+Below we certify $JJ^\top\succeq 0.00084\,I$ and $\|RF(0)\|<0.033$,
+where $R=J^\top(JJ^\top)^{-1}$ satisfies $JR=I$ and
+$\|R\|\le 1/\sqrt{0.00084}$. Then the continuous map
+$u\mapsto -R(F(u)-Ju)$ preserves the closed ball of radius $0.067$,
+because
+\[
+ 0.033+\frac{\sqrt{3}\,(0.067)^2}{8\sqrt{0.00084}}<0.067.
+\]
+At a Brouwer fixed point, applying $J$ gives $F(u)=0$. Since each point
+moves by at most $0.067/L$, the initial separation $>1/L$ of
+Section~\ref{sub:B1} guarantees distinctness.
+
+\subsection{Separation of the longitude frequencies}\label{sub:B3}
+
+For each $0\le m\le t$, index rows by $l=\max(1,m),\ldots,t$ and set
+\[
+ y_m(\theta)=\left(\frac{Q_{lm}(\theta)}{\sqrt{\lambda_l}}\right)_l,\qquad
+ v_m(\theta)=y_m'(\theta),\qquad
+ h_m(\theta)=\frac{m\,y_m(\theta)}{\sin\theta}.
+\]
+The zonal or cosine block of $F(0)$ at order $m$ is
+\[
+ F_m=\sqrt{2-\mathbf{1}_{m=0}}\sum_{\text{groups with }q\mid m}
+ q\Bigl(y_m(a)+\mathbf{1}_{\mathrm{pair}}(-1)^{m/q}y_m(b)\Bigr)
+\]
+(omitting the $b$-term on single rings), while every sine block vanishes
+identically by longitude symmetry.
+
+\smallskip\noindent\textbf{Decoupling the Jacobian quadratic form.}
+Passing unitarily to the complex harmonics $Q_{l,|m|}e^{\ii m\phi}$ for
+signed $m$, the quadratic form of $JJ^\top$ sums the squared lengths of
+sampled gradients divided by $L^2$, with orthonormal components
+$v_{|m|}e^{\ii m\phi}$ and $\ii\,\sgn(m)h_{|m|}e^{\ii m\phi}$. On each
+ring, discrete Fourier orthogonality splits the sum by residue classes
+$r\in(-q/2,q/2]$ modulo $q$ with weight $q$. Multiplying the second
+ring's sum in residue $r$ by $e^{-\ii\pi r/q}$ attaches the sign
+$(-1)^j$ to frequency $m=r+jq$. Introducing the normalized sum and
+difference columns
+\[
+ C=\frac{w(a)+w(b)}{\sqrt{2}},\qquad D=\frac{w(a)-w(b)}{\sqrt{2}}
+ \qquad (w\in\{v_{|m|},h_{|m|}\}),
+\]
+even $j$ enters the two decoupled sums as $C$ and $D$, while odd $j$
+interchanges $D$ and $C$; single rings use $C=w(a)$ alone.
+
+Selecting one term $z_0$ in a sum, weighted Cauchy--Schwarz applied to
+$z_0=\sum_i z_i-\sum_{i\ne 0}z_i$ gives, for any $0<\beta<1$ and
+positive costs with $\sum_{i\ne 0}1/p_i\le 1$,
+\begin{equation}\label{eq:B1}
+ \Bigl|\sum_i z_i\Bigr|^2\ge\beta|z_0|^2
+ -\frac{\beta}{1-\beta}\sum_{i\ne 0}p_i|z_i|^2
+\end{equation}
+(padding out-of-range frequencies with zeros).
+
+\subsection{Coefficients for the signed estimate}\label{sub:B4}
+
+Set the distant-frequency cost to
+\[
+ p(m)=22\max\!\left(1,\lfloor |m|/q+1/2\rfloor-1\right)^2,
+\]
+applied independently to both tangent components:
+\begin{itemize}
+\item \emph{Single rings and pairs with $100|r|\le 23q$.} Set
+$\beta=3/5$, select $m=r$ in each sum (unique on single rings because
+$q$ is odd), assign cost $5/2$ to $r\pm q$, and assign $p(m)$ to all
+other frequencies. The reciprocal costs sum to at most
+$4/5+2\zeta(2)/22<1$.
+\item \emph{Remaining paired residues.} Set $\beta=8/25$ and select the
+two $C$-terms for $r$ and $r-\sgn(r)q$, one per sum (when $r=q/2$,
+this covers both $\pm q/2$). In each sum assign the competing frequency
+(which enters as a $D$-term) cost $5/4$ and all other frequencies cost
+$p(m)$. Since at most one remaining frequency rounds to $1$ in $|m|/q$
+and at most two round to each larger integer, the reciprocal sum is at most
+$4/5+(1+2\zeta(2))/22<1$.
+\end{itemize}
+
+\smallskip\noindent\textbf{Block matrix certificates.}
+Denote by $\gamma_W$ the resulting signed coefficient on column
+$W\in\{C,D\}$ ($\beta$ if selected, $-p_i\beta/(1-\beta)$ otherwise),
+which depends only on $|m|$ and the group. For each $0\le m\le t$, form
+the real symmetric matrix
+\[
+ B_m=\sum_{\text{groups}}\frac{q}{L^2}
+ \sum_{w\in\{v_m,h_m\}}\sum_W\gamma_W WW^\top
+\]
+(using only $C$ on single rings). Summing~\eqref{eq:B1} yields
+$JJ^\top\succeq B$, where $B$ is the direct sum of $B_0$ and two
+identical copies of each $B_m$ ($m>0$). The verifier proves
+\begin{equation}\label{eq:B2}
+ B_m-\frac{F_m F_m^\top}{e_m^2}\succeq 0.00084\,I,\qquad
+ \sum_{m=0}^t e_m^2<0.033^2.
+\end{equation}
+Conjugating the first inequality by $B_m^{-1/2}$ gives
+$F_m^\top B_m^{-1}F_m\le e_m^2$; since all sine blocks of $F(0)$ vanish,
+$\|RF(0)\|^2=F(0)^\top(JJ^\top)^{-1}F(0)\le\sum_{m=0}^t e_m^2<0.033^2$,
+establishing both bounds of Section~\ref{sub:B2}.
+
+\subsection{Enclosing the matrix inequalities}\label{sub:B5}
+
+From \path{257-300/}, running \texttt{python check.py 8} checks all $44$
+degrees using eight worker processes (and trailing arguments restrict to
+specific degrees, e.g., \texttt{python check.py 2 257 258}), requiring only
+NumPy and \texttt{python-flint}.
+
+\smallskip\noindent\textbf{Rigorous Legendre evaluations.}
+For fixed $m$, abbreviate $Q_l=Q_{lm}$. Starting from $Q_{m-1}=0$ and
+$Q_m=(\sin\theta)^m\prod_{i=1}^m\sqrt{(2i+1)/(2i)}$, the verifier
+evaluates $Q_l$ ($l>m$) and $Q_l'$ ($l\ge\max(1,m)$) via
+\[
+\begin{aligned}
+ Q_l&=\sqrt{\frac{4l^2-1}{l^2-m^2}}\left(\cos\theta\,Q_{l-1}
+ -\sqrt{\frac{(l-1)^2-m^2}{4(l-1)^2-1}}\,Q_{l-2}\right),\\
+ Q_l'&=\frac{l\cos\theta\,Q_l
+ -\sqrt{(l^2-m^2)(2l+1)/(2l-1)}\,Q_{l-1}}{\sin\theta}.
+\end{aligned}
+\]
+Assembling the columns $\sqrt{q|\gamma_W|}\,W/L$ together with a final
+column $F_m/e_m$ into a matrix $X$, and recording their signs (with
+$-1$ on the final entry) in a diagonal matrix $D_s$, the left-hand side
+of~\eqref{eq:B2} equals $XD_s X^\top$.
+
+\smallskip\noindent\textbf{Exact integer witnesses.}
+Set $S=2^{29}$. Using Arb ball arithmetic at $2t+112$ bits, the verifier
+encloses $X$ by an integer matrix $A$ with $d\le 320$ rows and
+$p\le 720$ columns satisfying $|SX_{ij}-A_{ij}|<1$ entrywise, and checks
+$\|A/S\|_F^2\le 2d$. With $\delta=\sqrt{320\cdot 720}/S$, replacing
+$X$ by $A/S$ perturbs the signed Gram matrix in spectral norm by at most
+$2\sqrt{640}\,\delta+\delta^2<0.000046$.
+
+Defining $H=AD_s A^\top-\lfloor 91S^2/100\,000\rfloor I$, a floating-point
+Cholesky factorization proposes an integer matrix $K$, and the verifier
+checks exactly that
+\[
+ \max_i\sum_j\bigl|(H-KK^\top)_{ij}\bigr|<\frac{S^2}{100\,000}.
+\]
+By symmetry, this bounds the spectral norm of $H-KK^\top$, so the least
+eigenvalue in~\eqref{eq:B2} is at least
+$0.00091-S^{-2}-0.00001-0.000046>0.00084$. Arbitrary-precision Python
+integers first verify that every row of $A$ and $K$ has squared norm at
+most $4S^2$, so every signed partial dot product is bounded by $4S^2$
+and differences by $9S^2<2^{63}$; each absolute entry is checked prior to
+summing across at most $320$ columns, ensuring that the $64$-bit integer
+arithmetic in NumPy is exact.
+
+\begin{proof}[Proof of Proposition~\ref{prop:B}]\label{pf:B}
+For each of the $44$ degrees $257\le t\le 300$, the exact integer
+witnesses establish~\eqref{eq:B2}. Sections~\ref{sub:B3}--\ref{sub:B4}
+therefore yield $JJ^\top\succeq 0.00084\,I$ and $\|RF(0)\|<0.033$. The
+fixed-point argument of Section~\ref{sub:B2} produces a zero of $F$ within
+radius $0.067$, and the separation bound of Section~\ref{sub:B1} ensures
+that all $L^2$ perturbed points remain pairwise distinct.
+\end{proof}
+
+\section{Grouped orders in degrees 301 to 999}\label{app:C}
+
+\begin{proposition}\label{prop:C}
+For every integer $301\le t\le 999$, the certificates in \path{301-999/}
+produce $(t+1)^2$ pairwise distinct points on $\sph$
+satisfying~\eqref{eq:design}, with every point lying within angular distance
+$0.105/(t+1)$ of its initial position.
+\end{proposition}
+
+\subsection{Overview of the grouped-order certificates}\label{sub:C1}
+
+Each certificate in \path{301-999/} specifies integer data for $L^2$
+starting points ($L=t+1$) and checks a sufficient Brouwer fixed-point
+inequality combining bounds on the linearized displacement and the
+second-order remainder under the floating-point assumptions analyzed in
+Sections~\ref{sub:C8}--\ref{sub:C12}. The final acceptance test adds a
+safety margin of $10^{-5}$ to the left-hand side of~\eqref{eq:C1} before
+comparing against $0.105$.
+
+\smallskip\noindent\textbf{Two key reductions.}
+First, at any fixed azimuthal order $m$, the radial factors belong to a
+polynomial subspace that nests across orders of the same parity. This
+enables a single pair of endpoint matrix inequalities to certify an entire
+block of harmonic orders simultaneously, avoiding the cost of forming the
+full $N$-point Jacobian. Second, because the zonal Jacobian can be
+weakly conditioned along a few directions, we evaluate the action of the
+right inverse explicitly on the zonal covariant Hessian at the starting
+nodes and reserve the coarse norm bound solely for the third-order zonal
+remainder.
+
+\subsection{Starting configurations and geometric separation}\label{sub:C2}
+
+In \path{points/}$t$\path{.txt}, the first line records $L$, and the
+following $n$ lines record integers $(q_j,A_j,r_j,B_j)$ for
+$0\le j<n$. Set $c=\lfloor n/2\rfloor$. Group $j$ contains a regular
+$q_j$-gon at colatitude $a_j=A_j/2^{52}$ radians, together with a
+regular $r_j$-gon at $b_j=B_j/2^{52}$ radians whenever $r_j>0$.
+
+For every group $j\ne c$, the first ring starts at phase $0$ when
+$j<c$ and at $\pi/(2q_j)$ when $j>c$; when a second ring is present,
+it has size $r_j=q_j$ and phase shifted by $\pi/q_j$. The two polar end
+groups are single rings of size $13$. At the equatorial group $c$, both
+polygon sizes exceed $L$ and both initial phases may be taken as $0$.
+
+\smallskip\noindent\textbf{Geometric checks.}
+The verifier confirms that all colatitudes lie strictly in $(0,\pi)$, all
+polygon sizes are positive, and $\sum_j(q_j+r_j)=L^2$. Consecutive groups
+are separated in colatitude by more than $1/L$, the two rings of group
+$c$ are separated by more than $0.5/L$, and every ring satisfies
+\[
+ L\sin\theta>3,\qquad q<4L\sin\theta
+\]
+with strict slack. Within any ordinary group (or within a single ring),
+distinct points have circular longitude separation at least $\pi/q$; using
+$\sin(\pi/(2q))\ge 1/q$ in the chord-distance formula
+\[
+ 4\sin^2\bigl((\theta-\theta')/2\bigr)
+ +4\sin\theta\sin\theta'\sin^2\bigl((\phi-\phi')/2\bigr)
+\]
+shows that all pairwise chord lengths---and hence all angular distances---exceed
+$0.5/L$, which easily accommodates displacements of length at most
+$0.105/L$. Although the candidate integer files were generated by
+cumulative rounding followed by Fourier-coordinate iteration, only the
+resulting integer data enter the verifier.
+
+\subsection{The full moment system}\label{sub:C3}
+
+Using the same orthonormal real harmonics $Q_{l0}$,
+$\sqrt{2}\,Q_{lm}\cos(m\phi)$, and $\sqrt{2}\,Q_{lm}\sin(m\phi)$
+($m>0$) and degree-$l$ vector $Y_l$ as in Section~\ref{sub:B2}, define
+for tangent vectors $u_i$ at the starting points $z_i$
+\[
+ F(u)=\left(\sum_{i=1}^N Y_l\bigl(\exp_{z_i}(u_i/L)\bigr)/\sqrt{\lambda_l}
+ \right)_{1\le l\le t},\qquad J=DF(0),
+\]
+with $\|u\|^2=\sum_i|u_i|^2$. Exact quadrature~\eqref{eq:design} is again
+equivalent to $F(u)=0$.
+
+\smallskip\noindent\textbf{Sample columns and initial residual.}
+For $l=\max(1,m),\ldots,t$, set
+$y_m=(Q_{lm}/\sqrt{\lambda_l})_l$, $v_m=y_m'$, and
+$h_m=m y_m/\sin\theta$. Summing longitude exponentials gives the order-$m$
+part of $F(0)$ (as a pair of real and imaginary columns) as
+\[
+ \sqrt{2-\mathbf{1}_{m=0}}\sum_{q\mid m}q\,e^{\ii m\phi_0}y_m(\theta),
+\]
+summed over all rings with initial phase $\phi_0$ (every ring contributes
+at $m=0$, while group $c$ contributes only at $m=0$; every phase
+factor in a contributing term is a fourth root of unity). Passing unitarily
+to signed complex orders, the quadratic form of $JJ^\top$ sums the squared
+lengths of the sampled gradients divided by $L^2$, with radial components
+$v_{|m|}$ and $\ii\,\sgn(m)h_{|m|}$.
+
+\subsection{Signed lower bounds by residue}\label{sub:C4}
+
+On an ordinary pair of rings of size $q$, writing $m=r+kq$ with
+$-q/2<r\le q/2$, removing the phase $e^{\ii r\pi/q}$ from the second
+ring, and forming the half-sum and half-difference assigns weight $2q$ to
+each resulting square, where even $k$ enters with
+\[
+ C=\frac{w(a)+w(b)}{2},\qquad D=\frac{w(a)-w(b)}{2}\qquad
+ (w\in\{v_m,h_m\}),
+\]
+odd $k$ interchanges $C$ and $D$, and single rings use $C=w(a)$
+alone.
+
+\smallskip\noindent\textbf{Signed Cauchy--Schwarz rules.}
+Applying
+\[
+ \Bigl|x+\sum_i z_i\Bigr|^2\ge
+ \beta|x|^2-\frac{\beta}{1-\beta}\sum_i p_i|z_i|^2
+ \qquad\left(0<\beta<1,\quad \sum_i\frac{1}{p_i}\le 1\right)
+\]
+with default distant-order cost
+$p(m)=120\max(1,\lfloor m/q+1/2\rfloor-1)^2$ (and zero padding beyond
+degree $t$):
+\begin{itemize}
+\item On single rings, or whenever $100|r|\le 22q$ (using $19q$ when
+$q=15$), select order $r$ in both sums with $\beta=0.6$ and assign
+cost $5/2$ to the two adjacent orders (verified by
+$4/5+2\zeta(2)/120<1$). In residue zero, discard the east square entirely.
+\item In all remaining cases, select the two closest $C$-terms (one per
+sum, or $\pm q/2$ when $r=q/2$) with $\beta=0.27$ for the meridional
+component and $\beta=0.135$ for the east component, assigning cost
+$1.04$ to the competing order in each sum (verified by
+$1/1.04+(1+2\zeta(2))/120<1$).
+\end{itemize}
+
+\subsection{A common matrix test for grouped harmonic orders}\label{sub:C5}
+
+At the equatorial group $c$, we retain only orders having a unique
+representative modulo $q$ in $[-t,t]$---namely those satisfying
+$m+L\le q$---with full weight, discarding all other residues there.
+
+For each order $m$, assembling the outer products of the columns of
+Section~\ref{sub:C4} with their signed coefficients, group weights, and the
+factor $L^{-2}$ gives a symmetric lower bound $B_m$ (identical for
+$\pm m$, hence valid on both real blocks). Setting $B$ to the
+block-diagonal direct sum of $B_0$ and two copies of each $B_m$
+($m>0$) yields $JJ^\top\succeq B$.
+
+\smallskip\noindent\textbf{Nested radial spaces.}
+Consider an arithmetic block of positive orders $b,b+2,\ldots,d$ sharing
+the same parity. Any radial factor $(\sin\theta)^m P(\cos\theta)$ with
+$\deg P\le t-m$ embeds into the order-$b$ space by factoring out
+$(1-\cos^2\theta)^{(m-b)/2}$. Replacing each group and component's signed
+coefficient by its minimum across the block (retaining exceptional group-$c$
+weights only if valid throughout) defines a uniform lower matrix on the
+order-$b$ basis $y_b$ of the form $V+zH$, where $V$ and $H$ arise
+from the meridional and east squares at order $b$ and $z=(m/b)^2\ge 1$.
+Because the continuous squared gradient norm in this basis is bounded above
+by $zI$ (as the two positive forms sum to $I$ at $b$), verifying
+\[
+ V+zH\succeq z\delta I,\qquad \delta=0.006,
+\]
+at the two endpoints $m=b$ and $m=d$ proves $B_m\succeq\delta I$ for
+every order in the block by linearity in $z$. Failed blocks are subdivided
+adaptively; orders $1\le m<50$ are certified individually, and the zonal
+block $m=0$ is certified with lower bound $\delta_0=0.00012$.
+
+\subsection{Derivatives along great circles}\label{sub:C6}
+
+Whenever all matrix checks pass, $R=J^\top(JJ^\top)^{-1}$ exists with
+$JR=I$, and operator monotonicity of matrix inversion gives
+$\|Rb\|^2\le b^\top B^{-1}b$, so block norms combine in quadrature.
+
+\smallskip\noindent\textbf{Uniform second- and third-derivative bounds.}
+As in Section~\ref{sub:B2}, the addition theorem bounds the Euclidean norm
+of a single vertex's scaled second derivative along any unit-speed great
+circle by $\sqrt{3/16}<0.434$. Because the degree-$l$ rotation generator
+has operator norm $l$ (by conjugation to azimuthal rotation), each
+additional scaled differentiation multiplies degree-$l$ components by at
+most $l/L<1$; thus the third derivative obeys the same norm bound
+$0.434$.
+
+\smallskip\noindent\textbf{Refined bound for the zonal block.}
+In the local orthonormal south--east frame, the covariant Hessian of $y_0$
+is diagonal with columns
+\[
+ -(\lambda_l y_{0,l})_l-\cot\theta\,v_0\qquad\text{and}\qquad
+ \cot\theta\,v_0,
+\]
+by the radial Laplacian and spherical metric. Dividing both columns by
+$L^2$, the verifier computes an upper bound $K_0$ on their
+$B_0^{-1/2}$-norms over all starting latitudes. By convexity, $K_0$
+bounds the $B_0^{-1/2}$-norm of the zonal directional second derivative in
+every unit tangent direction, leaving only the third-order zonal remainder
+to be bounded using $1/\sqrt{\delta_0}$.
+
+\subsection{A sufficient condition for exactness}\label{sub:C7}
+
+Let $F_m$ denote the order-$m$ column (or pair of real columns, measured
+in Frobenius norm) of $F(0)$ from Section~\ref{sub:C3}, and compute upper
+bounds $e_m\ge\|B_m^{-1/2}F_m\|$ for $1\le m<50$. Let $e$ upper-bound
+\[
+ \left(\sum_{m=1}^{49}e_m^2
+ +\frac{\|F_0\|^2}{\delta_0}
+ +\frac{\sum_{m=50}^t\|F_m\|^2}{\delta}\right)^{1/2},
+\]
+so that $\|RF(0)\|\le e$. With radius $r=0.105$, the acceptance check
+(including the rounding allowances of Section~\ref{sub:C12}) verifies
+\begin{equation}\label{eq:C1}
+ e+\frac{r^2}{2}\sqrt{\frac{0.434^2}{\delta}
+ +\left(K_0+\frac{0.434\,r}{3\sqrt{\delta_0}}\right)^2}<r.
+\end{equation}
+
+\smallskip\noindent\textbf{Fixed-point conclusion.}
+Expanding each vertex's contribution via Taylor's theorem through first
+order in the nonzonal block and through second order in the zonal block,
+Section~\ref{sub:C6} bounds the nonzonal remainder in the $B^{-1}$-metric
+by $0.434|u_i|^2/(2\sqrt{\delta})$ and the zonal remainder by
+$K_0|u_i|^2/2+0.434|u_i|^3/(6\sqrt{\delta_0})$. Using $|u_i|\le r$,
+combining the two blocks in quadrature, and summing over all vertices with
+$\sum_i|u_i|^2\le r^2$ shows that the second term on the left
+of~\eqref{eq:C1} bounds $\|R(F(u)-F(0)-Ju)\|$. Consequently,
+$u\mapsto -R(F(u)-Ju)$ maps the closed ball of radius $r$ into itself; a
+Brouwer fixed point satisfies $F(u)=0$, and Section~\ref{sub:C2} ensures
+distinctness.
+
+\subsection{Floating-point and two-word arithmetic for harmonic columns}\label{sub:C8}
+
+The verifier relies solely on the integer input files together with
+\path{waves.c}, \path{native.py}, \path{verify.py}, and
+\path{checkrange.py}. It assumes IEEE~754 binary64 arithmetic
+($u=2^{-53}$) with round-to-nearest-even, correctly rounded square root,
+division, and explicit fused multiply-add, no reassociation or implicit
+contraction, and ordinary binary64 sums of products for matrix
+multiplication. The analysis below uses $302\le L\le 1000$, enforced by
+the program.
+
+\smallskip\noindent\textbf{Two-word operations.}
+In \path{waves.c}, the routine \texttt{sum0} implements Knuth's error-free
+transformation \textsc{TwoSum}~\cite[Algorithm~3.1]{ORO}. Represent a two-word number as
+$h+l$ with $|l|\le 2u|h|$ outside underflow; sines and cosines are
+initialized via Arb to error below $10^{-30}$ by rounding the high part
+and then the residual, while power-of-two scalings are exact in normal
+range. Allowing an absolute underflow margin of $10^{-290}$ per operation:
+\begin{itemize}
+\item Two-word addition has error below $100u^2$ times the sum of input
+magnitudes (only the addition of low parts and the high-part residual round,
+each of magnitude at most $5u$ times the input magnitude sum).
+\item Two-word multiplication has relative error below $100u^2$ (explicit
+FMA recovers the high-product residual, the dropped low-low product costs at
+most $5u^2$, and rounding cross terms and the residual sum costs below
+$50u^2$).
+\item Two-word division (with divisor $\sin\theta>3/L$) computes a
+provisional quotient within relative error $8u$, subtracts its two-word
+product with the divisor, and divides the high residual by the high divisor,
+giving error below $2000u^2$ times the quotient magnitude. For
+$\sqrt{a/b}$ ($a,b$ exact positive integers), one Newton correction
+$(a-bz^2)/(2bz)$ from a provisional root $z$ within relative error
+$3u$ achieves the same bound (the exact Newton step having relative error
+below $10u^2$).
+\end{itemize}
+
+\subsection{Forward recurrence in the degree}\label{sub:C9}
+
+Fix an order $m>0$, set $s=\sin\theta$ and $x=|\cos\theta|$ (removing
+alternating signs when $\cos\theta<0$), and write $q_j=Q_{jm}$ in this
+convention. The normalized recurrence reads
+\[
+ q_m=s^m\prod_{i=1}^m\sqrt{\frac{2i+1}{2i}},\qquad
+ a_{j+1}q_{j+1}=x q_j-a_j q_{j-1},\qquad
+ a_j=\sqrt{\frac{j^2-m^2}{4j^2-1}},
+\]
+with $q_{m-1}=0$. The sequence $a_j$ is increasing, and the addition
+theorem gives $|q_j|\le\sqrt{2L}<45$.
+
+All integer products in the coefficients stay below $2^{53}$, with
+$1/a_{j+1}<46$ and $a_j/a_{j+1}\le 1$. By Section~\ref{sub:C8}, the
+starting value $q_m$ (including $m$ multiplications by $s$) has
+relative error below $10^{-23}$. Writing hats for computed quantities and
+setting $\epsilon=10^{-26}$, each divided recurrence step incurs an
+additive defect bounded by
+\begin{equation}\label{eq:C2}
+ \epsilon\bigl(|\widehat q_j|+|\widehat q_{j-1}|\bigr)+10^{-275},
+\end{equation}
+accounting for coefficient errors below $2000u^2$, cosine error below
+$10^{-30}$, three multiplications, one subtraction, and underflow.
+
+\smallskip\noindent\textbf{The increasing phase.}
+While $2a_{j+1}\le x$, induction shows that the exact sequence $q_j$ is
+positive and nondecreasing. For $R_j=\widehat q_j/q_j$,
+\[
+ R_{j+1}-R_j=\frac{a_j q_{j-1}}{a_{j+1}q_{j+1}}(R_j-R_{j-1})
+ +\frac{\text{defect}}{q_{j+1}}.
+\]
+The leading multiplier lies in $[0,1]$; under the induction hypothesis
+$|R_j-1|<0.01$, the second term is at most $3\epsilon$, yielding
+$|R_{j+1}-R_j|\le 3L\epsilon$ and $|R_j-1|\le 10^{-23}+3L^2\epsilon$.
+To prevent underflow, the initial product is scaled up by $2^{512}$
+whenever it drops below $2^{-240}$, and downscaling occurs only above
+$2^{270}$; thus the stored magnitude stays above $2^{-245}$ throughout
+the increasing phase, rendering the absolute term $10^{-275}$ negligible.
+
+\subsection{Stability beyond the turning point}\label{sub:C10}
+
+Once $a=a_{j+1}>x/2$, expressing the exact recurrence in the state vector
+$(v,z)=(q_j,\,a_j q_{j-1}-xq_j/2)$ gives the transition matrix
+\[
+ \frac{1}{a}\begin{pmatrix}x/2 & -1\\ b & x/2\end{pmatrix},\qquad
+ b=a^2-\frac{x^2}{4}>0.
+\]
+Equip the state space with the norm $(v^2+z^2/w^2)^{1/2}$, where
+$w=\max(\sqrt{b},a/L)$. Since $w$ is nondecreasing with $j$, advancing
+to the next step's norm is nonexpansive, and the step operator norm is at
+most $1+1/L$ (exact orthogonality when $w=\sqrt{b}$, and diagonal norm
+$\le 1$ plus off-diagonal norm $\max(w,b/w)/a=1/L$ otherwise); hence
+cumulative amplification across all remaining steps is below $3$.
+
+A local scalar defect $e$ perturbs the state by $(e,-xe/2)$ of norm at
+most $(L+1)|e|$. Upon entering this regime, the accumulated error splits
+into $(R_j-1)$ times the exact solution plus a second-coordinate error
+bounded by $a_j\cdot 45\cdot 3L\epsilon$ (zero if $j=m$), of norm at
+most $135L^2\epsilon$. Under $|\widehat q_j|\le 46$, \eqref{eq:C2} adds
+at most $93\epsilon$ per step in original scale, giving
+\[
+ |\widehat q_j-q_j|\le 45\bigl(10^{-23}+3L^2\epsilon\bigr)
+ +3\bigl(135L^2\epsilon+93L(L+1)\epsilon\bigr)<2\cdot 10^{-17},
+\]
+which closes the induction on $|\widehat q_j|\le 46$. The code maintains
+nonnegative scale exponents, and values prior to downscaling stay below
+$2^{280}$.
+
+\smallskip\noindent\textbf{Order zero and derivatives.}
+For $m=0$, dividing by $\sqrt{2j+1}$ reduces to the standard Legendre
+recurrence. In coordinates $(P_j,(xP_j-P_{j-1})/s)$, each step scales the
+second coordinate by $j/(j+1)$ followed by an orthogonal rotation; an
+additive defect in $P_{j+1}$ costs at most its magnitude divided by $s$,
+and the divided defect stays below $4\epsilon$ under
+$|\widehat P_j|\le 1.01$. Summing and restoring normalization yields the
+same $2\cdot 10^{-17}$ bound.
+
+\subsection{From sample errors to matrix errors}\label{sub:C11}
+
+Restoring power-of-two scales and rounding the two-word outputs to binary64
+gives the columns $y_m,v_m,h_m$, where the meridional derivative is
+evaluated by
+\[
+ (v_m)_j=\frac{j\cos\theta\,Q_{jm}
+ -\sqrt{(j^2-m^2)(2j+1)/(2j-1)}\,Q_{j-1,m}}{s\sqrt{j(j+1)}}
+\]
+(with the second numerator term zero at $j=m$). By the addition theorem,
+every derivative entry has magnitude below $45$. Combining
+Sections~\ref{sub:C8}--\ref{sub:C10}, $1/s<L/3$, and high-part rounding
+gives absolute errors below $8\cdot 10^{-14}$ for $v_m$ and $h_m$, and
+below $10^{-16}+3u|(y_m)_j|$ for $y_m$.
+
+\smallskip\noindent\textbf{Signed Gram matrix error.}
+At each endpoint test of Section~\ref{sub:C5}, the matrices are signed Gram
+products whose factor weights (including $\sqrt{z}\le\sqrt{1.25}$) are
+bounded by $7$, since $p(m)\le 120\max(1,m/q)^2$ with
+$13\le q\le 2L$ and $m<L$. Forming positive magnitudes, half-sums, and
+half-differences takes fewer than $30$ elementary operations per entry,
+keeping weighted entry errors below $2\cdot 10^{-12}$ (and taking
+componentwise minima over a block preserves uniform error bounds).
+
+Across fewer than $2.2L^2$ entries, the checked squared factor norm is
+below $4L$, so the Frobenius perturbation below $3\cdot 10^{-9}$ alters
+the Gram matrix by less than $4\cdot 10^{-7}$. With
+$\gamma_k=ku/(1-ku)$, any matrix product of inner dimension at most
+$1.1L$ incurs Frobenius error at most $\gamma_{2200}$ times the product
+of Frobenius norms; norm diagnostics sum fewer than $10^7$ squares (so
+relative inflation by $10^{-8}$ suffices), and gradual underflow terms
+stay below $10^{-200}$.
+
+\subsection{Residual bounds and rounding allowances}\label{sub:C12}
+
+After subtracting $z(\delta+0.000004)I$ from the computed endpoint matrix
+(or $(\delta_0+0.000004)I$ for $m=0$), the verifier proposes a Cholesky
+factor $K$ and checks $\|K\|_F^2<4L$ together with a computed Frobenius
+residual below $10^{-7}$. By Section~\ref{sub:C11}, products, additions,
+and diagonal shifts contribute less than $10^{-7}$ beyond sample errors,
+so the $0.000004$ shift absorbs every error. In particular, for every
+individual order $m<50$ we obtain both $B_m\succeq KK^\top$ and
+$B_m\succeq\delta I$ (or $\delta_0 I$ for $m=0$).
+
+For any approximate triangular solve $KU\approx T$, these two bounds imply
+\[
+ \|B_m^{-1/2}T\|_F\le\|U\|_F+\frac{\|T-KU\|_F}{\sqrt{\delta}}
+\]
+(replacing $\delta$ by $\delta_0$ at $m=0$), and identically for
+single columns.
+
+\smallskip\noindent\textbf{Right-hand side error budget.}
+Since $\sum_{l=1}^t(2l+1)/\lambda_l<16$, every column satisfies
+$\|y_m\|\le 4$. At $m=0$, summing at most $1.1L$ samples of total
+weight $L^2$ with Section~\ref{sub:C11} and $\gamma_{2200}$ gives an
+error below $0.000002$. For positive orders, direct verification confirms
+at most $80$ contributing rings per order, with total weight at most
+$2000$ for $m<50$ and at most $10^5$ for $m\ge 50$; using
+$\gamma_{170}$ (including $\sqrt{2}$) keeps the error below $10^{-9}$
+per lower order and below $0.000001$ for the combined norm over
+$m\ge 50$.
+
+For the individual moment solves ($1\le m<50$), the verifier checks
+$\|U\|_F<0.12$ and residual below $10^{-9}$, adding $10^{-6}$ to each
+computed norm. For the zonal Hessian columns, it checks norms below $24$
+and residuals below $10^{-7}$, adding $0.001$ to their maximum (the
+Hessian column error from Section~\ref{sub:C6} and Section~\ref{sub:C11} is
+below $10^{-10}$, and residual product errors are below $10^{-9}$).
+Finally, reserving $10^{-5}$ in~\eqref{eq:C1} covers all remaining scalar
+rounding errors.
+
+\begin{proof}[Proof of Proposition~\ref{prop:C}]\label{pf:C}
+All $699$ degree certificates ($301\le t\le 999$) pass the matrix lower
+bounds of Sections~\ref{sub:C4}--\ref{sub:C5} with the rounding allowances
+of Sections~\ref{sub:C8}--\ref{sub:C12}. The maximum recorded value of the
+left-hand side of~\eqref{eq:C1} occurs at $t=313$ and equals
+$0.1038656$; even after adding $10^{-5}$, it remains strictly below
+$0.105$. The Brouwer fixed-point criterion of Section~\ref{sub:C7} and
+the separation estimate of Section~\ref{sub:C2} therefore yield $(t+1)^2$
+pairwise distinct points satisfying~\eqref{eq:design} for every
+$301\le t\le 999$.
+\end{proof}
+
+\subsection{Reproducing the finite computation for degrees 301 to 999}\label{sub:C13}
+
+The directory \path{301-999/} supplies the integer point files, Python
+drivers, C source \path{waves.c}, and execution log. Reproduction requires
+Python~3.13, NumPy, SciPy, and \texttt{python-flint}~0.9.0, with one
+OpenBLAS thread per worker. First compile \path{waves.c} into a shared
+library targeting an x86-64 processor with hardware FMA, keeping gradual
+underflow enabled and disabling floating-point contraction or unsafe
+reassociation (all \texttt{fma} calls in the source are explicit):
+
+\smallskip\noindent\textbf{Windows (Zig~0.14.1, on a single command line).}
+\begingroup\small
+\begin{verbatim}
+zig cc -O3 -march=x86_64_v3 -ffp-contract=off
+    -shared waves.c -o waves.dll
+\end{verbatim}
+\endgroup
+
+\smallskip\noindent\textbf{Linux (GCC, on a single command line).}
+\begingroup\small
+\begin{verbatim}
+gcc -O3 -march=x86-64-v3 -ffp-contract=off -fPIC
+    -shared waves.c -lm -o waves.so
+\end{verbatim}
+\endgroup
+
+\smallskip\noindent\textbf{Running and interpreting the verifier.}
+Execute \texttt{python native.py} for diagnostic spot comparisons against
+high-precision Arb recurrences, then run \texttt{python verify.py 301} for a
+single degree or \texttt{python checkrange.py 301 999 4} across a range.
+Each successful output line prints the degree $t$, initial-error bound
+$e$, zonal residual norm, high-order residual norm ($m\ge 50$), zonal
+Hessian bound $K_0$, left-hand side of~\eqref{eq:C1}, and runtime, passing
+only when the left-hand side plus $10^{-5}$ is strictly below $0.105$.
+While the Arb spot check is purely diagnostic, every acceptance check and
+the rounding analysis of Sections~\ref{sub:C8}--\ref{sub:C12} are required
+for the proof; any failed test would leave that degree undecided.
+
+\end{document}

@@ -1,5 +1,32 @@
 [
   {
+    "en": "Spherical Designs with (t+1)² Points",
+    "authors": "Zhuo Cheng, Deyu Yu",
+    "noteEn": "We prove, via a computer-assisted argument, that for every positive integer t the unit two-sphere S² ⊂ ℝ³ admits a spherical t-design consisting of exactly (t+1)² pairwise distinct points, matching the dimension of the space of spherical polynomials of degree at most t. Consequently, spherical t-designs on S² exist for every cardinality N ≥ 5(√(t+1) + 3)⁴.",
+    "findingEn": "For every positive integer t, exactly (t+1)² distinct points on the unit sphere can integrate every spherical polynomial of degree at most t using equal weights.",
+    "url": "https://aiage.pro/papers/2026/r-c4fce8bac6b74532b225.pdf",
+    "arxiv": "",
+    "doi": "",
+    "venue": "",
+    "ref": "",
+    "kind": "preprint",
+    "year": 2026,
+    "supplements": {
+      "tex": "9d214176cfd45d982f847ac5e13aa73340d13e5a66be3bc3f440b3096a3fec04",
+      "verification.zip": "d1830946f22ae8bf4c65585337907b98f0b9c226a2f2a383fc70f7356b4c87d2"
+    },
+    "id": "r-c4fce8bac6b74532b225",
+    "pdfSha256": "aeb131927109560e68e9c6b609fa2a7ebf8a70179a8cff269d1d04108b80495b",
+    "pdfUploads": [
+      {
+        "uploadedAt": "2026-12-26T15:40:45+08:00",
+        "sha256": "aeb131927109560e68e9c6b609fa2a7ebf8a70179a8cff269d1d04108b80495b"
+      }
+    ],
+    "pdf": "https://aiage.pro/papers/2026/r-c4fce8bac6b74532b225.pdf",
+    "pdfRevision": "536348a1fd88c63e1ead9b650eec6cc601e87c9d"
+  },
+  {
     "en": "On the Fejes Tóth problem in dimension three",
     "authors": "Shibing Chen, Yeyao Hu, Zhe-Feng Xu",
     "noteEn": "We prove that the sum of the pairwise angles of N unoriented lines through the origin in ℝ³ is at most (π/2)⌊N²/3⌋. A quadratic inequality for each viewing direction gives the exact integer rounding after spherical averaging. Its proof uses intervals and the cyclic order of a planar projection. Equality forces all the lines into a plane and its normal. We classify the finite maximizers and show that the maximizing probability measures are exactly the mixtures of uniform orthogonal frames sharing one axis.",
